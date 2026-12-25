@@ -257,97 +257,31 @@ async function chargerCatalogue(){
     var reponse=await fetch('data/cours.json',{cache:'no-store'});
     if(!reponse.ok)throw new Error('HTTP '+reponse.status);
     var donnees=await reponse.json();
-    DOCUMENTS=Array.isArray(donnees.documents)?donnees.documents:[];
-    DOCUMENTS=DOCUMENTS.filter(function(d){return d&&['informatique','chimie','anglais','examens'].indexOf(d.matiere)>=0&&d.titre&&d.fichier;});
+
+    var correspondance={
+      'informatique':'informatique',
+      'chimie':'chimie',
+      'anglais':'anglais',
+      'items-exetat':'examens'
+    };
+
+    if(!Array.isArray(donnees))throw new Error('Format JSON incorrect');
+
+    DOCUMENTS=donnees.map(function(d){
+      return {
+        matiere:correspondance[d.categorie]||'',
+        groupe:d.sousCategorie||'Autres',
+        type:d.sousCategorie||'Cours',
+        titre:d.titre,
+        fichier:d.fichier
+      };
+    }).filter(function(d){
+      return d.matiere&&d.titre&&d.fichier;
+    });
+
   }catch(err){
     console.warn('Catalogue CONGO HUB non chargé :',err);
     DOCUMENTS=[];
   }
   initialiserCatalogue();
 }
-
-/* Pages de matière, classées par année */
-function afficherMatiere(m){
-  $('mtitre').textContent=m.nom;
-  $('mdesc').textContent=m.desc;
-  var par={},ordre=[];
-  docsDe(m.id).forEach(function(d){if(!par[d.groupe]){par[d.groupe]=[];ordre.push(d.groupe)}par[d.groupe].push(d)});
-  ordre.sort(function(a,b){return (parseInt(a,10)||99)-(parseInt(b,10)||99)||a.localeCompare(b)});
-  $('groupes').innerHTML=ordre.length?ordre.map(function(g){return '<h3 class="grp">'+esc(g)+'</h3>'+par[g].map(function(d){return ligne(d,d.type)}).join('')}).join(''):'<p class="empty">Aucun document pour le moment.</p>';
-}
-
-/* Navigation par ancre */
-var NAV={accueil:'',education:'education',actualites:'actualites',confidentiel:'confidentiel'};
-function route(){
-  var v=location.hash.slice(1)||'accueil';
-  var m=matiere(v);
-  var vue=v==='actualites'?'news':(m?'matiere':(v==='education'?'education':(v==='confidentiel'?'confidentiel':'accueil')));
-  document.querySelectorAll('[data-vue]').forEach(function(el){el.hidden=el.getAttribute('data-vue')!==vue});
-  if(m&&v!=='actualites')afficherMatiere(m);
-  if(vue==='news')chargerNews();
-  var cle=vue==='news'?'actualites':(m?'education':(vue==='education'?'education':NAV[vue]));
-  document.querySelectorAll('.menu a').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-nav')===cle)});
-  window.scrollTo(0,0);
-}
-window.addEventListener('hashchange',route);
-
-/* Mode clair et mode sombre */
-var mode=$('mode');
-function sombre(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
-function libelle(){mode.textContent=sombre()?'Mode clair':'Mode sombre'}
-try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-theme',sv)}catch(err){}
-libelle();
-mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
-
-/* Liseuse PDF intégrée, sans bouton de téléchargement */
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-var pdf=null,num=1,zoom=1,tache=null,zone=$('zone'),toile=$('toile');
-document.addEventListener('click',function(e){
-  var b=e.target.closest?e.target.closest('button.row'):null;
-  if(b&&!b.disabled)ouvrir(DOCUMENTS[Number(b.getAttribute('data-i'))]);
-});
-async function ouvrir(d){
-  $('lecteur').hidden=false;
-  $('ltitre').textContent=d.titre;
-  num=1;zoom=1;zone.scrollTop=0;
-  toile.hidden=true;
-  $('lerreur').textContent='Chargement…';
-  try{
-    pdf=await pdfjsLib.getDocument({url:d.fichier,isEvalSupported:false}).promise;
-    toile.hidden=false;
-    $('lerreur').textContent='';
-    await rendre();
-  }catch(err){
-    toile.hidden=true;
-    $('lerreur').textContent='Ce document ne peut pas être affiché pour le moment.';
-  }
-}
-async function rendre(){
-  if(!pdf)return;
-  if(tache)tache.cancel();
-  var p=await pdf.getPage(num);
-  var largeur=(zone.clientWidth-16)*zoom;
-  var v1=p.getViewport({scale:1});
-  var v=p.getViewport({scale:largeur/v1.width*(window.devicePixelRatio||1)});
-  toile.width=v.width;
-  toile.height=v.height;
-  toile.style.width=largeur+'px';
-  toile.style.height=(largeur*v1.height/v1.width)+'px';
-  tache=p.render({canvasContext:toile.getContext('2d'),viewport:v});
-  try{await tache.promise}catch(err){}
-  $('page').textContent=num+' / '+pdf.numPages;
-  $('prec').disabled=num<=1;
-  $('suiv').disabled=num>=pdf.numPages;
-}
-$('prec').onclick=function(){if(num>1){num--;zone.scrollTop=0;rendre()}};
-$('suiv').onclick=function(){if(pdf&&num<pdf.numPages){num++;zone.scrollTop=0;rendre()}};
-$('plus').onclick=function(){zoom=Math.min(3,zoom+.25);rendre()};
-$('moins').onclick=function(){zoom=Math.max(1,zoom-.25);rendre()};
-$('fermer').onclick=function(){if(tache)tache.cancel();if(pdf)pdf.destroy();pdf=null;tache=null;$('lecteur').hidden=true};
-zone.oncontextmenu=function(e){e.preventDefault()};
-
-chargerCatalogue().then(function(){route()});
-})();
-</script>
-</body>
-</html>
