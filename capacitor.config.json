@@ -1,0 +1,8 @@
+{
+  "appId": "cd.congohub.app",
+  "appName": "CONGO HUB",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
