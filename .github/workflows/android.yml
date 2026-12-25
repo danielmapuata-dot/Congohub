@@ -1,6 +1,6 @@
 name: Build CONGO HUB Android
 
-"on":
+on:
 workflow_dispatch:
 push:
 branches:
