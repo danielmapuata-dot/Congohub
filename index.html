@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONGO HUB</title>
+<meta name="description" content="CONGO HUB : cours d’informatique, chimie, anglais et items d’examen d’État.">
+<meta name="claude:search" content="CONGO HUB est une plateforme éducative pour la RDC et l’Afrique, avec des cours d’informatique, de chimie et d’anglais, des items d’examen d’État et des informations. Les documents classés par année s’ouvrent dans une liseuse PDF intégrée, et les modes clair et sombre sont disponibles.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--blue:#0a3d91;--sky:#1d6fd6;--sun:#f5c518;--paper:#f6f7f9;--card:#ffffff;--ink:#0d1b2e;--mute:#4d5b6e;--rule:#d3dbe7;--focus:#0a3d91;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0b1626;--card:#11203a;--ink:#eef3fb;--mute:#a9b7cc;--rule:#25374f;--sky:#5aa2ff;--focus:#8fc1ff;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0b1626;--card:#11203a;--ink:#eef3fb;--mute:#a9b7cc;--rule:#25374f;--sky:#5aa2ff;--focus:#8fc1ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2,h3{font-weight:700}
+.wrap{width:calc(100% - 32px);max-width:1120px;margin:0 auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.08em}
+.brand svg{width:36px;height:36px;flex:none}
+.mode{font:inherit;font-size:14px;font-weight:500;padding:9px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer;white-space:nowrap}
+.menu{display:flex;gap:6px 20px;overflow-x:auto;padding:8px 0 14px;white-space:nowrap;scrollbar-width:none;border-bottom:1px solid var(--rule)}
+.menu::-webkit-scrollbar{display:none}
+.menu a{color:var(--ink);text-decoration:none;font-size:15px;padding:4px 0;border-bottom:3px solid transparent}
+.menu a:hover,.menu a.actif{border-bottom-color:var(--sun)}
+.hero{background:var(--blue);color:#fff;padding:48px 0 44px}
+.hero h1{margin:0;font-size:clamp(2.5rem,10vw,5.5rem);line-height:.98;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.lead{margin:24px 0 26px;max-width:36em;font-size:clamp(1.05rem,2.3vw,1.25rem);color:#dce6f6}
+.search input{display:block;width:100%;max-width:580px;font:inherit;font-size:16px;padding:14px 16px;border:0;border-radius:2px;background:#fff;color:#0d1b2e}
+.search input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.services{padding:48px 0 8px}
+.sec{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:6px}
+h2{margin:0;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.01em}
+#count{margin:0;color:var(--mute);font-size:15px}
+.list{display:grid;border-top:2px solid var(--ink)}
+@media (min-width:860px){.list{grid-template-columns:1fr 1fr;column-gap:48px}}
+.svc{display:grid;grid-template-columns:40px 1fr;column-gap:16px;padding:22px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+a.svc:hover h3{text-decoration:underline;text-underline-offset:4px}
+.ico{grid-row:1 / span 3;width:40px;height:40px;color:var(--sky)}
+.ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{margin:0;font-size:20px;line-height:1.25}
+.svc p{margin:4px 0 0;color:var(--mute)}
+.svc .meta{margin-top:8px;font-size:14px;color:var(--sky)}
+.row{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:2px;align-items:center;width:100%;padding:20px 0;border:0;border-bottom:1px solid var(--rule);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row:disabled{cursor:default;opacity:.6}
+.row strong{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.row small{grid-column:1;color:var(--mute);font-size:14px}
+.tag{grid-column:2;grid-row:1 / span 2;color:var(--sky);font-weight:700;font-size:15px;white-space:nowrap}
+.grp{margin:40px 0 0;padding-top:12px;border-top:2px solid var(--ink);font-size:20px;line-height:1.3}
+.empty{margin:28px 0;color:var(--mute)}
+.pad{padding:8px 0 48px}
+.retour{display:inline-block;margin-top:24px;color:var(--sky);font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+.page-h{margin-top:14px}
+.page-h h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;letter-spacing:-.01em}
+.page-h p{margin:8px 0 0;color:var(--mute)}
+.texte h2{font-size:clamp(1.3rem,3vw,1.6rem);margin:36px 0 8px}
+.texte p{margin:0 0 12px;max-width:44em}
+mark{background:var(--sun);color:#0d1b2e;padding:0 4px;border-radius:2px}
+.lecteur{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--paper)}
+.lec-haut{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:1px solid var(--rule)}
+#ltitre{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zone{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;-webkit-touch-callout:none;padding:8px;background:var(--rule)}
+#toile{display:block;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25);user-select:none;-webkit-user-select:none}
+#lerreur{margin:0;padding:32px 16px;text-align:center;color:var(--mute)}
+.lec-bas{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--rule)}
+.lec-bas button,#fermer{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:18px;border-radius:2px;cursor:pointer}
+.lec-bas button:disabled{opacity:.35;cursor:default}
+#page{min-width:84px;text-align:center;font-weight:700}
+footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+/* Actualités : extension ajoutée sans modifier l'identité visuelle existante */
+.news-intro{margin:8px 0 22px;color:var(--mute);max-width:48em}
+.news-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.news-filter{font:inherit;padding:9px 13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px;cursor:pointer}
+.news-filter[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.news-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.news-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.news-card{overflow:hidden;background:var(--card);border:1px solid var(--rule);min-width:0}
+.news-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--rule)}
+.news-body{padding:16px}
+.news-category{color:var(--sky);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.news-card h3{margin:7px 0;font-size:20px;line-height:1.25}
+.news-card p{margin:8px 0;color:var(--mute);white-space:pre-line}
+.news-meta{font-size:13px;color:var(--mute)}
+.news-link{display:inline-block;margin-top:10px;color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid currentColor}
+.news-status{padding:16px 0;color:var(--mute)}
+.news-article{max-width:760px;margin:24px auto}
+.news-article img{display:block;width:100%;max-height:440px;object-fit:cover}
+.news-article h2{margin:18px 0 8px}
+.news-article .news-content{white-space:pre-line;line-height:1.8;color:var(--ink)}
+footer a{color:var(--sky)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<a class="brand" href="#accueil" aria-label="CONGO HUB, accueil">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0a3d91"/><path d="M20 20V9M20 20l9.5-5.5M20 20l9.5 5.5M20 20v11M20 20l-9.5 5.5M20 20l-9.5-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="20" cy="9" r="2.6"/><circle cx="29.5" cy="14.5" r="2.6"/><circle cx="29.5" cy="25.5" r="2.6"/><circle cx="20" cy="31" r="2.6"/><circle cx="10.5" cy="25.5" r="2.6"/><circle cx="10.5" cy="14.5" r="2.6"/></g><circle cx="20" cy="20" r="5" fill="#f5c518"/></svg>
+<span>CONGO HUB</span>
+</a>
+<button class="mode" id="mode" type="button">Mode sombre</button>
+</header>
+<nav class="menu" aria-label="Rubriques">
+<a href="#education" data-nav="education">Éducation</a><a href="#actualites" data-nav="actualites">Actualités</a><a href="#confidentiel" data-nav="confidentiel">Confidentiel</a>
+</nav>
+</div>
+
+<main>
+<section class="hero" data-vue="accueil">
+<div class="wrap">
+<h1><span>Apprendre</span><span>S’informer</span><span>Innover</span><span>Partager</span></h1>
+<p class="lead">Cours d’informatique, de chimie et d’anglais, items d’examen d’État et informations, dans un seul endroit, pensé pour la RDC et l’Afrique.</p>
+<form class="search" role="search" onsubmit="return false">
+<label class="sr" for="q">Rechercher un document</label>
+<input id="q" type="search" placeholder="Chercher un cours, un item ou une information…" autocomplete="off">
+</form>
+</div>
+</section>
+
+<section class="wrap services" data-vue="education" hidden>
+<div class="page-h"><h1>Éducation</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div><div class="sec"><h2>Nos catégories</h2><p id="count" aria-live="polite"></p></div>
+<div id="services" class="list"></div>
+<div id="resultats" class="list" hidden></div>
+<p class="empty" id="empty" hidden>Rien ne correspond. Essayez un mot comme « examen » ou « chimie ».</p>
+</section>
+
+<section class="wrap pad" data-vue="matiere" hidden>
+<a class="retour" href="#accueil">Retour aux services</a>
+<div class="page-h"><h1 id="mtitre"></h1><p id="mdesc"></p></div>
+<div id="groupes"></div>
+</section>
+
+<section class="wrap pad" data-vue="news" hidden>
+<div class="page-h"><h1>Actualités</h1><p class="news-intro">Les dernières informations sur la technologie, l’intelligence artificielle, les sciences et l’éducation.</p></div>
+<div class="news-tools" aria-label="Filtrer les actualités">
+<button class="news-filter" type="button" data-news-filter="Toutes" aria-pressed="true">Toutes</button>
+<button class="news-filter" type="button" data-news-filter="Technologie" aria-pressed="false">Technologie</button>
+<button class="news-filter" type="button" data-news-filter="Intelligence artificielle" aria-pressed="false">Intelligence artificielle</button>
+<button class="news-filter" type="button" data-news-filter="Sciences" aria-pressed="false">Sciences</button>
+<button class="news-filter" type="button" data-news-filter="Éducation" aria-pressed="false">Éducation</button>
+</div>
+<p id="news-status" class="news-status" aria-live="polite">Connexion au service d’actualités…</p>
+<div id="news-grid" class="news-grid"></div>
+<article id="news-article" class="news-article" hidden></article>
+</section>
+
+<section class="wrap pad texte" data-vue="confidentiel" hidden>
+<div class="page-h"><h1>Confidentiel</h1></div>
+<h2>Informations du site</h2>
+<p>CONGO HUB est une plateforme éducative pour la RDC et l’Afrique. Elle rassemble des cours d’informatique, de chimie et d’anglais, des items d’examen d’État et des informations.</p>
+<p>Contact : <mark>à compléter</mark></p>
+<h2>Confidentialité</h2>
+<p>Les documents s’ouvrent directement dans la liseuse du site. <mark>À compléter : données éventuellement collectées, durée de conservation et responsable du site.</mark></p>
+</section>
+</main>
+
+<footer class="wrap">
+CONGO HUB<br>
+<a href="#confidentiel">Informations du site</a>
+</footer>
+
+<div id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du document" hidden>
+<div class="lec-haut"><span id="ltitre"></span><button id="fermer" type="button" aria-label="Fermer la lecture">✕</button></div>
+<div id="zone" class="zone"><canvas id="toile" hidden></canvas><p id="lerreur"></p></div>
+<div class="lec-bas">
+<button id="prec" type="button" aria-label="Page précédente">‹</button>
+<span id="page"></span>
+<button id="suiv" type="button" aria-label="Page suivante">›</button>
+<button id="moins" type="button" aria-label="Réduire">−</button>
+<button id="plus" type="button" aria-label="Agrandir">+</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+var root=document.documentElement;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+
+/* URL de déploiement Google Apps Script : à renseigner après publication du script. */
+var NEWS_API_URL='https://script.google.com/macros/s/AKfycbzSxKnRZGrqNVI5U2e_1kCsv2bZR4OMIlWSsQ4x_CROYgcbCuFs8qx8rd222iWGMz8n3w/exec';
+var ARTICLES=[],filtreNews='Toutes';
+function dateNews(v){try{return new Date(v).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
+function afficherNews(){
+  var grid=$('news-grid'),status=$('news-status'),article=$('news-article');
+  article.hidden=true;grid.hidden=false;
+  var visibles=ARTICLES.filter(function(a){return filtreNews==='Toutes'||a.category===filtreNews});
+  grid.innerHTML=visibles.map(function(a,i){return '<article class="news-card"><img src="'+esc(a.image)+'" alt="Illustration : '+esc(a.title)+'" loading="lazy"><div class="news-body"><span class="news-category">'+esc(a.category||'Actualités')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc((a.summary||a.content||'').slice(0,260))+'</p><div class="news-meta">'+esc(dateNews(a.date))+' · '+esc(a.source||'Source')+'</div><a class="news-link" href="#article-'+i+'" data-news-open="'+i+'">Lire l’article</a></div></article>'}).join('');
+  status.textContent=visibles.length?visibles.length+' publication(s) disponible(s).':'Aucune actualité dans cette catégorie pour le moment.';
+}
+async function chargerNews(){
+  var status=$('news-status');
+  if(!NEWS_API_URL||NEWS_API_URL.indexOf('COLLER_ICI')===0){status.textContent='Le flux d’actualités sera disponible après la connexion de Google Apps Script.';return}
+  status.textContent='Chargement des actualités…';
+  var callback='congoHubNewsCallback';
+  window[callback]=function(data){ARTICLES=Array.isArray(data.articles)?data.articles:[];afficherNews();delete window[callback];var old=document.getElementById('congo-hub-rss-script');if(old)old.remove()};
+  var script=document.createElement('script');script.id='congo-hub-rss-script';script.src=NEWS_API_URL+(NEWS_API_URL.indexOf('?')>=0?'&':'?')+'callback='+callback+'&t='+Date.now();
+  script.onerror=function(){status.textContent='Impossible de charger les actualités. Vérifie le déploiement Google Apps Script et la connexion Internet.';delete window[callback];script.remove()};
+  document.head.appendChild(script);
+}
+document.addEventListener('click',function(e){
+  var f=e.target.closest('[data-news-filter]');
+  if(f){filtreNews=f.getAttribute('data-news-filter');document.querySelectorAll('[data-news-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b===f))});afficherNews();return}
+  var l=e.target.closest('[data-news-open]');
+  if(l){e.preventDefault();var a=ARTICLES[Number(l.getAttribute('data-news-open'))];if(!a)return;$('news-grid').hidden=true;$('news-status').textContent='';var box=$('news-article');box.hidden=false;box.innerHTML='<a class="retour" href="#actualites" id="news-back">← Retour aux actualités</a><p class="news-category">'+esc(a.category||'Actualités')+'</p><h2>'+esc(a.title)+'</h2><p class="news-meta">'+esc(dateNews(a.date))+' · '+esc(a.source||'')+'</p><img src="'+esc(a.image)+'" alt="Illustration de l’article"><div class="news-content">'+esc(a.content||a.summary||'Contenu non disponible.')+'</div><p><a class="news-link" href="'+esc(a.url||'#')+'" target="_blank" rel="noopener noreferrer">Consulter la source originale</a></p>';}
+});
+function plural(n,mot){return n+' '+mot+(n>1?'s':'')}
+
+/* Les quatre cours et items de l’accueil, plus la rubrique Actualités (les informations) */
+var SERVICES=[
+{id:'informatique',nom:'Informatique',desc:'Cours et exercices d’informatique.',ico:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'},
+{id:'chimie',nom:'Chimie',desc:'Cours et exercices de chimie.',ico:'<path d="M9 3h6M10 3v6l-5 9.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14.5h9"/>'},
+{id:'anglais',nom:'Anglais',desc:'Cours et exercices d’anglais.',ico:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'},
+{id:'examens',nom:'Items d’examen d’État',desc:'Items et corrigés de l’examen d’État.',ico:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>'}
+];
+var MATIERES=SERVICES.concat([{id:'actualites',nom:'Actualités',desc:'Informations et annonces utiles.'}]);
+function matiere(id){return MATIERES.filter(function(m){return m.id===id})[0]||null}
+
+/* Documents : matière, année (groupe), type, titre et lien du PDF.
+   Laissez fichier vide tant que le PDF n’est pas ajouté. */
+/* Le catalogue est chargé depuis data/cours.json. Pour ajouter un cours,
+   dépose le PDF dans le dossier indiqué et ajoute une entrée dans ce fichier JSON. */
+var DOCUMENTS=[];
+function docsDe(id){return DOCUMENTS.filter(function(d){return d.matiere===id})}
+function ligne(d,meta){
+  var ok=!!d.fichier;
+  return '<button class="row" data-i="'+DOCUMENTS.indexOf(d)+'"'+(ok?'':' disabled')+'><strong>'+esc(d.titre)+'</strong><small>'+esc(meta)+'</small><span class="tag">'+(ok?'Lire':'Bientôt disponible')+'</span></button>';
+}
+
+/* Accueil et recherche : reconstruit la liste après le chargement du catalogue */
+function initialiserCatalogue(){
+  var liste=$('services'),count=$('count'),res=$('resultats'),vide=$('empty');
+  liste.innerHTML=SERVICES.map(function(m){
+    var n=docsDe(m.id).filter(function(d){return !!d.fichier}).length;
+    return '<a class="svc" href="#'+m.id+'"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+m.ico+'</svg></div><h3>'+esc(m.nom)+'</h3><p>'+esc(m.desc)+'</p><p class="meta">'+(n?plural(n,'document'):'Bientôt disponible')+'</p></a>';
+  }).join('');
+  count.textContent=SERVICES.length+' catégories';
+  $('q').oninput=function(e){
+    var t=norm(e.target.value.trim());
+    if(!t){res.hidden=true;res.innerHTML='';liste.hidden=false;vide.hidden=true;count.textContent=SERVICES.length+' catégories';return}
+    var trouves=DOCUMENTS.filter(function(d){var m=matiere(d.matiere);return norm([d.titre,d.type,d.groupe,m?m.nom:''].join(' ')).indexOf(t)>-1});
+    liste.hidden=true;res.hidden=false;
+    res.innerHTML=trouves.map(function(d){var m=matiere(d.matiere);return ligne(d,(m?m.nom:'')+', '+d.groupe)}).join('');
+    count.textContent=plural(trouves.length,'résultat');vide.hidden=trouves.length>0;
+  };
+}
+async function chargerCatalogue(){
+  try{
+    var reponse=await fetch('data/cours.json',{cache:'no-store'});
+    if(!reponse.ok)throw new Error('HTTP '+reponse.status);
+    var donnees=await reponse.json();
+    DOCUMENTS=Array.isArray(donnees.documents)?donnees.documents:[];
+    DOCUMENTS=DOCUMENTS.filter(function(d){return d&&['informatique','chimie','anglais','examens'].indexOf(d.matiere)>=0&&d.titre&&d.fichier;});
+  }catch(err){
+    console.warn('Catalogue CONGO HUB non chargé :',err);
+    DOCUMENTS=[];
+  }
+  initialiserCatalogue();
+}
+
+/* Pages de matière, classées par année */
+function afficherMatiere(m){
+  $('mtitre').textContent=m.nom;
+  $('mdesc').textContent=m.desc;
+  var par={},ordre=[];
+  docsDe(m.id).forEach(function(d){if(!par[d.groupe]){par[d.groupe]=[];ordre.push(d.groupe)}par[d.groupe].push(d)});
+  ordre.sort(function(a,b){return (parseInt(a,10)||99)-(parseInt(b,10)||99)||a.localeCompare(b)});
+  $('groupes').innerHTML=ordre.length?ordre.map(function(g){return '<h3 class="grp">'+esc(g)+'</h3>'+par[g].map(function(d){return ligne(d,d.type)}).join('')}).join(''):'<p class="empty">Aucun document pour le moment.</p>';
+}
+
+/* Navigation par ancre */
+var NAV={accueil:'',education:'education',actualites:'actualites',confidentiel:'confidentiel'};
+function route(){
+  var v=location.hash.slice(1)||'accueil';
+  var m=matiere(v);
+  var vue=v==='actualites'?'news':(m?'matiere':(v==='education'?'education':(v==='confidentiel'?'confidentiel':'accueil')));
+  document.querySelectorAll('[data-vue]').forEach(function(el){el.hidden=el.getAttribute('data-vue')!==vue});
+  if(m&&v!=='actualites')afficherMatiere(m);
+  if(vue==='news')chargerNews();
+  var cle=vue==='news'?'actualites':(m?'education':(vue==='education'?'education':NAV[vue]));
+  document.querySelectorAll('.menu a').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-nav')===cle)});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* Mode clair et mode sombre */
+var mode=$('mode');
+function sombre(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
+function libelle(){mode.textContent=sombre()?'Mode clair':'Mode sombre'}
+try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-theme',sv)}catch(err){}
+libelle();
+mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
+
+/* Liseuse PDF intégrée, sans bouton de téléchargement */
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var pdf=null,num=1,zoom=1,tache=null,zone=$('zone'),toile=$('toile');
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button.row'):null;
+  if(b&&!b.disabled)ouvrir(DOCUMENTS[Number(b.getAttribute('data-i'))]);
+});
+async function ouvrir(d){
+  $('lecteur').hidden=false;
+  $('ltitre').textContent=d.titre;
+  num=1;zoom=1;zone.scrollTop=0;
+  toile.hidden=true;
+  $('lerreur').textContent='Chargement…';
+  try{
+    pdf=await pdfjsLib.getDocument({url:d.fichier,isEvalSupported:false}).promise;
+    toile.hidden=false;
+    $('lerreur').textContent='';
+    await rendre();
+  }catch(err){
+    toile.hidden=true;
+    $('lerreur').textContent='Ce document ne peut pas être affiché pour le moment.';
+  }
+}
+async function rendre(){
+  if(!pdf)return;
+  if(tache)tache.cancel();
+  var p=await pdf.getPage(num);
+  var largeur=(zone.clientWidth-16)*zoom;
+  var v1=p.getViewport({scale:1});
+  var v=p.getViewport({scale:largeur/v1.width*(window.devicePixelRatio||1)});
+  toile.width=v.width;
+  toile.height=v.height;
+  toile.style.width=largeur+'px';
+  toile.style.height=(largeur*v1.height/v1.width)+'px';
+  tache=p.render({canvasContext:toile.getContext('2d'),viewport:v});
+  try{await tache.promise}catch(err){}
+  $('page').textContent=num+' / '+pdf.numPages;
+  $('prec').disabled=num<=1;
+  $('suiv').disabled=num>=pdf.numPages;
+}
+$('prec').onclick=function(){if(num>1){num--;zone.scrollTop=0;rendre()}};
+$('suiv').onclick=function(){if(pdf&&num<pdf.numPages){num++;zone.scrollTop=0;rendre()}};
+$('plus').onclick=function(){zoom=Math.min(3,zoom+.25);rendre()};
+$('moins').onclick=function(){zoom=Math.max(1,zoom-.25);rendre()};
+$('fermer').onclick=function(){if(tache)tache.cancel();if(pdf)pdf.destroy();pdf=null;tache=null;$('lecteur').hidden=true};
+zone.oncontextmenu=function(e){e.preventDefault()};
+
+chargerCatalogue().then(function(){route()});
+})();
+</script>
+</body>
+</html>
