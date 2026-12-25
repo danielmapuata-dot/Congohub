@@ -257,8 +257,22 @@ async function chargerCatalogue(){
     var reponse=await fetch('data/cours.json',{cache:'no-store'});
     if(!reponse.ok)throw new Error('HTTP '+reponse.status);
     var donnees=await reponse.json();
-    DOCUMENTS=Array.isArray(donnees.documents)?donnees.documents:[];
-    DOCUMENTS=DOCUMENTS.filter(function(d){return d&&['informatique','chimie','anglais','examens'].indexOf(d.matiere)>=0&&d.titre&&d.fichier;});
+    var correspondance={
+      'informatique':'informatique',
+      'chimie':'chimie',
+      'anglais':'anglais',
+      'items-exetat':'examens'
+    };
+    if(!Array.isArray(donnees))throw new Error('Format JSON incorrect');
+    DOCUMENTS=donnees.map(function(d){
+      return {
+        matiere:correspondance[d.categorie]||'',
+        groupe:d.sousCategorie||'Autres',
+        type:d.sousCategorie||'Cours',
+        titre:d.titre,
+        fichier:d.fichier
+      };
+    }).filter(function(d){return d.matiere&&d.titre&&d.fichier;});
   }catch(err){
     console.warn('Catalogue CONGO HUB non chargé :',err);
     DOCUMENTS=[];
