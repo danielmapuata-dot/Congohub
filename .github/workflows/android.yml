@@ -1,55 +1,60 @@
 name: Build CONGO HUB Android
 
 on:
-  workflow_dispatch:
-  push:
-    branches:
-      - application-android
+workflow_dispatch:
+push:
+branches:
+- application-android
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
+build:
+runs-on: ubuntu-latest
 
-    steps:
-      - name: Recuperer le projet
-        uses: actions/checkout@v4
+steps:
+  - name: Recuperer le projet
+    uses: actions/checkout@v4
 
-      - name: Installer Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+  - name: Installer Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: 22
 
-      - name: Installer Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+  - name: Installer Java
+    uses: actions/setup-java@v4
+    with:
+      distribution: temurin
+      java-version: 21
 
-      - name: Installer les dependances
-        run: npm install
+  - name: Installer les dependances
+    run: npm install
 
-      - name: Preparer les fichiers du site
-        run: |
-          mkdir -p www
-          cp index.html www/
-          cp -r data www/
-          cp -r cours www/
-          cp ads.txt www/
+  - name: Preparer les fichiers du site
+    run: |
+      mkdir -p www
+      cp index.html www/
+      for dossier in data cours css js assets images; do
+        if [ -d "$dossier" ]; then
+          cp -r "$dossier" www/
+        fi
+      done
+      if [ -f ads.txt ]; then
+        cp ads.txt www/
+      fi
 
-      - name: Ajouter Android
-        run: npx cap add android
+  - name: Ajouter Android
+    run: npx cap add android
 
-      - name: Synchroniser Capacitor
-        run: npx cap sync android
+  - name: Synchroniser Capacitor
+    run: npx cap sync android
 
-      - name: Construire APK
-        run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+  - name: Construire APK
+    run: |
+      cd android
+      chmod +x gradlew
+      ./gradlew assembleDebug
 
-      - name: Publier APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: CONGO-HUB-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+  - name: Publier APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: CONGO-HUB-APK
+      path: android/app/build/outputs/apk/debug/app-debug.apk
