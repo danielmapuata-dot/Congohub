@@ -1,18 +1,13 @@
 name: Build CONGO HUB Android
 
-on:
-workflow_dispatch:
-push:
-branches:
-- application-android
+'on': [push, workflow_dispatch]
 
 jobs:
 build:
 runs-on: ubuntu-latest
-
 steps:
-  - name: Recuperer le projet
-    uses: actions/checkout@v4
+- name: Recuperer le projet
+uses: actions/checkout@v4
 
   - name: Installer Node.js
     uses: actions/setup-node@v4
