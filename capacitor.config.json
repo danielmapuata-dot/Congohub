@@ -3,6 +3,7 @@
   "appName": "CONGO HUB",
   "webDir": "www",
   "server": {
+    "url": "https://congohub.pages.dev",
     "androidScheme": "https"
   }
 }
