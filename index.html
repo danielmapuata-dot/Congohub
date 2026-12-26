@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!DOCTYPE html><html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,6 +60,7 @@ a.svc:hover h3{text-decoration:underline;text-underline-offset:4px}
 .page-h p{margin:8px 0 0;color:var(--mute)}
 .texte h2{font-size:clamp(1.3rem,3vw,1.6rem);margin:36px 0 8px}
 .texte p{margin:0 0 12px;max-width:44em}
+.texte a{color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 mark{background:var(--sun);color:#0d1b2e;padding:0 4px;border-radius:2px}
 .lecteur{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--paper)}
 .lec-haut{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:var(--card);border-bottom:1px solid var(--rule)}
@@ -73,7 +73,6 @@ mark{background:var(--sun);color:#0d1b2e;padding:0 4px;border-radius:2px}
 .lec-bas button:disabled{opacity:.35;cursor:default}
 #page{min-width:84px;text-align:center;font-weight:700}
 footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
-/* Actualités : extension ajoutée sans modifier l'identité visuelle existante */
 .news-intro{margin:8px 0 22px;color:var(--mute);max-width:48em}
 .news-tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
 .news-filter{font:inherit;padding:9px 13px;border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:2px;cursor:pointer}
@@ -109,9 +108,7 @@ footer a{color:var(--sky)}
 <nav class="menu" aria-label="Rubriques">
 <a href="#education" data-nav="education">Éducation</a><a href="#actualites" data-nav="actualites">Actualités</a><a href="#confidentiel" data-nav="confidentiel">Confidentiel</a>
 </nav>
-</div>
-
-<main>
+</div><main>
 <section class="hero" data-vue="accueil">
 <div class="wrap">
 <h1><span>Apprendre</span><span>S’informer</span><span>Innover</span><span>Partager</span></h1>
@@ -121,22 +118,16 @@ footer a{color:var(--sky)}
 <input id="q" type="search" placeholder="Chercher un cours, un item ou une information…" autocomplete="off">
 </form>
 </div>
-</section>
-
-<section class="wrap services" data-vue="education" hidden>
+</section><section class="wrap services" data-vue="education" hidden>
 <div class="page-h"><h1>Éducation</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div><div class="sec"><h2>Nos catégories</h2><p id="count" aria-live="polite"></p></div>
 <div id="services" class="list"></div>
 <div id="resultats" class="list" hidden></div>
 <p class="empty" id="empty" hidden>Rien ne correspond. Essayez un mot comme « examen » ou « chimie ».</p>
-</section>
-
-<section class="wrap pad" data-vue="matiere" hidden>
+</section><section class="wrap pad" data-vue="matiere" hidden>
 <a class="retour" href="#accueil">Retour aux services</a>
 <div class="page-h"><h1 id="mtitre"></h1><p id="mdesc"></p></div>
 <div id="groupes"></div>
-</section>
-
-<section class="wrap pad" data-vue="news" hidden>
+</section><section class="wrap pad" data-vue="news" hidden>
 <div class="page-h"><h1>Actualités</h1><p class="news-intro">Les dernières informations sur la technologie, l’intelligence artificielle, les sciences et l’éducation.</p></div>
 <div class="news-tools" aria-label="Filtrer les actualités">
 <button class="news-filter" type="button" data-news-filter="Toutes" aria-pressed="true">Toutes</button>
@@ -148,24 +139,26 @@ footer a{color:var(--sky)}
 <p id="news-status" class="news-status" aria-live="polite">Connexion au service d’actualités…</p>
 <div id="news-grid" class="news-grid"></div>
 <article id="news-article" class="news-article" hidden></article>
+</section><!-- SECTION CONFIDENTIALITÉ MODIFIÉE --><section class="wrap pad texte" data-vue="confidentiel" hidden>
+<div class="page-h">
+<h1>Confidentialité et mentions légales</h1>
+<p>Informations officielles concernant la plateforme CONGO HUB.</p>
+</div><h2>1. Présentation du site</h2>
+<p>CONGO HUB est une plateforme éducative et informative destinée à faciliter l'accès aux connaissances en RDC et en Afrique. Elle propose des cours, des documents pédagogiques et des actualités.</p><h2>2. Responsable et contact</h2>
+<p>Pour toute question concernant le site, son contenu ou la confidentialité, vous pouvez contacter l'équipe de CONGO HUB :</p>
+<p>Adresse électronique : <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a></p><h2>3. Données personnelles</h2>
+<p>CONGO HUB ne demande pas la création d'un compte pour consulter les contenus disponibles. Le site ne propose pas de formulaire d'inscription dans sa version actuelle.</p>
+<p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF et le service d'actualités, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p><h2>4. Stockage local</h2>
+<p>Le site utilise le stockage local du navigateur pour mémoriser le choix du mode clair ou sombre. Cette préférence reste enregistrée sur l'appareil de l'utilisateur.</p><h2>5. Documents et consultation</h2>
+<p>Les documents pédagogiques sont proposés dans une liseuse intégrée afin de faciliter leur consultation. L'absence de bouton de téléchargement ne garantit toutefois pas qu'un document ne puisse jamais être récupéré par d'autres moyens techniques.</p><h2>6. Services externes</h2>
+<p>CONGO HUB utilise certains services externes pour afficher les polices, les documents PDF et les actualités. Ces services disposent de leurs propres règles de confidentialité.</p><h2>7. Mise à jour</h2>
+<p>Cette politique peut être actualisée lorsque les fonctionnalités ou les services de CONGO HUB évoluent.</p>
+<p>Pour toute demande relative à ces informations, écrivez à <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a>.</p>
 </section>
-
-<section class="wrap pad texte" data-vue="confidentiel" hidden>
-<div class="page-h"><h1>Confidentiel</h1></div>
-<h2>Informations du site</h2>
-<p>CONGO HUB est une plateforme éducative pour la RDC et l’Afrique. Elle rassemble des cours d’informatique, de chimie et d’anglais, des items d’examen d’État et des informations.</p>
-<p>Contact : <mark>à compléter</mark></p>
-<h2>Confidentialité</h2>
-<p>Les documents s’ouvrent directement dans la liseuse du site. <mark>À compléter : données éventuellement collectées, durée de conservation et responsable du site.</mark></p>
-</section>
-</main>
-
-<footer class="wrap">
+</main><footer class="wrap">
 CONGO HUB<br>
 <a href="#confidentiel">Informations du site</a>
-</footer>
-
-<div id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du document" hidden>
+</footer><div id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du document" hidden>
 <div class="lec-haut"><span id="ltitre"></span><button id="fermer" type="button" aria-label="Fermer la lecture">✕</button></div>
 <div id="zone" class="zone"><canvas id="toile" hidden></canvas><p id="lerreur"></p></div>
 <div class="lec-bas">
@@ -175,17 +168,13 @@ CONGO HUB<br>
 <button id="moins" type="button" aria-label="Réduire">−</button>
 <button id="plus" type="button" aria-label="Agrandir">+</button>
 </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
 (function(){
 var root=document.documentElement;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 
-/* URL de déploiement Google Apps Script : à renseigner après publication du script. */
 var NEWS_API_URL='https://script.google.com/macros/s/AKfycbzSxKnRZGrqNVI5U2e_1kCsv2bZR4OMIlWSsQ4x_CROYgcbCuFs8qx8rd222iWGMz8n3w/exec';
 var ARTICLES=[],filtreNews='Toutes';
 function dateNews(v){try{return new Date(v).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}}
@@ -214,7 +203,6 @@ document.addEventListener('click',function(e){
 });
 function plural(n,mot){return n+' '+mot+(n>1?'s':'')}
 
-/* Les quatre cours et items de l’accueil, plus la rubrique Actualités (les informations) */
 var SERVICES=[
 {id:'informatique',nom:'Informatique',desc:'Cours et exercices d’informatique.',ico:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'},
 {id:'chimie',nom:'Chimie',desc:'Cours et exercices de chimie.',ico:'<path d="M9 3h6M10 3v6l-5 9.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 14.5h9"/>'},
@@ -224,18 +212,12 @@ var SERVICES=[
 var MATIERES=SERVICES.concat([{id:'actualites',nom:'Actualités',desc:'Informations et annonces utiles.'}]);
 function matiere(id){return MATIERES.filter(function(m){return m.id===id})[0]||null}
 
-/* Documents : matière, année (groupe), type, titre et lien du PDF.
-   Laissez fichier vide tant que le PDF n’est pas ajouté. */
-/* Le catalogue est chargé depuis data/cours.json. Pour ajouter un cours,
-   dépose le PDF dans le dossier indiqué et ajoute une entrée dans ce fichier JSON. */
 var DOCUMENTS=[];
 function docsDe(id){return DOCUMENTS.filter(function(d){return d.matiere===id})}
 function ligne(d,meta){
   var ok=!!d.fichier;
   return '<button class="row" data-i="'+DOCUMENTS.indexOf(d)+'"'+(ok?'':' disabled')+'><strong>'+esc(d.titre)+'</strong><small>'+esc(meta)+'</small><span class="tag">'+(ok?'Lire':'Bientôt disponible')+'</span></button>';
 }
-
-/* Accueil et recherche : reconstruit la liste après le chargement du catalogue */
 function initialiserCatalogue(){
   var liste=$('services'),count=$('count'),res=$('resultats'),vide=$('empty');
   liste.innerHTML=SERVICES.map(function(m){
@@ -279,8 +261,6 @@ async function chargerCatalogue(){
   }
   initialiserCatalogue();
 }
-
-/* Pages de matière, classées par année */
 function afficherMatiere(m){
   $('mtitre').textContent=m.nom;
   $('mdesc').textContent=m.desc;
@@ -289,8 +269,6 @@ function afficherMatiere(m){
   ordre.sort(function(a,b){return (parseInt(a,10)||99)-(parseInt(b,10)||99)||a.localeCompare(b)});
   $('groupes').innerHTML=ordre.length?ordre.map(function(g){return '<h3 class="grp">'+esc(g)+'</h3>'+par[g].map(function(d){return ligne(d,d.type)}).join('')}).join(''):'<p class="empty">Aucun document pour le moment.</p>';
 }
-
-/* Navigation par ancre */
 var NAV={accueil:'',education:'education',actualites:'actualites',confidentiel:'confidentiel'};
 function route(){
   var v=location.hash.slice(1)||'accueil';
@@ -305,7 +283,6 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 
-/* Mode clair et mode sombre */
 var mode=$('mode');
 function sombre(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
 function libelle(){mode.textContent=sombre()?'Mode clair':'Mode sombre'}
@@ -313,7 +290,6 @@ try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-
 libelle();
 mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
 
-/* Liseuse PDF intégrée, sans bouton de téléchargement */
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 var pdf=null,num=1,zoom=1,tache=null,zone=$('zone'),toile=$('toile');
 document.addEventListener('click',function(e){
@@ -362,6 +338,5 @@ zone.oncontextmenu=function(e){e.preventDefault()};
 
 chargerCatalogue().then(function(){route()});
 })();
-</script>
-</body>
+</script></body>
 </html>
