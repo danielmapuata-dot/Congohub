@@ -467,13 +467,13 @@ CONGO HUB<br>
     <div class="manuel">
       <p>Réussissez <b>7 bonnes réponses consécutives</b> pour remporter <b>1 000 000 points</b>.</p>
       <p>Chaque bonne réponse fait monter le gain fictif : 100, 500, 1 000, 5 000, 10 000, 50 000, puis 1 000 000 points.</p>
-      <p>Vous commencez avec <b>3 chances</b>. Une mauvaise réponse en retire une : la proposition choisie se bloque et vous pouvez répondre à nouveau. À la troisième erreur, la partie est terminée.</p>
+      <p><b>Une seule mauvaise réponse</b> et la partie recommence depuis la première question, avec de nouvelles questions tirées au hasard.</p>
       <p>La partie est sauvegardée automatiquement dans ce navigateur, et le bouton Reprendre la retrouve. Les gains sont fictifs.</p>
     </div>
     <button class="btn" type="button" data-jm="accueil">Retour</button>
   </section>
   <section id="jm-jeu" class="ecran">
-    <div class="hud"><div id="jm-vies" aria-label="Chances restantes"></div><div id="jm-gain">0 points</div></div>
+    <div class="hud"><div></div><div id="jm-gain">0 points</div></div>
     <ol class="echelle" id="jm-echelle"></ol>
     <div class="progres" id="jm-progres"></div>
     <div class="carte" id="jm-carte">
@@ -1049,7 +1049,7 @@ const BANQUE = [
 {"id":"SPO-20","c":"Sport","s":"Football","q":"Quel pays a remporté la Coupe d'Afrique des nations (CAN) le plus souvent ?","a":["Cameroun","Nigeria","Égypte","Ghana"],"r":2,"x":"L'Égypte est la nation la plus titrée de l'histoire de la CAN.","n":2}
 ];
 const GAINS = [100, 500, 1000, 5000, 10000, 50000, 1000000];
-const CLE = 'congo_millionnaire_partie_v1';
+const CLE = 'congo_millionnaire_partie_v2';
 const $ = id => document.getElementById('jm-' + id);
 const fmt = n => n.toLocaleString('fr-FR') + ' points';
 const stock = {
@@ -1082,13 +1082,13 @@ function voir(id) {
 function accueil() {
   clearTimeout(minuterie); verrou = false;
   const s = stock.lire();
-  if (s && (s.v <= 0 || s.i >= 7)) stock.effacer();
+  if (s && s.i >= 7) stock.effacer();
   $('btnReprendre').hidden = !stock.lire();
   voir('accueil');
 }
 function nouvellePartie() {
   clearTimeout(minuterie); verrou = false;
-  S = { i: 0, v: 3, g: 0, m: [], q: tirer() };
+  S = { i: 0, g: 0, m: [], q: tirer() };
   stock.ecrire(S);
   $('pop').hidden = true; $('fin').hidden = true;
   voir('jeu'); afficher();
@@ -1123,7 +1123,6 @@ function afficher() {
   majAffichage();
 }
 function majAffichage() {
-  $('vies').innerHTML = [0, 1, 2].map(k => `<span class="${k < S.v ? '' : 'perdue'}">♥</span>`).join('');
   $('gain').textContent = fmt(S.g);
   $('echelle').innerHTML = GAINS.map((g, k) => `<li class="${k < S.i ? 'fait' : k === S.i ? 'cur' : ''}">${g.toLocaleString('fr-FR')}</li>`).join('');
   $('progres').textContent = 'Bonnes réponses : ' + S.i + ' / 7';
@@ -1134,4 +1133,11 @@ function repondre(btn) {
   if (+btn.dataset.o === b.r) {
     verrou = true;
     btn.classList.add('ok');
-    app.querySelectorAll('.rep').forEach
+    app.querySelectorAll('.rep').forEach(x => x.disabled = true);
+    S.g = GAINS[S.i];
+    S.i++;
+    S.m = [];
+    stock.ecrire(S);
+    majAffichage();
+    const g = $('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump');
+    minuterie =
