@@ -1,12 +1,16 @@
-<!DOCTYPE html><html lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="Gagm5GLlXOCwrzSeViAeuE2iVxJbfblLfpPjcDQtVm0" />
 <title>CONGO HUB</title>
-<meta name="description" content="CONGO HUB : cours d’informatique, chimie, anglais et items d’examen d’État.">
-<meta name="claude:search" content="CONGO HUB est une plateforme éducative pour la RDC et l’Afrique, avec des cours d’informatique, de chimie et d’anglais, des items d’examen d’État et des informations. Les documents classés par année s’ouvrent dans une liseuse PDF intégrée, et les modes clair et sombre sont disponibles.">
+<meta name="description" content="CONGO HUB : cours d’informatique, chimie, anglais, items d’examen d’État, actualités, jeu de quiz et chat.">
+<meta name="claude:search" content="CONGO HUB est une plateforme éducative pour la RDC et l’Afrique, avec des cours d’informatique, de chimie et d’anglais, des items d’examen d’État, des informations, le jeu Congo Millionnaire et un bot de discussion.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+
+<!-- ========== STYLE DU SITE ========== -->
 <style>
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -19,14 +23,10 @@ h1,h2,h3{font-weight:700}
 .wrap{width:calc(100% - 32px);max-width:1120px;margin:0 auto}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 12px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.08em}
 .brand svg{width:36px;height:36px;flex:none}
 .mode{font:inherit;font-size:14px;font-weight:500;padding:9px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;cursor:pointer;white-space:nowrap}
-.menu{display:flex;gap:6px 20px;overflow-x:auto;padding:8px 0 14px;white-space:nowrap;scrollbar-width:none;border-bottom:1px solid var(--rule)}
-.menu::-webkit-scrollbar{display:none}
-.menu a{color:var(--ink);text-decoration:none;font-size:15px;padding:4px 0;border-bottom:3px solid transparent}
-.menu a:hover,.menu a.actif{border-bottom-color:var(--sun)}
 .hero{background:var(--blue);color:#fff;padding:48px 0 44px}
 .hero h1{margin:0;font-size:clamp(2.5rem,10vw,5.5rem);line-height:.98;letter-spacing:-.02em}
 .hero h1 span{display:block}
@@ -94,21 +94,269 @@ footer{margin-top:56px;padding:24px 0 36px;border-top:1px solid var(--rule);colo
 .news-article h2{margin:18px 0 8px}
 .news-article .news-content{white-space:pre-line;line-height:1.8;color:var(--ink)}
 footer a{color:var(--sky)}
+
+/* Cartes d’accueil */
+.portes{padding-top:32px}
+.portes-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:720px){.portes-grille{grid-template-columns:repeat(4,1fr)}}
+.porte{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.porte svg{width:30px;height:30px;fill:none;color:var(--sky);stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.porte small{color:var(--mute);font-size:14px;line-height:1.4}
+.compte{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;color:var(--mute);font-size:14px}
+.compte p{margin:0;overflow-wrap:anywhere}
+
+/* Boutons du haut : deux rangées de trois sur téléphone */
+.barre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;padding:0 0 14px}
+.menu{display:contents}
+.menu a,.fab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 4px;border:1px solid transparent;border-radius:999px;font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.menu a svg,.fab svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu a.rouge{background:#c8102e;color:#fff}
+.menu a.noir{background:#111;color:#fff;border-color:rgba(255,255,255,.4)}
+.menu a.jaune{background:var(--sun);color:#0d1b2e}
+.menu a.actif{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.fab.vert{background:#12803c;color:#fff}
+@media(min-width:720px){.barre{display:flex;flex-wrap:wrap;gap:10px}.menu a,.fab{padding:0 18px;font-size:14px}}
+@media(max-width:350px){.menu a svg,.fab svg{display:none}}
+.fab-jeu{background:var(--sun);color:#0d1b2e}
+.fab-chat{background:var(--blue);color:#fff}
+
+/* Fenêtre de chat */
+.chat{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:var(--card)}
+@media(min-width:600px){.chat{inset:auto 16px 16px auto;width:380px;height:min(560px,calc(100vh - 32px));border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}}
+.chat-haut{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--blue);color:#fff}
+.chat-haut button{width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.chat-fil{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bulle{flex:none;max-width:85%;align-self:flex-start;padding:10px 13px;border-radius:14px;background:var(--paper);white-space:pre-line;overflow-wrap:anywhere}
+.bulle.moi{align-self:flex-end;background:var(--blue);color:#fff}
+.choix{flex:none;display:flex;flex-wrap:wrap;gap:8px}
+.choix button{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;cursor:pointer;text-align:left}
+.chat-form{display:flex;gap:8px;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink)}
+.chat-form button{font:inherit;font-weight:700;padding:0 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;cursor:pointer}
+</style>
+
+<!-- ========== STYLE DE L’INTRODUCTION ========== -->
+<style>
+#intro-app{--navy:#071A45;--signal:#2563EB;--ice:#9FD8FF;--text:#EEF6FF;--muted:#8DA0C0;--glass:rgba(10,20,44,.74);position:fixed;inset:0;z-index:80;overflow-x:hidden;overflow-y:auto;background:#04070E;color:var(--text);color-scheme:dark;font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:normal}
+#fx,#intro-app .aurora,#intro-app .grid,#intro-app .books{position:fixed;pointer-events:none}
+#fx{inset:0;width:100%;height:100%}
+#intro-app .aurora{inset:-20%;background:radial-gradient(40% 35% at 30% 30%,rgba(37,99,235,.35),transparent 70%),radial-gradient(35% 30% at 75% 72%,rgba(56,189,248,.16),transparent 70%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
+#intro-app .grid{left:-50%;right:-50%;bottom:-8%;height:70vh;background-image:linear-gradient(rgba(159,216,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(159,216,255,.2) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 80%);mask-image:linear-gradient(to top,#000 10%,transparent 80%);animation:move 6s linear infinite}
+@keyframes move{to{background-position:0 64px}}
+#intro-app .books{inset:0;overflow:hidden;transition:opacity .6s}
+#intro-app.auth-open .books{opacity:0}
+#intro-app .fb{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);color:rgba(159,216,255,.42);fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;animation:floatup var(--d) linear var(--l) infinite}
+@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}12%,85%{opacity:.9}100%{transform:translateY(-125vh) rotate(18deg);opacity:0}}
+#intro-app .pic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--ice)}
+#intro-app .intro-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+#intro{width:100%;display:flex;flex-direction:column;align-items:center}
+#intro-app .hud-wrap{position:relative;width:clamp(150px,38vw,188px);aspect-ratio:1;animation:in-scale 1.2s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes in-scale{from{opacity:0;transform:scale(.7);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#intro-app .hud{position:absolute;inset:0;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
+#intro-app .badge{position:absolute;inset:14%;border-radius:24%;background:var(--navy);overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px rgba(159,216,255,.3),0 0 46px rgba(37,99,235,.55)}
+#intro-app .badge img{width:100%;height:100%;object-fit:contain;display:block}
+#intro-app .badge::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(90deg,transparent,rgba(159,216,255,.5),transparent);transform:skewX(-14deg);animation:sweep 4.6s ease-in-out 1.4s infinite}
+@keyframes sweep{0%{left:-50%}60%,100%{left:120%}}
+#intro-app .orbit{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(159,216,255,.2);animation:spin 9s linear infinite}
+#intro-app .orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ice);box-shadow:0 0 14px var(--ice)}
+#intro-app .orbit.o2{inset:-16px;border:1px dashed rgba(37,99,235,.5);animation-duration:22s;animation-direction:reverse}
+#intro-app .orbit.o2::after{top:-4px;width:8px;height:8px;margin-left:-4px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
+#intro-app .corner{position:absolute;width:24px;height:24px;border:2px solid var(--ice);animation:pulse 3s ease-in-out infinite}
+#intro-app .c1{top:-8px;left:-8px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+#intro-app .c2{top:-8px;right:-8px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+#intro-app .c3{bottom:-8px;right:-8px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+#intro-app .c4{bottom:-8px;left:-8px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#intro-app .stage{position:relative;width:100%;max-width:640px;min-height:220px;margin-top:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#intro-app .stage.exit{animation:exit .9s ease forwards}
+@keyframes exit{to{opacity:0;filter:blur(14px);transform:translateY(-10px) scale(1.02)}}
+#intro-app .line{margin:0;color:var(--muted);font-size:clamp(1.02rem,2.8vw,1.2rem);line-height:1.7}
+#intro-app .line:not(:empty){margin-bottom:.6em}
+#intro-app .line.big{color:var(--text);font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(1.9rem,6.4vw,3rem);line-height:1.15;text-shadow:0 0 26px rgba(37,99,235,.85)}
+#intro-app .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px);animation:word 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes word{to{opacity:1;filter:blur(0);transform:none}}
+#intro-app .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+#intro-app .chip{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(12,26,56,.6);border:1px solid rgba(159,216,255,.22);font-size:.95rem;opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#intro-app .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+#intro-app .btn{position:relative;overflow:hidden;min-height:52px;padding:14px 30px;border:0;border-radius:12px;background:linear-gradient(135deg,#3B82F6,var(--signal) 50%,#1E40AF);color:#fff;font:600 1rem/1 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 40px -12px rgba(37,99,235,.9);animation:rise .8s cubic-bezier(.2,.8,.2,1) both;transition:box-shadow .25s}
+#intro-app .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.8s ease-in-out 1.6s infinite}
+@keyframes shine{0%,50%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+#intro-app .btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 50px -10px rgba(37,99,235,1)}
+#intro-app .btn:disabled{opacity:.6;cursor:wait}
+#intro-app .btn.ghost{background:rgba(159,216,255,.05);color:var(--ice);box-shadow:inset 0 0 0 1px rgba(159,216,255,.35)}
+#intro-app .btn.ghost::after{display:none}
+#intro-app .auth{width:100%;max-width:380px;margin-top:24px;display:grid;gap:14px;padding:24px;border-radius:18px;background:var(--glass);border:1px solid rgba(159,216,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px -30px #000;text-align:left;animation:rise .7s both}
+#intro-app .auth h2{margin:0;font-family:'Chakra Petch',sans-serif;font-size:1.5rem;text-align:center}
+#intro-app .auth label{display:grid;gap:7px;font-size:.88rem;color:var(--muted)}
+#intro-app .auth input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(159,216,255,.25);background:rgba(4,10,24,.85);color:var(--text);font:inherit;font-size:16px}
+#intro-app .auth input:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+#intro-app .auth .btn{width:100%}
+#intro-app .msg{min-height:1.4em;margin:0;font-size:.9rem;text-align:center;color:var(--muted)}
+#intro-app .msg.err{color:#FF9A9A}
+#intro-app .msg.ok{color:var(--ice)}
+#intro-app .link{justify-self:center;padding:6px 10px;background:none;border:0;color:var(--ice);font:inherit;cursor:pointer;text-decoration:underline}
+</style>
+
+<!-- ========== STYLE DU JEU ========== -->
+<style>
+#jeu-app{--fond:#03071c;--texte:#eef4ff;--or:#ffd45c;--cyan:#7fd8ff;--vert:#3fe59a;--rouge:#ff4d5e;position:fixed;inset:0;z-index:60;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% -10%,#1d43b8 0%,#0a1650 38%,var(--fond) 78%);color:var(--texte);color-scheme:dark;font-family:Rajdhani,"Trebuchet MS",Arial,sans-serif;line-height:normal}
+#jeu-app::before,#jeu-app::after{content:"";position:fixed;pointer-events:none;z-index:0}
+#jeu-app::before{inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 63% 48%,#bfe4ff,transparent),radial-gradient(2px 2px at 38% 84%,#fff8dc,transparent),radial-gradient(1px 1px at 88% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 74% 92%,#9fd7ff,transparent);background-size:360px 360px;opacity:.8;animation:scintille 50s linear infinite}
+#jeu-app::after{left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(127,216,255,.09) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 5%,transparent 55%);mask-image:radial-gradient(circle,#000 5%,transparent 55%);animation:tourne 60s linear infinite}
+#jm-app{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#jeu-app .quitter{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-height:40px;padding:0 14px;border:1px solid rgba(127,216,255,.6);border-radius:999px;background:rgba(4,12,48,.85);color:#fff;font:700 15px Rajdhani,Arial,sans-serif;cursor:pointer}
+#jeu-app .ecran{display:none;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:580px}
+#jeu-app .ecran.actif{display:flex}
+#jm-jeu{position:relative}
+#jeu-app .logo{display:flex;flex-direction:column;align-items:center;text-align:center}
+#jeu-app .pre{font:700 15px Orbitron,"Arial Black",sans-serif;letter-spacing:8px;color:var(--cyan);text-shadow:0 0 12px rgba(127,216,255,.8)}
+#jeu-app .titre{margin:6px 0 24px;font:900 clamp(32px,9.5vw,56px)/1.05 Orbitron,"Arial Black",sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 6px #fff,0 0 22px var(--or),0 0 48px rgba(47,107,255,.9);animation:respire 4s ease-in-out infinite}
+#jeu-app .titre.petit{margin:0 0 6px;font-size:clamp(22px,6vw,32px);animation:none}
+@keyframes respire{50%{text-shadow:0 0 6px #fff,0 0 34px var(--or),0 0 70px rgba(47,107,255,1)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes scintille{to{background-position:360px 360px}}
+#jeu-app .btn{position:relative;isolation:isolate;overflow:hidden;min-width:min(78vw,280px);padding:16px 26px;border:0;border-radius:16px;cursor:pointer;font:900 16px Orbitron,"Arial Black",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,40,.55);background:linear-gradient(180deg,#6aa2ff 0%,#2b5ff0 48%,#1640b4 52%,#0f2f8e 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,50,.4),0 7px 0 #071a5e,0 14px 26px rgba(0,0,0,.55),0 0 28px rgba(47,107,255,.6);transition:transform .12s,box-shadow .12s,filter .2s}
+#jeu-app .btn::before{content:"";position:absolute;z-index:-1;left:6%;right:6%;top:6px;height:42%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none}
+#jeu-app .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-22deg);transition:left .7s;pointer-events:none}
+#jeu-app .btn:hover{filter:brightness(1.12)}
+#jeu-app .btn:hover::after{left:130%}
+#jeu-app .btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 #071a5e,0 6px 14px rgba(0,0,0,.5),0 0 18px rgba(47,107,255,.5)}
+#jeu-app .btn.petit{min-width:0;padding:10px 20px;font-size:12px;letter-spacing:1.5px}
+#jeu-app .btn:focus-visible,#jeu-app .rep:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+#jeu-app .reponses{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+@media (max-width:440px){#jeu-app .reponses{grid-template-columns:1fr}}
+#jeu-app .rep{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 16px;border:0;border-radius:16px;cursor:pointer;color:#fff;font:700 18px/1.2 Rajdhani,"Trebuchet MS",Arial,sans-serif;text-align:left;background:linear-gradient(180deg,#5d9bff 0%,#2a64f2 46%,#1a46c4 54%,#1034a0 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,50,.35),0 6px 0 #0a2170,0 12px 20px rgba(0,0,0,.45),0 0 24px rgba(47,107,255,.65);transition:transform .12s,box-shadow .12s,filter .2s}
+#jeu-app .rep::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:5px;height:40%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.03));pointer-events:none}
+#jeu-app .rep>*{position:relative}
+#jeu-app .rep .l{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:900 14px Orbitron,sans-serif;color:#082064;background:radial-gradient(circle at 35% 30%,#fff,#a8cfff 45%,#3a74ff 100%);box-shadow:0 0 12px rgba(127,216,255,.95),inset 0 -2px 0 rgba(0,0,60,.3)}
+#jeu-app .rep:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-2px)}
+#jeu-app .rep:active:not(:disabled){transform:translateY(5px)}
+#jeu-app .rep:disabled{cursor:default}
+#jeu-app .rep.rate{background:linear-gradient(180deg,#6d2a36,#3e111b);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 3px 0 #22070d;color:#ffb8c0}
+#jeu-app .rep.ok{animation:ok .9s ease-in-out 3;background:linear-gradient(180deg,#9dffd0 0%,#2fd98a 46%,#12a364 54%,#0b7a4b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 0 #05492b,0 0 34px var(--vert),0 0 70px rgba(63,229,154,.6)}
+#jeu-app .rep.ko{animation:secousse .5s;background:linear-gradient(180deg,#ff9aa4 0%,#f0384c 46%,#c41e33 54%,#8c0f22 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 6px 0 #4e0713,0 0 28px rgba(255,77,94,.85)}
+@keyframes ok{50%{filter:brightness(1.5)}}
+@keyframes secousse{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+#jeu-app .carte{position:relative;width:100%;padding:22px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(180deg,rgba(18,50,150,.86),rgba(4,12,48,.92));border:2px solid rgba(127,216,255,.6);box-shadow:0 0 0 6px rgba(47,107,255,.13),0 0 46px rgba(47,107,255,.5),inset 0 0 46px rgba(47,107,255,.28)}
+#jeu-app .carte.entre{animation:entre .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes entre{from{opacity:0;transform:translateX(56px) scale(.97)}to{opacity:1;transform:none}}
+#jeu-app .meta{font:700 13px Orbitron,Arial,sans-serif;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 10px rgba(127,216,255,.8)}
+#jeu-app .question{display:flex;align-items:center;justify-content:center;min-height:3.4em;margin:14px 0 18px;font-size:clamp(20px,5.2vw,26px);font-weight:700;line-height:1.3}
+#jeu-app .hud{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px}
+#jm-vies span{display:inline-block;margin-right:4px;font-size:24px;color:var(--rouge);text-shadow:0 0 12px var(--rouge);transition:transform .4s,opacity .4s}
+#jm-vies span.perdue{color:#2a3558;text-shadow:none;opacity:.5;transform:scale(.7) rotate(-25deg)}
+#jm-gain{font:900 clamp(17px,4.6vw,24px) Orbitron,"Arial Black",sans-serif;color:var(--or);text-shadow:0 0 16px rgba(255,212,92,.85)}
+#jm-gain.bump{animation:bump .7s ease-out}
+@keyframes bump{30%{transform:scale(1.4);color:#fff}}
+#jeu-app .echelle{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;margin:0;padding:0;list-style:none}
+#jeu-app .echelle li{padding:5px 9px;border-radius:9px;font:700 13px Rajdhani,Arial,sans-serif;color:#9fb8ff;border:1px solid rgba(127,216,255,.35);background:rgba(4,12,48,.65);transition:all .35s}
+#jeu-app .echelle li.fait{color:#1a1200;background:linear-gradient(180deg,#fff0b0,#e7a72e);border-color:#fff3c4}
+#jeu-app .echelle li.cur{color:#fff;background:linear-gradient(180deg,#6aa2ff,#1f4fe0);border-color:#fff;box-shadow:0 0 16px var(--cyan);transform:scale(1.1)}
+#jeu-app .progres{font-size:15px;letter-spacing:1px;color:#b8cdff}
+#jeu-app .pop{position:absolute;left:50%;bottom:12px;z-index:4;width:min(92%,420px);padding:26px 18px 20px;border-radius:22px;text-align:center;transform:translateX(-50%);background:linear-gradient(180deg,#1c4cb8,#05123a);border:2px solid var(--or);box-shadow:0 0 44px rgba(255,212,92,.55),0 0 90px rgba(47,107,255,.55);animation:monte .65s cubic-bezier(.2,1.25,.3,1)}
+@keyframes monte{from{transform:translate(-50%,160%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#jeu-app .coche{width:60px;height:60px;margin:-52px auto 8px;display:grid;place-items:center;border-radius:50%;font-size:30px;font-weight:900;color:#052d18;background:radial-gradient(circle at 35% 30%,#e9fff3,var(--vert) 55%,#0b7a48);box-shadow:0 0 30px var(--vert);animation:zoom .55s .15s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes zoom{from{transform:scale(0)}}
+#jeu-app .pop h3{margin:0;font:900 20px Orbitron,sans-serif;letter-spacing:3px;color:#fff}
+#jeu-app .montant{margin:6px 0;font:900 clamp(26px,7vw,34px) Orbitron,sans-serif;color:var(--or);text-shadow:0 0 18px rgba(255,212,92,.8)}
+#jeu-app .pop p{margin:6px 0 0;font-size:16px;line-height:1.35;color:#d6e3ff}
+#jeu-app .fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;border-radius:24px;text-align:center;overflow:hidden;background:rgba(3,7,28,.94)}
+#jeu-app .fin h2{margin:0;font:900 clamp(22px,6.5vw,34px) Orbitron,sans-serif;letter-spacing:2px;color:#fff}
+#jeu-app .fin p{margin:0;font-size:18px;line-height:1.35}
+#jeu-app .fin .explic{font-size:16px;color:#b8cdff}
+#jeu-app .fin.defaite h2{color:var(--rouge);text-shadow:0 0 18px var(--rouge)}
+#jeu-app .fin.victoire::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,212,92,.32) 0 7deg,transparent 7deg 20deg);animation:tourne 14s linear infinite;pointer-events:none}
+#jeu-app .fin.victoire .montant{font-size:clamp(34px,11vw,68px);animation:brille 1.3s ease-in-out infinite alternate}
+@keyframes brille{to{transform:scale(1.07);text-shadow:0 0 30px #fff,0 0 70px var(--or)}}
+#jeu-app .etoile{position:absolute;z-index:-1;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--or);pointer-events:none;animation:etoile 2.4s ease-out infinite;animation-delay:var(--d)}
+@keyframes etoile{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(-140px) scale(0);opacity:0}}
+#jeu-app .manuel{width:100%;padding:20px 22px;border-radius:22px;font-size:18px;line-height:1.45;background:linear-gradient(180deg,rgba(18,50,150,.86),rgba(4,12,48,.92));border:2px solid rgba(127,216,255,.6);box-shadow:0 0 40px rgba(47,107,255,.45)}
+#jeu-app .manuel p{margin:0 0 12px}
+#jeu-app .manuel b{color:var(--or)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro-app .w,#intro-app .chip{opacity:1!important;filter:none!important;transform:none!important}}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 5v13c3.5-.5 6 0 8 1.5 2-1.5 4.5-2 8-1.5V5c-3.5-.5-6 0-8 1.5zM12 6.5v13"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.4 2.4 0 1 1 3.4 2.2c-.7.3-1 .9-1 1.6v1.2"/><circle cx="12" cy="16.9" r=".7" fill="currentColor"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="9" cy="13" r="1.3" fill="currentColor"/><circle cx="15" cy="13" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ========== INTRODUCTION ET CONNEXION ========== -->
+<div id="intro-app">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="books" aria-hidden="true">
+<svg class="fb" viewBox="0 0 24 24" style="--x:5%;--s:30px;--d:17s;--l:-4s"><use href="#i-book"/></svg>
+<svg class="fb" viewBox="0 0 24 24" style="--x:17%;--s:46px;--d:22s;--l:-9s"><use href="#i-book"/></svg>
+<svg class="fb" viewBox="0 0 24 24" style="--x:32%;--s:26px;--d:15s;--l:-2s"><use href="#i-book"/></svg>
+<svg class="fb" viewBox="0 0 24 24" style="--x:56%;--s:38px;--d:20s;--l:-12s"><use href="#i-book"/></svg>
+<svg class="fb" viewBox="0 0 24 24" style="--x:73%;--s:28px;--d:16s;--l:-6s"><use href="#i-book"/></svg>
+<svg class="fb" viewBox="0 0 24 24" style="--x:89%;--s:46px;--d:24s;--l:-15s"><use href="#i-book"/></svg>
+</div>
+<div class="intro-wrap">
+<div id="intro">
+<div class="hud-wrap">
+<div class="hud" id="hud">
+<span class="orbit"></span><span class="orbit o2"></span>
+<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+<div class="badge"><img src="logo.png" alt="Logo Congo Hub" onerror="this.remove()"></div>
+</div>
+</div>
+<div id="stage" class="stage">
+<p id="l1" class="line big"></p>
+<p id="l2" class="line"></p>
+<p id="l3" class="line"></p>
+<div id="chips" class="chips" hidden>
+<span class="chip" style="animation-delay:.1s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-book"/></svg>Cours</span>
+<span class="chip" style="animation-delay:.25s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-news"/></svg>Actualités</span>
+<span class="chip" style="animation-delay:.4s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-quiz"/></svg>Jeux de quiz</span>
+<span class="chip" style="animation-delay:.55s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-bot"/></svg>Le bot</span>
+</div>
+</div>
+<div id="actions" class="actions" hidden>
+<button class="btn" id="login" type="button" style="animation-delay:.05s">Se connecter</button>
+<button class="btn" id="signup" type="button" style="animation-delay:.2s">Créer un compte</button>
+<button class="btn ghost" id="skip" type="button" style="animation-delay:.35s">Sauter</button>
+</div>
+<form id="auth" class="auth" hidden>
+<h2 id="auth-title"></h2>
+<label>Adresse e-mail<input id="email" type="email" required autocomplete="email"></label>
+<label>Mot de passe<input id="password" type="password" minlength="6" required></label>
+<button class="btn" id="auth-submit" type="submit"></button>
+<p id="msg" class="msg" role="status"></p>
+<button class="link" id="back" type="button">Retour</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- ========== SITE ========== -->
 <div class="wrap">
 <header class="top">
 <a class="brand" href="#accueil" aria-label="CONGO HUB, accueil">
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0a3d91"/><path d="M20 20V9M20 20l9.5-5.5M20 20l9.5 5.5M20 20v11M20 20l-9.5 5.5M20 20l-9.5-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="20" cy="9" r="2.6"/><circle cx="29.5" cy="14.5" r="2.6"/><circle cx="29.5" cy="25.5" r="2.6"/><circle cx="20" cy="31" r="2.6"/><circle cx="10.5" cy="25.5" r="2.6"/><circle cx="10.5" cy="14.5" r="2.6"/></g><circle cx="20" cy="20" r="5" fill="#f5c518"/></svg>
 <span>CONGO HUB</span>
 </a>
-<button class="mode" id="mode" type="button">Mode sombre</button>
 </header>
+<div class="barre">
 <nav class="menu" aria-label="Rubriques">
-<a href="#education" data-nav="education">Éducation</a><a href="#actualites" data-nav="actualites">Actualités</a><a href="#confidentiel" data-nav="confidentiel">Confidentiel</a>
+<a class="rouge" href="#education" data-nav="education"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Éducation</a><a class="noir" href="#actualites" data-nav="actualites"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg>Actualités</a><a class="jaune" href="#confidentiel" data-nav="confidentiel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Confidentiel</a>
 </nav>
-</div><main>
+<button class="fab vert" id="mode" type="button">Mode sombre</button>
+<button class="fab fab-jeu" type="button" data-ouvrir="jeu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg>Jeu</button>
+<button class="fab fab-chat" type="button" data-ouvrir="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg>Chat</button>
+</div>
+</div>
+<main>
 <section class="hero" data-vue="accueil">
 <div class="wrap">
 <h1><span>Apprendre</span><span>S’informer</span><span>Innover</span><span>Partager</span></h1>
@@ -118,16 +366,29 @@ footer a{color:var(--sky)}
 <input id="q" type="search" placeholder="Chercher un cours, un item ou une information…" autocomplete="off">
 </form>
 </div>
-</section><section class="wrap services" data-vue="education" hidden>
-<div class="page-h"><h1>Éducation</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div><div class="sec"><h2>Nos catégories</h2><p id="count" aria-live="polite"></p></div>
+</section>
+<section class="wrap services" data-vue="education" hidden>
+<div class="page-h"><h1>Éducation</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div>
+<div class="sec"><h2>Nos catégories</h2><p id="count" aria-live="polite"></p></div>
 <div id="services" class="list"></div>
 <div id="resultats" class="list" hidden></div>
 <p class="empty" id="empty" hidden>Rien ne correspond. Essayez un mot comme « examen » ou « chimie ».</p>
-</section><section class="wrap pad" data-vue="matiere" hidden>
-<a class="retour" href="#accueil">Retour aux services</a>
+</section>
+<section class="wrap portes" data-vue="accueil">
+<div class="portes-grille">
+<a class="porte" href="#education"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg><b>Cours</b><small>Apprenez à votre rythme</small></a>
+<a class="porte" href="#actualites"><svg viewBox="0 0 24 24"><use href="#i-news"/></svg><b>Actualités</b><small>Suivez l’essentiel</small></a>
+<button class="porte" type="button" data-ouvrir="jeu"><svg viewBox="0 0 24 24"><use href="#i-quiz"/></svg><b>Jeux de quiz</b><small>Testez vos connaissances</small></button>
+<button class="porte" type="button" data-ouvrir="chat"><svg viewBox="0 0 24 24"><use href="#i-bot"/></svg><b>Le bot</b><small>Posez vos questions</small></button>
+</div>
+<div class="compte"><p id="status"></p><button class="mode" id="logout" type="button">Se connecter</button></div>
+</section>
+<section class="wrap pad" data-vue="matiere" hidden>
+<a class="retour" href="#education">Retour aux catégories</a>
 <div class="page-h"><h1 id="mtitre"></h1><p id="mdesc"></p></div>
 <div id="groupes"></div>
-</section><section class="wrap pad" data-vue="news" hidden>
+</section>
+<section class="wrap pad" data-vue="news" hidden>
 <div class="page-h"><h1>Actualités</h1><p class="news-intro">Les dernières informations sur la technologie, l’intelligence artificielle, les sciences et l’éducation.</p></div>
 <div class="news-tools" aria-label="Filtrer les actualités">
 <button class="news-filter" type="button" data-news-filter="Toutes" aria-pressed="true">Toutes</button>
@@ -139,26 +400,47 @@ footer a{color:var(--sky)}
 <p id="news-status" class="news-status" aria-live="polite">Connexion au service d’actualités…</p>
 <div id="news-grid" class="news-grid"></div>
 <article id="news-article" class="news-article" hidden></article>
-</section><!-- SECTION CONFIDENTIALITÉ MODIFIÉE --><section class="wrap pad texte" data-vue="confidentiel" hidden>
+</section>
+<section class="wrap pad texte" data-vue="confidentiel" hidden>
 <div class="page-h">
 <h1>Confidentialité et mentions légales</h1>
 <p>Informations officielles concernant la plateforme CONGO HUB.</p>
-</div><h2>1. Présentation du site</h2>
-<p>CONGO HUB est une plateforme éducative et informative destinée à faciliter l'accès aux connaissances en RDC et en Afrique. Elle propose des cours, des documents pédagogiques et des actualités.</p><h2>2. Responsable et contact</h2>
+</div>
+<h2>1. Présentation du site</h2>
+<p>CONGO HUB est une plateforme éducative et informative destinée à faciliter l'accès aux connaissances en RDC et en Afrique. Elle propose des cours, des documents pédagogiques, des actualités, un jeu de quiz et un bot de discussion.</p>
+<h2>2. Responsable et contact</h2>
 <p>Pour toute question concernant le site, son contenu ou la confidentialité, vous pouvez contacter l'équipe de CONGO HUB :</p>
-<p>Adresse électronique : <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a></p><h2>3. Données personnelles</h2>
-<p>CONGO HUB ne demande pas la création d'un compte pour consulter les contenus disponibles. Le site ne propose pas de formulaire d'inscription dans sa version actuelle.</p>
-<p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF et le service d'actualités, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p><h2>4. Stockage local</h2>
-<p>Le site utilise le stockage local du navigateur pour mémoriser le choix du mode clair ou sombre. Cette préférence reste enregistrée sur l'appareil de l'utilisateur.</p><h2>5. Documents et consultation</h2>
-<p>Les documents pédagogiques sont proposés dans une liseuse intégrée afin de faciliter leur consultation. L'absence de bouton de téléchargement ne garantit toutefois pas qu'un document ne puisse jamais être récupéré par d'autres moyens techniques.</p><h2>6. Services externes</h2>
-<p>CONGO HUB utilise certains services externes pour afficher les polices, les documents PDF et les actualités. Ces services disposent de leurs propres règles de confidentialité.</p><h2>7. Mise à jour</h2>
+<p>Adresse électronique : <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a></p>
+<h2>3. Données personnelles</h2>
+<p>La consultation des contenus ne demande pas de compte. La création d'un compte est facultative : l'adresse e-mail et le mot de passe saisis sont alors traités par Supabase, le service d'authentification utilisé par CONGO HUB.</p>
+<p id="conf-chat">Les messages écrits dans le chat sont traités dans votre navigateur et ne sont pas enregistrés.</p>
+<p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF, le service d'actualités, le service de connexion et les serveurs qui distribuent les bibliothèques, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p>
+<h2>4. Stockage local</h2>
+<p>Le site utilise le stockage du navigateur pour mémoriser le choix du mode clair ou sombre, la partie en cours du jeu, la session de connexion et le passage de l'introduction.</p>
+<h2>5. Documents et consultation</h2>
+<p>Les documents pédagogiques sont proposés dans une liseuse intégrée afin de faciliter leur consultation. L'absence de bouton de téléchargement ne garantit toutefois pas qu'un document ne puisse jamais être récupéré par d'autres moyens techniques.</p>
+<h2>6. Services externes</h2>
+<p>CONGO HUB utilise certains services externes pour afficher les polices, les documents PDF et les actualités, et pour gérer les comptes. Ces services disposent de leurs propres règles de confidentialité.</p>
+<h2>7. Mise à jour</h2>
 <p>Cette politique peut être actualisée lorsque les fonctionnalités ou les services de CONGO HUB évoluent.</p>
 <p>Pour toute demande relative à ces informations, écrivez à <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a>.</p>
 </section>
-</main><footer class="wrap">
+</main>
+<footer class="wrap">
 CONGO HUB<br>
 <a href="#confidentiel">Informations du site</a>
-</footer><div id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du document" hidden>
+</footer>
+
+<div id="chat" class="chat" role="dialog" aria-label="Chat CONGO HUB" hidden>
+<div class="chat-haut"><b>Chat CONGO HUB</b><button id="chat-fermer" type="button" aria-label="Fermer le chat">✕</button></div>
+<div id="chat-fil" class="chat-fil" aria-live="polite"></div>
+<form id="chat-form" class="chat-form">
+<input id="chat-q" type="text" placeholder="Écrivez votre question…" aria-label="Message" autocomplete="off">
+<button type="submit">Envoyer</button>
+</form>
+</div>
+
+<div id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-label="Lecture du document" hidden>
 <div class="lec-haut"><span id="ltitre"></span><button id="fermer" type="button" aria-label="Fermer la lecture">✕</button></div>
 <div id="zone" class="zone"><canvas id="toile" hidden></canvas><p id="lerreur"></p></div>
 <div class="lec-bas">
@@ -168,12 +450,59 @@ CONGO HUB<br>
 <button id="moins" type="button" aria-label="Réduire">−</button>
 <button id="plus" type="button" aria-label="Agrandir">+</button>
 </div>
-</div><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
+</div>
+
+<!-- ========== JEU CONGO MILLIONNAIRE ========== -->
+<div id="jeu-app" role="dialog" aria-modal="true" aria-label="Congo Millionnaire" hidden>
+<button class="quitter" type="button" data-jm="quitter">✕ Quitter</button>
+<div id="jm-app">
+  <section id="jm-accueil" class="ecran actif">
+    <div class="logo"><span class="pre">CONGO</span><h1 class="titre">MILLIONNAIRE</h1></div>
+    <button class="btn" type="button" data-jm="nouvelle">Jouer maintenant</button>
+    <button class="btn" type="button" id="jm-btnReprendre" data-jm="reprendre" hidden>Reprendre</button>
+    <button class="btn" type="button" data-jm="manuel">Menu</button>
+  </section>
+  <section id="jm-manuel" class="ecran">
+    <h2 class="titre petit">Manuel du jeu</h2>
+    <div class="manuel">
+      <p>Réussissez <b>7 bonnes réponses consécutives</b> pour remporter <b>1 000 000 points</b>.</p>
+      <p>Chaque bonne réponse fait monter le gain fictif : 100, 500, 1 000, 5 000, 10 000, 50 000, puis 1 000 000 points.</p>
+      <p>Vous commencez avec <b>3 chances</b>. Une mauvaise réponse en retire une : la proposition choisie se bloque et vous pouvez répondre à nouveau. À la troisième erreur, la partie est terminée.</p>
+      <p>La partie est sauvegardée automatiquement dans ce navigateur, et le bouton Reprendre la retrouve. Les gains sont fictifs.</p>
+    </div>
+    <button class="btn" type="button" data-jm="accueil">Retour</button>
+  </section>
+  <section id="jm-jeu" class="ecran">
+    <div class="hud"><div id="jm-vies" aria-label="Chances restantes"></div><div id="jm-gain">0 points</div></div>
+    <ol class="echelle" id="jm-echelle"></ol>
+    <div class="progres" id="jm-progres"></div>
+    <div class="carte" id="jm-carte">
+      <div class="meta" id="jm-meta"></div>
+      <p class="question" id="jm-question"></p>
+      <div class="reponses" id="jm-reponses"></div>
+    </div>
+    <button class="btn petit" type="button" data-jm="accueil">Accueil</button>
+    <div class="pop" id="jm-pop" hidden aria-live="polite">
+      <div class="coche">✓</div>
+      <h3>Bonne réponse</h3>
+      <div class="montant" id="jm-popMontant"></div>
+      <p id="jm-popExpl"></p>
+    </div>
+    <div class="fin" id="jm-fin" hidden aria-live="polite"></div>
+  </section>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ========== SCRIPT DU SITE ET DU CHAT ========== -->
+<script>
 (function(){
 var root=document.documentElement;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 
 var NEWS_API_URL='https://script.google.com/macros/s/AKfycbzSxKnRZGrqNVI5U2e_1kCsv2bZR4OMIlWSsQ4x_CROYgcbCuFs8qx8rd222iWGMz8n3w/exec';
 var ARTICLES=[],filtreNews='Toutes';
@@ -182,15 +511,15 @@ function afficherNews(){
   var grid=$('news-grid'),status=$('news-status'),article=$('news-article');
   article.hidden=true;grid.hidden=false;
   var visibles=ARTICLES.filter(function(a){return filtreNews==='Toutes'||a.category===filtreNews});
-  grid.innerHTML=visibles.map(function(a,i){return '<article class="news-card"><img src="'+esc(a.image)+'" alt="Illustration : '+esc(a.title)+'" loading="lazy"><div class="news-body"><span class="news-category">'+esc(a.category||'Actualités')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc((a.summary||a.content||'').slice(0,260))+'</p><div class="news-meta">'+esc(dateNews(a.date))+' · '+esc(a.source||'Source')+'</div><a class="news-link" href="#article-'+i+'" data-news-open="'+i+'">Lire l’article</a></div></article>'}).join('');
+  grid.innerHTML=visibles.map(function(a){var i=ARTICLES.indexOf(a);return '<article class="news-card"><img src="'+esc(a.image)+'" alt="Illustration : '+esc(a.title)+'" loading="lazy"><div class="news-body"><span class="news-category">'+esc(a.category||'Actualités')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc((a.summary||a.content||'').slice(0,260))+'</p><div class="news-meta">'+esc(dateNews(a.date))+' · '+esc(a.source||'Source')+'</div><a class="news-link" href="#article-'+i+'" data-news-open="'+i+'">Lire l’article</a></div></article>'}).join('');
   status.textContent=visibles.length?visibles.length+' publication(s) disponible(s).':'Aucune actualité dans cette catégorie pour le moment.';
 }
-async function chargerNews(){
+function chargerNews(){
   var status=$('news-status');
   if(!NEWS_API_URL||NEWS_API_URL.indexOf('COLLER_ICI')===0){status.textContent='Le flux d’actualités sera disponible après la connexion de Google Apps Script.';return}
   status.textContent='Chargement des actualités…';
   var callback='congoHubNewsCallback';
-  window[callback]=function(data){ARTICLES=Array.isArray(data.articles)?data.articles:[];afficherNews();delete window[callback];var old=document.getElementById('congo-hub-rss-script');if(old)old.remove()};
+  window[callback]=function(data){ARTICLES=Array.isArray(data.articles)?data.articles:[];afficherNews();delete window[callback];var old=$('congo-hub-rss-script');if(old)old.remove()};
   var script=document.createElement('script');script.id='congo-hub-rss-script';script.src=NEWS_API_URL+(NEWS_API_URL.indexOf('?')>=0?'&':'?')+'callback='+callback+'&t='+Date.now();
   script.onerror=function(){status.textContent='Impossible de charger les actualités. Vérifie le déploiement Google Apps Script et la connexion Internet.';delete window[callback];script.remove()};
   document.head.appendChild(script);
@@ -198,6 +527,7 @@ async function chargerNews(){
 document.addEventListener('click',function(e){
   var f=e.target.closest('[data-news-filter]');
   if(f){filtreNews=f.getAttribute('data-news-filter');document.querySelectorAll('[data-news-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b===f))});afficherNews();return}
+  if(e.target.closest('#news-back')){e.preventDefault();afficherNews();return}
   var l=e.target.closest('[data-news-open]');
   if(l){e.preventDefault();var a=ARTICLES[Number(l.getAttribute('data-news-open'))];if(!a)return;$('news-grid').hidden=true;$('news-status').textContent='';var box=$('news-article');box.hidden=false;box.innerHTML='<a class="retour" href="#actualites" id="news-back">← Retour aux actualités</a><p class="news-category">'+esc(a.category||'Actualités')+'</p><h2>'+esc(a.title)+'</h2><p class="news-meta">'+esc(dateNews(a.date))+' · '+esc(a.source||'')+'</p><img src="'+esc(a.image)+'" alt="Illustration de l’article"><div class="news-content">'+esc(a.content||a.summary||'Contenu non disponible.')+'</div><p><a class="news-link" href="'+esc(a.url||'#')+'" target="_blank" rel="noopener noreferrer">Consulter la source originale</a></p>';}
 });
@@ -227,6 +557,8 @@ function initialiserCatalogue(){
   count.textContent=SERVICES.length+' catégories';
   $('q').oninput=function(e){
     var t=norm(e.target.value.trim());
+    /* depuis l’accueil, les résultats s’affichent sous la recherche */
+    if((location.hash.slice(1)||'accueil')==='accueil')document.querySelector('[data-vue="education"]').hidden=!t;
     if(!t){res.hidden=true;res.innerHTML='';liste.hidden=false;vide.hidden=true;count.textContent=SERVICES.length+' catégories';return}
     var trouves=DOCUMENTS.filter(function(d){var m=matiere(d.matiere);return norm([d.titre,d.type,d.groupe,m?m.nom:''].join(' ')).indexOf(t)>-1});
     liste.hidden=true;res.hidden=false;
@@ -239,21 +571,10 @@ async function chargerCatalogue(){
     var reponse=await fetch('data/cours.json',{cache:'no-store'});
     if(!reponse.ok)throw new Error('HTTP '+reponse.status);
     var donnees=await reponse.json();
-    var correspondance={
-      'informatique':'informatique',
-      'chimie':'chimie',
-      'anglais':'anglais',
-      'items-exetat':'examens'
-    };
+    var correspondance={'informatique':'informatique','chimie':'chimie','anglais':'anglais','items-exetat':'examens'};
     if(!Array.isArray(donnees))throw new Error('Format JSON incorrect');
     DOCUMENTS=donnees.map(function(d){
-      return {
-        matiere:correspondance[d.categorie]||'',
-        groupe:d.sousCategorie||'Autres',
-        type:d.sousCategorie||'Cours',
-        titre:d.titre,
-        fichier:d.fichier
-      };
+      return {matiere:correspondance[d.categorie]||'',groupe:d.sousCategorie||'Autres',type:d.sousCategorie||'Cours',titre:d.titre,fichier:d.fichier};
     }).filter(function(d){return d.matiere&&d.titre&&d.fichier;});
   }catch(err){
     console.warn('Catalogue CONGO HUB non chargé :',err);
@@ -274,6 +595,8 @@ function route(){
   var v=location.hash.slice(1)||'accueil';
   var m=matiere(v);
   var vue=v==='actualites'?'news':(m?'matiere':(v==='education'?'education':(v==='confidentiel'?'confidentiel':'accueil')));
+  var q=$('q');
+  if(q.value){q.value='';if(q.oninput)q.oninput({target:q})}
   document.querySelectorAll('[data-vue]').forEach(function(el){el.hidden=el.getAttribute('data-vue')!==vue});
   if(m&&v!=='actualites')afficherMatiere(m);
   if(vue==='news')chargerNews();
@@ -290,6 +613,7 @@ try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-
 libelle();
 mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
 
+/* ---------- Liseuse PDF ---------- */
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 var pdf=null,num=1,zoom=1,tache=null,zone=$('zone'),toile=$('toile');
 document.addEventListener('click',function(e){
@@ -336,7 +660,478 @@ $('moins').onclick=function(){zoom=Math.max(1,zoom-.25);rendre()};
 $('fermer').onclick=function(){if(tache)tache.cancel();if(pdf)pdf.destroy();pdf=null;tache=null;$('lecteur').hidden=true};
 zone.oncontextmenu=function(e){e.preventDefault()};
 
+/* ---------- Chat ----------
+   Laisser vide : le bot répond avec les règles ci-dessous.
+   Pour une vraie IA : mettre ici l’adresse de VOTRE serveur (Apps Script, Supabase Edge Function…).
+   Il reçoit {message} et doit renvoyer {reponse}. Ne mettez jamais une clé d’API dans ce fichier. */
+var CHAT_API_URL='';
+var chat=$('chat'),fil=$('chat-fil'),champ=$('chat-q');
+if(CHAT_API_URL)$('conf-chat').textContent='Les messages écrits dans le chat sont envoyés à un service externe afin de générer la réponse.';
+function bas(){fil.scrollTop=fil.scrollHeight}
+function bulle(texte,moi){var p=document.createElement('div');p.className='bulle'+(moi?' moi':'');p.textContent=texte;fil.appendChild(p);bas();return p}
+function choix(liste){
+  var box=document.createElement('div');box.className='choix';
+  liste.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=c[1];box.appendChild(b)});
+  fil.appendChild(box);bas();
+}
+function fermerChat(){chat.hidden=true}
+function aller(h){return function(){fermerChat();location.hash=h}}
+function jouer(){fermerChat();window.CongoJeu.ouvrir()}
+function menuChat(){return [['Cours',aller('education')],['Actualités',aller('actualites')],['Jouer au quiz',jouer]]}
+function ouvrirChat(){
+  chat.hidden=false;
+  if(!fil.children.length){bulle('Bonjour, je suis le chat de CONGO HUB. Que puis-je faire pour vous ?');choix(menuChat())}
+}
+var VIDES=['les','des','une','pour','sur','avec','dans','cours','veux','voudrais','donne','cherche','moi','peux','comment','quel','quelle','est','document','documents','bonjour','salut','merci','svp'];
+function chercherDocs(t){
+  var mots=t.split(/[^a-z0-9]+/).filter(function(w){return w.length>2&&VIDES.indexOf(w)<0});
+  if(!mots.length)return [];
+  return DOCUMENTS.filter(function(d){
+    var m=matiere(d.matiere),txt=norm([d.titre,d.groupe,m?m.nom:''].join(' '));
+    return mots.every(function(w){return txt.indexOf(w)>-1});
+  }).slice(0,5);
+}
+function repondreLocal(texte){
+  var t=norm(texte),docs=chercherDocs(t);
+  if(docs.length){bulle('Voici ce que j’ai trouvé :');choix(docs.map(function(d){return [d.titre,function(){fermerChat();ouvrir(d)}]}));return}
+  if(/\b(jeux?|jouer|quiz|millionnaire)\b/.test(t)){bulle('Congo Millionnaire : 7 bonnes réponses pour atteindre 1 000 000 points.');choix([['Lancer le jeu',jouer]]);return}
+  var sujets=[[/informatique|ordinateur/,'informatique'],[/chimie/,'chimie'],[/anglais|english/,'anglais'],[/examen|exetat|items?\b/,'examens']];
+  for(var i=0;i<sujets.length;i++){
+    if(sujets[i][0].test(t)){var m=matiere(sujets[i][1]);bulle(m.desc);choix([['Ouvrir : '+m.nom,aller(m.id)]]);return}
+  }
+  if(/actu|news|information|nouvelle/.test(t)){bulle('Les dernières informations sont dans la rubrique Actualités.');choix([['Voir les actualités',aller('actualites')]]);return}
+  if(/contact|mail|adresse|probleme/.test(t)){bulle('Vous pouvez écrire à l’équipe : voltixaiapp@gmail.com');return}
+  if(/compte|connexion|connecter|mot de passe|inscri/.test(t)){bulle('Le compte est facultatif. Le bouton de connexion se trouve en bas de la page d’accueil.');choix([['Aller à l’accueil',aller('accueil')]]);return}
+  if(/\b(bonjour|bonsoir|salut|mbote|jambo|hello)\b/.test(t)){bulle('Bonjour ! Que puis-je faire pour vous ?');choix(menuChat());return}
+  if(/merci/.test(t)){bulle('Avec plaisir !');return}
+  bulle('Je ne sais pas encore répondre à cette question. Voici ce que je peux faire :');choix(menuChat());
+}
+$('chat-form').onsubmit=async function(e){
+  e.preventDefault();
+  var t=champ.value.trim();if(!t)return;
+  champ.value='';bulle(t,true);
+  if(!CHAT_API_URL){repondreLocal(t);return}
+  var attente=bulle('…');
+  try{
+    var r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({message:t})});
+    var d=await r.json();
+    if(!d.reponse)throw new Error('Réponse vide');
+    attente.textContent=d.reponse;bas();
+  }catch(err){attente.remove();repondreLocal(t)}
+};
+$('chat-fermer').onclick=fermerChat;
+
+/* Boutons Jeu et Chat */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ouvrir]');
+  if(!b)return;
+  if(b.getAttribute('data-ouvrir')==='jeu'){fermerChat();window.CongoJeu.ouvrir()}else ouvrirChat();
+});
+
 chargerCatalogue().then(function(){route()});
 })();
-</script></body>
-</html>
+</script>
+
+<!-- ========== SCRIPT DE L’INTRODUCTION ========== -->
+<script>
+(function(){
+const SUPABASE_URL = 'https://ngjihvlzxqygojitzxie.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_JPRTvBLX8Iql9l4R905v9A_TFZnNYWA';
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const app = $('#intro-app');
+const stage = $('#stage'), l1 = $('#l1'), l2 = $('#l2'), l3 = $('#l3'), chips = $('#chips');
+const actions = $('#actions'), authForm = $('#auth'), hud = $('#hud');
+const emailIn = $('#email'), passIn = $('#password'), submitBtn = $('#auth-submit'), msgEl = $('#msg');
+let currentUser = null, mode = 'login';
+
+const WELCOME = 'Bienvenue sur Congo Hub';
+const IMPORTANCE = 'Congo Hub rassemble tout ce qu’il faut pour apprendre, comprendre l’actualité et progresser, au même endroit.';
+const CONTENT = 'Au programme : des cours, l’actualité, des jeux de quiz et un bot avec qui discuter.';
+
+function fill(el, text, t0 = 0, step = 70) {
+  el.textContent = '';
+  const words = text.split(' ');
+  words.forEach((w, i) => {
+    const s = document.createElement('span');
+    s.className = 'w';
+    s.textContent = w;
+    s.style.animationDelay = (t0 + i * step) + 'ms';
+    el.append(s, ' ');
+  });
+  return t0 + (words.length - 1) * step + 1000;
+}
+
+async function leave(after) {
+  stage.classList.add('exit');
+  await sleep(900);
+  l1.textContent = l2.textContent = l3.textContent = '';
+  if (after) after();
+  stage.classList.remove('exit');
+}
+
+async function play() {
+  await sleep(600);
+  await sleep(fill(l1, WELCOME, 0, 120) + 1500);
+  await leave();
+  const a = fill(l2, IMPORTANCE, 0, 70);
+  const b = fill(l3, CONTENT, a + 250, 70);
+  await sleep(b + 300);
+  chips.hidden = false;
+  await sleep(2800);
+  await leave(() => { chips.hidden = true; });
+  actions.hidden = false;
+}
+
+function memoIntro(passee) {
+  try { passee ? sessionStorage.setItem('congohub-intro', '1') : sessionStorage.removeItem('congohub-intro'); } catch (e) {}
+}
+
+function entrerSite(user) {
+  currentUser = user;
+  app.hidden = true;
+  app.classList.remove('auth-open');
+  arreterFond();
+  memoIntro(true);
+  $('#status').textContent = user ? 'Connecté avec ' + user.email : 'Vous naviguez sans compte.';
+  $('#logout').textContent = user ? 'Se déconnecter' : 'Se connecter';
+}
+
+function revenirIntro() {
+  memoIntro(false);
+  app.hidden = false;
+  app.classList.remove('auth-open');
+  l1.textContent = l2.textContent = l3.textContent = '';
+  chips.hidden = true;
+  stage.hidden = false;
+  authForm.hidden = true;
+  actions.hidden = false;
+  lancerFond();
+}
+
+function openAuth(m) {
+  mode = m;
+  app.classList.add('auth-open');
+  actions.hidden = true;
+  stage.hidden = true;
+  authForm.hidden = false;
+  $('#auth-title').textContent = m === 'login' ? 'Se connecter' : 'Créer un compte';
+  submitBtn.textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
+  passIn.autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  say('');
+  emailIn.focus();
+}
+
+function say(text, type = '') {
+  msgEl.textContent = text;
+  msgEl.className = 'msg ' + type;
+}
+
+function translate(m) {
+  if (/invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
+  if (/not confirmed/i.test(m)) return 'Confirmez d’abord votre adresse e-mail grâce au lien reçu par mail.';
+  if (/already registered/i.test(m)) return 'Un compte existe déjà avec cette adresse.';
+  if (/at least 6/i.test(m)) return 'Le mot de passe doit contenir au moins 6 caractères.';
+  return m;
+}
+
+async function submitAuth(e) {
+  e.preventDefault();
+  if (!sb) return say('La connexion est indisponible pour le moment.', 'err');
+  const email = emailIn.value.trim(), password = passIn.value;
+  submitBtn.disabled = true;
+  say('Patientez…');
+  try {
+    const res = mode === 'login'
+      ? await sb.auth.signInWithPassword({ email, password })
+      : await sb.auth.signUp({ email, password });
+    if (res.error) return say(translate(res.error.message), 'err');
+    if (res.data.session) { passIn.value = ''; return entrerSite(res.data.user); }
+    say('Compte créé. Ouvrez le lien reçu par e-mail pour le confirmer, puis connectez-vous.', 'ok');
+  } catch (err) {
+    say('Problème de connexion. Réessayez.', 'err');
+  } finally {
+    submitBtn.disabled = false;
+  }
+}
+
+$('#login').onclick = () => openAuth('login');
+$('#signup').onclick = () => openAuth('signup');
+$('#skip').onclick = () => entrerSite(null);
+$('#back').onclick = () => {
+  authForm.hidden = true;
+  stage.hidden = false;
+  actions.hidden = false;
+  app.classList.remove('auth-open');
+};
+authForm.addEventListener('submit', submitAuth);
+$('#logout').onclick = async () => {
+  const wasLogged = !!currentUser;
+  if (wasLogged) { try { await sb.auth.signOut(); } catch (e) {} currentUser = null; }
+  revenirIntro();
+  if (!wasLogged) openAuth('login');
+};
+
+addEventListener('pointermove', e => {
+  if (still || app.hidden) return;
+  hud.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 18).toFixed(2) + 'deg');
+  hud.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 18).toFixed(2) + 'deg');
+});
+
+/* Fond animé (arrêté quand on est sur le site) */
+const fx = $('#fx'), ctx = fx.getContext('2d');
+let W = 0, H = 0, dots = [], image = 0, fondActif = false;
+function resize() {
+  W = fx.width = innerWidth;
+  H = fx.height = innerHeight;
+  const n = Math.min(64, Math.round(W * H / 17000));
+  dots = Array.from({ length: n }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3
+  }));
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const d of dots) {
+    d.x += d.vx; d.y += d.vy;
+    if (d.x < 0 || d.x > W) d.vx *= -1;
+    if (d.y < 0 || d.y > H) d.vy *= -1;
+    ctx.fillStyle = 'rgba(159,216,255,.8)';
+    ctx.fillRect(d.x, d.y, 1.6, 1.6);
+  }
+  for (let i = 0; i < dots.length; i++) {
+    for (let j = i + 1; j < dots.length; j++) {
+      const a = dots[i], b = dots[j];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (dist < 140) {
+        ctx.strokeStyle = `rgba(37,99,235,${(0.28 * (1 - dist / 140)).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+  }
+  if (!still && fondActif) image = requestAnimationFrame(draw);
+}
+function lancerFond() { if (fondActif) return; fondActif = true; resize(); draw(); }
+function arreterFond() { fondActif = false; cancelAnimationFrame(image); }
+addEventListener('resize', () => { if (!fondActif) return; resize(); if (still) draw(); });
+
+/* Déjà connecté ou introduction déjà passée : accueil direct */
+(async () => {
+  let session = null;
+  try { if (sb) session = (await sb.auth.getSession()).data.session; } catch (e) {}
+  if (session) return entrerSite(session.user);
+  let passee = false;
+  try { passee = sessionStorage.getItem('congohub-intro') === '1'; } catch (e) {}
+  if (passee) return entrerSite(null);
+  lancerFond();
+  play();
+})();
+})();
+</script>
+
+<!-- ========== SCRIPT DU JEU ========== -->
+<script>
+(function(){
+const app = document.getElementById('jeu-app');
+const BANQUE = [
+{"id":"CH-L002-001","c":"Sport","s":"","q":"Quel sport se pratique sur un court avec un filet et un ballon que l’on frappe principalement avec les mains ?","a":["Volley-ball","Tennis","Golf","Hockey"],"r":0,"x":"Le volley-ball se joue avec les mains au-dessus d’un filet.","n":1},
+{"id":"CH-L002-002","c":"Sport","s":"","q":"Dans une course d’athlétisme, quelle distance correspond à un tour complet d’une piste standard extérieure ?","a":["200 mètres","300 mètres","400 mètres","800 mètres"],"r":2,"x":"Une piste extérieure standard mesure 400 mètres par tour.","n":1},
+{"id":"CH-L002-003","c":"Sport","s":"","q":"Quel pays est associé à l’origine du sumo ?","a":["Chine","Japon","Thaïlande","Mongolie"],"r":1,"x":"Le sumo est un sport traditionnel japonais.","n":1},
+{"id":"CH-L002-004","c":"Sport","s":"","q":"Combien de joueurs d’une équipe de handball sont normalement sur le terrain, gardien compris ?","a":["5","6","7","8"],"r":2,"x":"Une équipe de handball aligne sept joueurs, gardien compris.","n":2},
+{"id":"CH-L002-005","c":"Sport","s":"","q":"Quel sport utilise des épées appelées fleuret, épée et sabre ?","a":["Escrime","Tir à l’arc","Pentathlon","Kendo"],"r":0,"x":"Ces trois armes sont utilisées en escrime.","n":1},
+{"id":"CH-L002-006","c":"Sport","s":"","q":"Dans quel sport peut-on réaliser un strike ?","a":["Bowling","Billard","Baseball","Cricket"],"r":0,"x":"Au bowling, un strike consiste à renverser les dix quilles au premier lancer.","n":1},
+{"id":"CH-L002-007","c":"Sport","s":"","q":"Quel est le nom du championnat nord-américain de basket-ball le plus célèbre ?","a":["NHL","NBA","MLB","NFL"],"r":1,"x":"La NBA est la principale ligue professionnelle de basket-ball nord-américaine.","n":1},
+{"id":"CH-L002-008","c":"Sport","s":"","q":"Dans quel sport utilise-t-on un sabre pour toucher son adversaire selon des règles précises ?","a":["Escrime","Judo","Boxe","Lutte"],"r":0,"x":"Le sabre est l’une des armes de l’escrime.","n":1},
+{"id":"CH-L002-009","c":"Sport","s":"","q":"Quel sport automobile est associé au Grand Prix de Monaco ?","a":["Rallye-raid","Formule 1","NASCAR uniquement","Karting amateur"],"r":1,"x":"Le Grand Prix de Monaco est une course de Formule 1.","n":1},
+{"id":"CH-L002-010","c":"Sport","s":"","q":"Au rugby à XV, combien de points vaut un essai depuis la réforme appliquée en 1992 ?","a":["3","4","5","6"],"r":2,"x":"Un essai vaut cinq points au rugby à XV.","n":2},
+{"id":"CH-L002-011","c":"Musique","s":"","q":"Quel instrument est souvent appelé « la reine des instruments » et possède des tuyaux ?","a":["Orgue","Mandoline","Hautbois","Banjo"],"r":0,"x":"L’orgue possède des tuyaux et une grande étendue sonore.","n":2},
+{"id":"CH-L002-012","c":"Musique","s":"","q":"Quel est le nom de la personne qui compose la musique d’un film ?","a":["Scénariste","Compositeur","Monteur","Décorateur"],"r":1,"x":"Le compositeur écrit la musique destinée au film.","n":1},
+{"id":"CH-L002-013","c":"Musique","s":"","q":"Quel instrument appartient à la famille des cuivres ?","a":["Trompette","Flûte traversière","Violon","Hautbois"],"r":0,"x":"La trompette est un instrument de la famille des cuivres.","n":1},
+{"id":"CH-L002-014","c":"Musique","s":"","q":"Quel terme désigne un ensemble de chanteurs ?","a":["Chorale","Orchestre seul","Duo instrumental","Récital"],"r":0,"x":"Une chorale est un groupe de chanteurs.","n":1},
+{"id":"CH-L002-015","c":"Musique","s":"","q":"Quel genre musical est fortement associé à l’improvisation et au swing ?","a":["Jazz","Polka","Marche militaire","Valse classique"],"r":0,"x":"L’improvisation et le swing sont des caractéristiques importantes du jazz.","n":2},
+{"id":"CH-L002-016","c":"Musique","s":"","q":"Quel instrument possède des cordes que l’on pince et une caisse de résonance ?","a":["Guitare","Trombone","Batterie","Flûte"],"r":0,"x":"La guitare est un instrument à cordes pincées.","n":1},
+{"id":"CH-L002-017","c":"Musique","s":"","q":"Comment appelle-t-on une œuvre musicale écrite pour deux interprètes ?","a":["Solo","Duo","Trio","Quatuor"],"r":1,"x":"Un duo est une œuvre ou une formation à deux interprètes.","n":1},
+{"id":"CH-L002-018","c":"Musique","s":"","q":"Quel compositeur a écrit « Les Quatre Saisons » ?","a":["Antonio Vivaldi","Frédéric Chopin","Claude Debussy","Richard Wagner"],"r":0,"x":"Les Quatre Saisons sont des concertos d’Antonio Vivaldi.","n":2},
+{"id":"CH-L002-019","c":"Musique","s":"","q":"Quel instrument de percussion possède des lames que l’on frappe avec des maillets ?","a":["Xylophone","Clarinette","Contrebasse","Trompette"],"r":0,"x":"Le xylophone est un instrument de percussion à lames.","n":1},
+{"id":"CH-L002-020","c":"Musique","s":"","q":"Quel mot désigne le passage d’une voix ou d’un instrument seul mis en avant dans un morceau ?","a":["Solo","Refrain","Couplet","Accord"],"r":0,"x":"Un solo met en avant un seul interprète ou instrument.","n":2},
+{"id":"CH-L002-021","c":"Histoire","s":"","q":"Quel peuple de l’Antiquité a développé la démocratie à Athènes ?","a":["Les Athéniens","Les Vikings","Les Hittites","Les Mongols"],"r":0,"x":"La démocratie antique s’est développée à Athènes.","n":1},
+{"id":"CH-L002-022","c":"Histoire","s":"","q":"Quel événement est traditionnellement associé à la prise de la Bastille ?","a":["Le début de la Révolution française","La fin de l’Empire romain","La Renaissance italienne","La guerre de Cent Ans"],"r":0,"x":"La prise de la Bastille, le 14 juillet 1789, est un symbole de la Révolution française.","n":1},
+{"id":"CH-L002-023","c":"Histoire","s":"","q":"Quelle civilisation a construit les pyramides de Gizeh ?","a":["Égyptienne antique","Romaine","Inca","Phénicienne"],"r":0,"x":"Les pyramides de Gizeh ont été construites dans l’Égypte antique.","n":1},
+{"id":"CH-L002-024","c":"Histoire","s":"","q":"Quel explorateur européen a atteint les Caraïbes en 1492 lors d’un voyage financé par la monarchie espagnole ?","a":["Christophe Colomb","Vasco de Gama","Marco Polo","James Cook"],"r":0,"x":"Christophe Colomb atteint les Caraïbes en 1492.","n":2},
+{"id":"CH-L002-025","c":"Histoire","s":"","q":"Quel empire avait pour capitale Tenochtitlan ?","a":["Aztèque","Inca","Mongol","Byzantin"],"r":0,"x":"Tenochtitlan était la capitale de l’empire aztèque.","n":2},
+{"id":"CH-L002-026","c":"Histoire","s":"","q":"Quel traité a officiellement mis fin à la Première Guerre mondiale avec l’Allemagne en 1919 ?","a":["Traité de Versailles","Traité de Rome","Traité de Tordesillas","Traité de Paris de 1763"],"r":0,"x":"Le traité de Versailles est signé en 1919.","n":2},
+{"id":"CH-L002-027","c":"Histoire","s":"","q":"Quelle période européenne est marquée par un renouveau des arts et des savoirs à partir du XIVe siècle ?","a":["Renaissance","Antiquité","Âge du bronze","Révolution industrielle"],"r":0,"x":"La Renaissance commence en Italie au XIVe siècle avant de se diffuser.","n":1},
+{"id":"CH-L002-028","c":"Histoire","s":"","q":"Quel chef militaire carthaginois a traversé les Alpes avec des éléphants ?","a":["Hannibal","Jules César","Alexandre le Grand","Scipion"],"r":0,"x":"Hannibal a conduit une armée à travers les Alpes pendant la deuxième guerre punique.","n":2},
+{"id":"CH-L002-029","c":"Histoire","s":"","q":"Quel pays était dirigé par les tsars avant la révolution de 1917 ?","a":["Russie","Espagne","Portugal","Grèce"],"r":0,"x":"La Russie était un empire gouverné par des tsars.","n":1},
+{"id":"CH-L002-030","c":"Histoire","s":"","q":"Quel roi de France était surnommé le Roi-Soleil ?","a":["Louis XIV","Louis XVI","François Ier","Henri IV"],"r":0,"x":"Louis XIV est connu sous le surnom de Roi-Soleil.","n":1},
+{"id":"CH-L002-031","c":"Géographie","s":"","q":"Quelle est la capitale du Portugal ?","a":["Porto","Lisbonne","Madrid","Séville"],"r":1,"x":"Lisbonne est la capitale du Portugal.","n":1},
+{"id":"CH-L002-032","c":"Géographie","s":"","q":"Quel pays possède les villes de Kyoto et Osaka ?","a":["Japon","Chine","Corée du Sud","Vietnam"],"r":0,"x":"Kyoto et Osaka sont des villes japonaises.","n":1},
+{"id":"CH-L002-033","c":"Géographie","s":"","q":"Quel détroit sépare l’Espagne du Maroc ?","a":["Gibraltar","Béring","Malacca","Dardanelles"],"r":0,"x":"Le détroit de Gibraltar sépare l’Espagne et le Maroc.","n":2},
+{"id":"CH-L002-034","c":"Géographie","s":"","q":"Quelle est la capitale du Canada ?","a":["Toronto","Vancouver","Ottawa","Montréal"],"r":2,"x":"Ottawa est la capitale du Canada.","n":1},
+{"id":"CH-L002-035","c":"Géographie","s":"","q":"Sur quel continent se trouve le pays du Pérou ?","a":["Amérique du Sud","Europe","Asie","Océanie"],"r":0,"x":"Le Pérou se situe en Amérique du Sud.","n":1},
+{"id":"CH-L002-036","c":"Géographie","s":"","q":"Quel pays est célèbre pour ses fjords et sa capitale Oslo ?","a":["Norvège","Finlande","Islande","Danemark"],"r":0,"x":"La Norvège est connue pour ses fjords et Oslo en est la capitale.","n":1},
+{"id":"CH-L002-037","c":"Géographie","s":"","q":"Quel est le plus grand pays du monde par superficie ?","a":["Canada","Chine","Russie","États-Unis"],"r":2,"x":"La Russie est le plus vaste pays par superficie.","n":1},
+{"id":"CH-L002-038","c":"Géographie","s":"","q":"Quelle chaîne de montagnes traverse notamment la Suisse, l’Autriche et l’Italie ?","a":["Alpes","Andes","Himalaya","Atlas"],"r":0,"x":"Les Alpes s’étendent sur plusieurs pays européens.","n":1},
+{"id":"CH-L002-039","c":"Géographie","s":"","q":"Quelle est la capitale de l’Égypte ?","a":["Alexandrie","Le Caire","Louxor","Gizeh"],"r":1,"x":"Le Caire est la capitale de l’Égypte.","n":1},
+{"id":"CH-L002-040","c":"Géographie","s":"","q":"Quelle île est partagée entre Haïti et la République dominicaine ?","a":["Cuba","Hispaniola","Jamaïque","Porto Rico"],"r":1,"x":"Haïti et la République dominicaine occupent l’île d’Hispaniola.","n":2},
+{"id":"CH-L002-041","c":"Français","s":"","q":"Quel mot désigne une personne qui soigne les dents ?","a":["Dentiste","Pharmacien","Architecte","Vétérinaire"],"r":0,"x":"Un dentiste soigne les dents et la bouche.","n":1},
+{"id":"CH-L002-042","c":"Français","s":"","q":"Que signifie l’expression « avoir le cœur sur la main » ?","a":["Être généreux","Être malade","Être timide","Être impatient"],"r":0,"x":"Cette expression décrit une personne généreuse.","n":1},
+{"id":"CH-L002-043","c":"Français","s":"","q":"Quel est le pluriel de « cheval » ?","a":["Chevals","Chevaux","Chevaus","Chevales"],"r":1,"x":"Le pluriel courant de cheval est chevaux.","n":1},
+{"id":"CH-L002-044","c":"Français","s":"","q":"Quel mot désigne une personne qui fabrique ou répare des chaussures ?","a":["Cordonnier","Tailleur","Menuisier","Boulanger"],"r":0,"x":"Le cordonnier fabrique ou répare des chaussures.","n":1},
+{"id":"CH-L002-045","c":"Français","s":"","q":"Quel est le contraire de « courageux » ?","a":["Brave","Audacieux","Lâche","Vaillant"],"r":2,"x":"« Lâche » est le contraire de « courageux ».","n":1},
+{"id":"CH-L002-046","c":"Français","s":"","q":"Dans « Elle chante doucement », quel mot est un adverbe ?","a":["Elle","Chante","Doucement","Aucun"],"r":2,"x":"« Doucement » précise la manière de chanter.","n":1},
+{"id":"CH-L002-047","c":"Français","s":"","q":"Quel auteur a écrit la pièce « Le Malade imaginaire » ?","a":["Molière","Victor Hugo","Racine","Voltaire"],"r":0,"x":"Le Malade imaginaire est une comédie de Molière.","n":1},
+{"id":"CH-L002-048","c":"Français","s":"","q":"Comment appelle-t-on une personne qui étudie les étoiles et les planètes ?","a":["Astronome","Astrologue","Géologue","Biologiste"],"r":0,"x":"L’astronome étudie les astres et l’Univers.","n":1},
+{"id":"CH-L002-049","c":"Français","s":"","q":"Que signifie « prendre ses jambes à son cou » ?","a":["S’enfuir rapidement","Danser","Se reposer","Faire du sport"],"r":0,"x":"L’expression signifie partir ou s’enfuir très vite.","n":1},
+{"id":"CH-L002-050","c":"Français","s":"","q":"Quel mot désigne un récit bref qui se termine souvent par une morale ?","a":["Fable","Roman","Biographie","Dictionnaire"],"r":0,"x":"Une fable est un récit court qui comporte souvent une morale.","n":1},
+{"id":"CH-L002-051","c":"Actualités internationales","s":"","q":"Quelle ville japonaise a accueilli l’Exposition universelle de 2025 ?","a":["Osaka","Tokyo","Kyoto","Sapporo"],"r":0,"x":"L’Exposition universelle 2025 s’est tenue à Osaka.","n":2},
+{"id":"CH-L002-052","c":"Actualités internationales","s":"","q":"Quel pays a remporté la Coupe du monde féminine de football 2023 ?","a":["Angleterre","Espagne","Suède","États-Unis"],"r":1,"x":"L’Espagne a remporté la finale en 2023.","n":1},
+{"id":"CH-L002-053","c":"Actualités internationales","s":"","q":"Dans quel pays se sont déroulés les Jeux olympiques d’été de 2024 ?","a":["France","Japon","Brésil","Grèce"],"r":0,"x":"Les Jeux olympiques d’été de 2024 ont eu lieu en France.","n":1},
+{"id":"CH-L002-054","c":"Actualités internationales","s":"","q":"Quel pays a remporté le concours Eurovision 2025 ?","a":["Autriche","Suisse","Suède","France"],"r":0,"x":"L’Autriche a remporté l’Eurovision 2025 avec JJ.","n":2},
+{"id":"CH-L002-055","c":"Actualités internationales","s":"","q":"Quelle organisation internationale tient chaque année une grande conférence mondiale sur le climat appelée COP ?","a":["Convention-cadre des Nations unies sur les changements climatiques","FIFA","OMC","Interpol"],"r":0,"x":"Les COP climat sont organisées dans le cadre de la convention climat de l’ONU.","n":2},
+{"id":"CH-L002-056","c":"Actualités internationales","s":"","q":"Quel pays a remporté la Copa América masculine 2024 ?","a":["Colombie","Argentine","Uruguay","Brésil"],"r":1,"x":"L’Argentine a remporté la finale de la Copa América 2024.","n":2},
+{"id":"CH-L002-057","c":"Actualités internationales","s":"","q":"Quel pays a accueilli le sommet du G20 en 2025 ?","a":["Afrique du Sud","Inde","Japon","Mexique"],"r":0,"x":"Le sommet du G20 de 2025 a eu lieu en Afrique du Sud.","n":2},
+{"id":"CH-L002-058","c":"Actualités internationales","s":"","q":"Quelle ville a accueilli les Jeux olympiques d’hiver de 2026 avec Cortina d’Ampezzo comme autre pôle principal ?","a":["Milan","Turin","Rome","Venise"],"r":0,"x":"Milan et Cortina d’Ampezzo ont accueilli les Jeux d’hiver 2026.","n":2},
+{"id":"CH-L002-059","c":"Actualités internationales","s":"","q":"Quel pays a remporté le championnat d’Europe masculin de football 2024 ?","a":["Espagne","Angleterre","Allemagne","Portugal"],"r":0,"x":"L’Espagne a remporté l’Euro 2024.","n":1},
+{"id":"CH-L002-060","c":"Actualités internationales","s":"","q":"Quel pays a accueilli la COP29 en 2024 ?","a":["Azerbaïdjan","Brésil","Émirats arabes unis","Égypte"],"r":0,"x":"La COP29 s’est tenue à Bakou, en Azerbaïdjan.","n":2},
+{"id":"FR-1","c":"Français","s":"Vocabulaire animalier","q":"Comment appelle-t-on la patte puissante et crochue d'un aigle ou d'un autre oiseau de proie ?","a":["Le sabot","La serre","Le jarret","L'ergot"],"r":1,"x":"Les rapaces saisissent leurs proies avec leurs serres.","n":1},
+{"id":"FR-2","c":"Français","s":"Vocabulaire animalier","q":"Quel mot désigne la bouche d'un chien, d'un loup ou d'un lion ?","a":["Le bec","Le museau","La gueule","Le groin"],"r":2,"x":"La gueule désigne la bouche des mammifères carnivores.","n":1},
+{"id":"FR-3","c":"Français","s":"Vocabulaire animalier","q":"Comment appelle-t-on le nez allongé du cochon ou du sanglier ?","a":["La truffe","Le groin","Le mufle","La trompe"],"r":1,"x":"Le groin permet de fouiller la terre.","n":1},
+{"id":"FR-4","c":"Français","s":"Vocabulaire animalier","q":"Quel mot désigne le bout humide du nez d'un chien ou d'un chat ?","a":["Le mufle","La truffe","Le groin","Le naseau"],"r":1,"x":"La truffe est l'extrémité humide du museau des carnivores.","n":1},
+{"id":"FR-5","c":"Français","s":"Vocabulaire animalier","q":"Quel mot désigne le pied corné d'un cheval, d'une vache ou d'un zèbre ?","a":["La serre","Le sabot","Le talon","La sole"],"r":1,"x":"Les mammifères à sabots sont des ongulés.","n":1},
+{"id":"FR-6","c":"Français","s":"Cris des animaux","q":"Quel verbe désigne le cri du corbeau ?","a":["Croasser","Coasser","Caqueter","Roucouler"],"r":0,"x":"Le corbeau croasse (avec un 'r'), la grenouille coasse (sans 'r').","n":2},
+{"id":"FR-7","c":"Français","s":"Petits & Femelles","q":"Comment appelle-t-on le petit du sanglier ?","a":["Le porcelet","Le marcassin","Le faon","Le louveteau"],"r":1,"x":"Le marcassin porte une robe rayée.","n":2},
+{"id":"FR-8","c":"Français","s":"Gastronomie & Vocabulaire","q":"Quel mot désigne une personne qui fabrique et cuit des pizzas ?","a":["Un boulanger","Un pizzaïolo","Un pâtissier","Un traiteur"],"r":1,"x":"Le mot 'pizzaïolo' vient de l'italien.","n":1},
+{"id":"FR-9","c":"Français","s":"Vocabulaire français","q":"Comment appelle-t-on la peur bleue des araignées ?","a":["La claustrophobie","L'arachnophobie","L'agoraphobie","L'acrophobie"],"r":1,"x":"Du grec 'arakhnê' (araignée) et 'phobos' (peur).","n":1},
+{"id":"FR-10","c":"Français","s":"Vocabulaire français","q":"Comment appelle-t-on un mot qui se lit de la même façon de gauche à droite et de droite à gauche (ex. 'radar', 'kayak') ?","a":["Un synonyme","Un palindrome","Un antonyme","Un homonyme"],"r":1,"x":"Exemples : radar, kayak, été, ressasser.","n":2},
+{"id":"GEO-1","c":"Géographie","s":"","q":"Quelle est la capitale de la République démocratique du Congo (RDC) ?","a":["Lubumbashi","Kinshasa","Goma","Kisangani"],"r":1,"x":"Kinshasa est la capitale et la plus grande ville de la RDC.","n":1},
+{"id":"GEO-2","c":"Géographie","s":"","q":"Quel est le plus grand continent du monde par sa superficie ?","a":["Afrique","Amérique du Nord","Asie","Europe"],"r":2,"x":"L'Asie couvre environ 44,5 millions de km².","n":1},
+{"id":"GEO-3","c":"Géographie","s":"","q":"Quel est le plus long fleuve d'Afrique ?","a":["Le Congo","Le Nil","Le Niger","Le Zambèze"],"r":1,"x":"Le Nil s'étire sur environ 6 650 km.","n":1},
+{"id":"GEO-4","c":"Géographie","s":"","q":"Quel lac africain est le plus profond du continent (et le deuxième plus profond au monde) ?","a":["Lac Victoria","Lac Tanganyika","Lac Kivu","Lac Malawi"],"r":1,"x":"Le lac Tanganyika atteint 1 470 mètres de profondeur.","n":2},
+{"id":"GEO-5","c":"Géographie","s":"","q":"Quelle est la plus haute montagne d'Afrique ?","a":["Mont Kenya","Mont Kilimandjaro","Mont Ruwenzori","Mont Cameroun"],"r":1,"x":"Le Kilimandjaro culmine à 5 895 mètres en Tanzanie.","n":1},
+{"id":"GEO-6","c":"Histoire","s":"","q":"En quelle année la République démocratique du Congo a-t-elle accédé à l'indépendance ?","a":["1958","1960","1962","1965"],"r":1,"x":"La RDC est devenue indépendante le 30 juin 1960.","n":1},
+{"id":"GEO-7","c":"Histoire","s":"","q":"Qui a été le premier Premier ministre de la RDC indépendante en 1960 ?","a":["Joseph Kasa-Vubu","Patrice Lumumba","Moïse Tshombe","Cyrille Adoula"],"r":1,"x":"Patrice Emery Lumumba a dirigé le premier gouvernement congolais.","n":1},
+{"id":"GEO-8","c":"Histoire","s":"","q":"En quelle année a débuté la Seconde Guerre mondiale ?","a":["1936","1939","1941","1945"],"r":1,"x":"Elle a commencé le 1er septembre 1939.","n":1},
+{"id":"GEO-9","c":"Histoire","s":"","q":"Qui a été le premier président noir de l'Afrique du Sud après la fin de l'apartheid ?","a":["Desmond Tutu","Nelson Mandela","Thabo Mbeki","Oliver Tambo"],"r":1,"x":"Nelson Mandela est élu président en 1994.","n":1},
+{"id":"GEO-10","c":"Histoire","s":"","q":"En quelle année le mur de Berlin est-il tombé ?","a":["1985","1989","1991","1995"],"r":1,"x":"Le mur de Berlin est tombé dans la nuit du 9 au 10 novembre 1989.","n":1},
+{"id":"MUS-1","c":"Musique","s":"Légendes & Icônes","q":"Quel artiste est surnommé le 'King of Pop' et a sorti l'album 'Thriller' en 1982 ?","a":["Prince","Michael Jackson","Stevie Wonder","Lionel Richie"],"r":1,"x":"Michael Jackson a marqué l'histoire avec 'Thriller'.","n":1},
+{"id":"MUS-2","c":"Musique","s":"Légendes & Icônes","q":"Quelle icône jamaïcaine a popularisé le reggae dans le monde entier avec 'No Woman, No Cry' ?","a":["Peter Tosh","Bob Marley","Jimmy Cliff","Burning Spear"],"r":1,"x":"Bob Marley reste la figure emblématique du reggae.","n":1},
+{"id":"MUS-3","c":"Musique","s":"Rumba & Musique africaine","q":"Quel chanteur congolais surnommé 'Le Grand Kallé' a fondé l'African Jazz ?","a":["Franco Luambo","Joseph Kabasele","Tabu Ley Rochereau","Papa Wemba"],"r":1,"x":"Joseph Kabasele ('Le Grand Kallé') a dirigé l'African Jazz.","n":2},
+{"id":"MUS-4","c":"Musique","s":"Rumba & Musique africaine","q":"Quel guitariste et compositeur congolais surnommé 'Le Grand Maître' a dirigé le TPOK Jazz ?","a":["Franco Luambo","Papa Noël","Diblo Dibala","Lokua Kanza"],"r":0,"x":"François Luambo Makiadi ('Franco') est l'une des figures fondatrices de la rumba congolaise.","n":2},
+{"id":"MUS-5","c":"Musique","s":"Rumba & Musique africaine","q":"Quel chanteur surnommé 'Le Roi de la Sape' a fait rayonner la musique congolaise à l'international ?","a":["Koffi Olomidé","Papa Wemba","Werrason","JB Mpiana"],"r":1,"x":"Papa Wemba a mêlé rumba, soukous et élégance vestimentaire.","n":1},
+{"id":"MUS-6","c":"Musique","s":"Rumba & Musique africaine","q":"Quel musicien nigérian a inventé l'Afrobeat dans les années 1970 ?","a":["Burna Boy","Fela Kuti","King Sunny Adé","Wizkid"],"r":1,"x":"Fela Anikulapo Kuti a fusionné jazz, funk, highlife et rythmes yorubas.","n":1},
+{"id":"MUS-7","c":"Musique","s":"Électro & Pop","q":"Quel duo électro français a composé 'Discovery' et 'Random Access Memories' ?","a":["Justice","Daft Punk","Air","Phoenix"],"r":1,"x":"Daft Punk a marqué la French Touch.","n":1},
+{"id":"MUS-8","c":"Musique","s":"Instruments","q":"Combien de cordes possède généralement une guitare acoustique ou électrique standard ?","a":["4","5","6","7"],"r":2,"x":"L'accordage standard est Mi-La-Ré-Sol-Si-Mi (6 cordes).","n":1},
+{"id":"MUS-9","c":"Musique","s":"Théorie musicale","q":"Quelle note correspond à la lettre 'A' dans la notation anglo-saxonne ?","a":["Do","La","Sol","Fa"],"r":1,"x":"A = La, B = Si, C = Do, D = Ré, E = Mi, F = Fa, G = Sol.","n":1},
+{"id":"MUS-10","c":"Musique","s":"Hip-Hop & Rap","q":"Dans quelle ville américaine le hip-hop est-il né dans les années 1970 ?","a":["Los Angeles","New York (Bronx)","Chicago","Atlanta"],"r":1,"x":"Le hip-hop a émergé dans le Bronx à New York.","n":1},
+{"id":"SPO-1","c":"Sport","s":"Football","q":"Combien de joueurs composent une équipe de football sur le terrain au coup d'envoi ?","a":["9","10","11","12"],"r":2,"x":"Chaque équipe aligne 10 joueurs de champ et 1 gardien de but, soit 11 joueurs.","n":1},
+{"id":"SPO-2","c":"Sport","s":"Légendes & Icônes","q":"Combien de Ballons d'Or Lionel Messi a-t-il remportés ?","a":["6","7","8","9"],"r":2,"x":"Lionel Messi détient le record avec 8 Ballons d'Or.","n":2},
+{"id":"SPO-3","c":"Sport","s":"Légendes & Icônes","q":"Quel joueur brésilien est surnommé 'O Rei' et a remporté trois Coupes du monde (1958, 1962, 1970) ?","a":["Ronaldo Nazário","Pelé","Zico","Ronaldinho"],"r":1,"x":"Edson Arantes do Nascimento, dit Pelé, est le seul joueur à avoir soulevé trois Coupes du monde.","n":1},
+{"id":"SPO-4","c":"Sport","s":"Légendes & Icônes","q":"Quelle légende du basketball a remporté six titres NBA et six trophées de MVP des finales avec les Chicago Bulls ?","a":["Kobe Bryant","Magic Johnson","Michael Jordan","Larry Bird"],"r":2,"x":"Michael Jordan a réalisé deux triplés (1991-1993 et 1996-1998) en étant élu MVP des finales à chaque fois.","n":1},
+{"id":"SPO-5","c":"Sport","s":"Légendes & Icônes","q":"Quel boxeur a prononcé la célèbre phrase 'Float like a butterfly, sting like a bee' ?","a":["Mike Tyson","Muhammad Ali","Sugar Ray Leonard","George Foreman"],"r":1,"x":"Muhammad Ali a popularisé cette formule avant son combat contre Sonny Liston en 1964.","n":1},
+{"id":"SPO-6","c":"Sport","s":"Légendes & Icônes","q":"Quel joueur de tennis détient le record de titres en Grand Chelem en simple messieurs dans l'ère Open ?","a":["Roger Federer","Rafael Nadal","Novak Djokovic","Pete Sampras"],"r":2,"x":"Novak Djokovic mène avec 24 titres du Grand Chelem.","n":2},
+{"id":"SPO-7","c":"Sport","s":"Légendes & Icônes","q":"Combien de médailles olympiques au total Michael Phelps a-t-il remportées en carrière ?","a":["22","24","28","30"],"r":2,"x":"Le nageur américain a conclu sa carrière olympique avec 28 médailles (dont 23 en or).","n":2},
+{"id":"SPO-8","c":"Sport","s":"Légendes & Icônes","q":"Quel pilote de Formule 1 brésilien, triple champion du monde, a marqué l'histoire d'Interlagos et de Monaco ?","a":["Nelson Piquet","Ayrton Senna","Rubens Barrichello","Emerson Fittipaldi"],"r":1,"x":"Ayrton Senna a remporté trois titres mondiaux (1988, 1990, 1991) avec McLaren.","n":1},
+{"id":"SPO-9","c":"Sport","s":"Légendes & Icônes","q":"Combien de titres du Grand Chelem en simple dames Serena Williams a-t-elle remportés ?","a":["18","21","23","25"],"r":2,"x":"Serena Williams a gagné 23 tournois du Grand Chelem en simple dames.","n":2},
+{"id":"SPO-10","c":"Sport","s":"Légendes & Icônes","q":"Quel sprinter jamaïcain détient les records du monde du 100 m (9,58 s) et du 200 m (19,19 s) ?","a":["Yohan Blake","Usain Bolt","Asafa Powell","Noah Lyles"],"r":1,"x":"Usain Bolt a établi ces deux références mondiales à Berlin en 2009.","n":1},
+{"id":"SPO-11","c":"Sport","s":"Légendes & Icônes","q":"Quel joueur NBA est devenu le premier à dépasser les 40 000 points en carrière en saison régulière ?","a":["Kareem Abdul-Jabbar","LeBron James","Kevin Durant","Karl Malone"],"r":1,"x":"LeBron James a franchi le cap des 40 000 points en NBA.","n":1},
+{"id":"SPO-12","c":"Sport","s":"Légendes & Icônes","q":"Quel joueur argentin a inscrit le célèbre but de la 'Main de Dieu' en quart de finale de Coupe du monde 1986 ?","a":["Lionel Messi","Diego Maradona","Mario Kempes","Gabriel Batistuta"],"r":1,"x":"Diego Maradona a marqué ce but contre l'Angleterre avant d'inscrire le 'But du siècle'.","n":1},
+{"id":"SPO-13","c":"Sport","s":"Légendes & Icônes","q":"Quel joueur de football américain a remporté sept bagues de Super Bowl ?","a":["Peyton Manning","Tom Brady","Patrick Mahomes","Joe Montana"],"r":1,"x":"Tom Brady a gagné six Super Bowls avec les Patriots et un avec les Buccaneers.","n":1},
+{"id":"SPO-14","c":"Sport","s":"Athlétisme","q":"Quelle distance officielle mesure un marathon ?","a":["40,000 km","42,195 km","45,000 km","50,000 km"],"r":1,"x":"La distance officielle est fixée à 42,195 km.","n":1},
+{"id":"SPO-15","c":"Sport","s":"Basketball","q":"Quelle est la hauteur réglementaire du panier de basket-ball ?","a":["2,75 m","3,05 m","3,20 m","3,50 m"],"r":1,"x":"Le cercle du panier est situé à 3,05 mètres (10 pieds) au-dessus du sol.","n":2},
+{"id":"SPO-16","c":"Sport","s":"Tennis","q":"Combien de sets faut-il remporter pour gagner un match de tennis masculin en Grand Chelem ?","a":["2","3","4","5"],"r":1,"x":"Les matchs masculins en Grand Chelem se jouent au meilleur des 5 sets.","n":1},
+{"id":"SPO-17","c":"Sport","s":"Golf","q":"Dans quel sport utilise-t-on le terme 'albatros' ?","a":["Golf","Tennis","Badminton","Aviron"],"r":0,"x":"Au golf, un albatros consiste à terminer un trou en 3 coups sous le par.","n":2},
+{"id":"SPO-18","c":"Sport","s":"Football","q":"Quelle sélection a remporté la Coupe du monde 2022 au Qatar ?","a":["France","Brésil","Argentine","Croatie"],"r":2,"x":"L'Argentine a battu la France aux tirs au but après un match nul 3-3.","n":1},
+{"id":"SPO-19","c":"Sport","s":"Football","q":"Quel club détient le plus grand nombre de Ligues des champions de l'UEFA ?","a":["AC Milan","Bayern Munich","Real Madrid","Liverpool"],"r":2,"x":"Le Real Madrid est le club le plus titré de l'histoire de la compétition.","n":1},
+{"id":"SPO-20","c":"Sport","s":"Football","q":"Quel pays a remporté la Coupe d'Afrique des nations (CAN) le plus souvent ?","a":["Cameroun","Nigeria","Égypte","Ghana"],"r":2,"x":"L'Égypte est la nation la plus titrée de l'histoire de la CAN.","n":2}
+];
+const GAINS = [100, 500, 1000, 5000, 10000, 50000, 1000000];
+const CLE = 'congo_millionnaire_partie_v1';
+const $ = id => document.getElementById('jm-' + id);
+const fmt = n => n.toLocaleString('fr-FR') + ' points';
+const stock = {
+  lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } },
+  ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {} },
+  effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
+};
+let S = null, verrou = false, minuterie = null;
+
+function melange(t) {
+  for (let i = t.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [t[i], t[j]] = [t[j], t[i]]; }
+  return t;
+}
+function tirer() {
+  const utilises = new Set(), liste = [];
+  for (let k = 0; k < 7; k++) {
+    const niveau = k < 4 ? 1 : 2;
+    let pool = BANQUE.map((_, i) => i).filter(i => !utilises.has(i) && BANQUE[i].n === niveau);
+    if (!pool.length) pool = BANQUE.map((_, i) => i).filter(i => !utilises.has(i));
+    const i = pool[Math.random() * pool.length | 0];
+    utilises.add(i);
+    liste.push({ i, p: melange([0, 1, 2, 3]) });
+  }
+  return liste;
+}
+function voir(id) {
+  app.querySelectorAll('.ecran').forEach(s => s.classList.toggle('actif', s.id === 'jm-' + id));
+  app.scrollTop = 0;
+}
+function accueil() {
+  clearTimeout(minuterie); verrou = false;
+  const s = stock.lire();
+  if (s && (s.v <= 0 || s.i >= 7)) stock.effacer();
+  $('btnReprendre').hidden = !stock.lire();
+  voir('accueil');
+}
+function nouvellePartie() {
+  clearTimeout(minuterie); verrou = false;
+  S = { i: 0, v: 3, g: 0, m: [], q: tirer() };
+  stock.ecrire(S);
+  $('pop').hidden = true; $('fin').hidden = true;
+  voir('jeu'); afficher();
+}
+function reprendre() {
+  const s = stock.lire();
+  if (!s) return accueil();
+  clearTimeout(minuterie); verrou = false;
+  S = s; $('pop').hidden = true; $('fin').hidden = true;
+  voir('jeu'); afficher();
+}
+function afficher() {
+  const b = BANQUE[S.q[S.i].i];
+  $('meta').textContent = 'QUESTION ' + (S.i + 1) + ' · ' + b.c.toUpperCase() + (b.s ? ' · ' + b.s.toUpperCase() : '');
+  $('question').textContent = b.q;
+  const box = $('reponses');
+  box.innerHTML = '';
+  S.q[S.i].p.forEach((orig, k) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rep';
+    btn.dataset.o = orig;
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = 'ABCD'[k];
+    const t = document.createElement('span'); t.textContent = b.a[orig];
+    btn.append(l, t);
+    btn.disabled = S.m.includes(orig);
+    if (btn.disabled) btn.classList.add('rate');
+    btn.onclick = () => repondre(btn);
+    box.append(btn);
+  });
+  const c = $('carte'); c.classList.remove('entre'); void c.offsetWidth; c.classList.add('entre');
+  majAffichage();
+}
+function majAffichage() {
+  $('vies').innerHTML = [0, 1, 2].map(k => `<span class="${k < S.v ? '' : 'perdue'}">♥</span>`).join('');
+  $('gain').textContent = fmt(S.g);
+  $('echelle').innerHTML = GAINS.map((g, k) => `<li class="${k < S.i ? 'fait' : k === S.i ? 'cur' : ''}">${g.toLocaleString('fr-FR')}</li>`).join('');
+  $('progres').textContent = 'Bonnes réponses : ' + S.i + ' / 7';
+}
+function repondre(btn) {
+  if (verrou || btn.disabled) return;
+  const b = BANQUE[S.q[S.i].i];
+  if (+btn.dataset.o === b.r) {
+    verrou = true;
+    btn.classList.add('ok');
+    app.querySelectorAll('.rep').forEach
