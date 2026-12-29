@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="Gagm5GLlXOCwrzSeViAeuE2iVxJbfblLfpPjcDQtVm0" />
-<title>CONGO HUB</title>
+<title>CongoHub</title>
 <meta name="description" content="CONGO HUB : cours d’informatique, chimie, anglais, items d’examen d’État, actualités, jeu de quiz et chat.">
-<meta name="claude:search" content="CONGO HUB est une plateforme éducative pour la RDC et l’Afrique, avec des cours d’informatique, de chimie et d’anglais, des items d’examen d’État, des informations, le jeu Congo Millionnaire et un bot de discussion.">
+<meta name="claude:search" content="CONGO HUB est une plateforme éducative pour la RDC et l’Afrique, avec des cours d’informatique, de chimie et d’anglais, des items d’examen d’État, des informations, le jeu CongoHub Quiz et un bot de discussion.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 
@@ -105,20 +105,40 @@ footer a{color:var(--sky)}
 .compte{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;color:var(--mute);font-size:14px}
 .compte p{margin:0;overflow-wrap:anywhere}
 
-/* Boutons du haut : deux rangées de trois sur téléphone */
-.barre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;padding:0 0 14px}
-.menu{display:contents}
-.menu a,.fab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:0 4px;border:1px solid transparent;border-radius:999px;font:700 13px/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
-.menu a svg,.fab svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.menu a.rouge{background:#c8102e;color:#fff}
-.menu a.noir{background:#111;color:#fff;border-color:rgba(255,255,255,.4)}
-.menu a.jaune{background:var(--sun);color:#0d1b2e}
-.menu a.actif{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
-.fab.vert{background:#12803c;color:#fff}
-@media(min-width:720px){.barre{display:flex;flex-wrap:wrap;gap:10px}.menu a,.fab{padding:0 18px;font-size:14px}}
-@media(max-width:350px){.menu a svg,.fab svg{display:none}}
-.fab-jeu{background:var(--sun);color:#0d1b2e}
-.fab-chat{background:var(--blue);color:#fff}
+/* Bouton mode sombre, en haut à droite */
+.theme{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* Barre du bas */
+.bas{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--rule)}
+.bas a,.bas button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:0;background:none;color:var(--mute);font:500 11px/1.3 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bas svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bas .actif{color:#2f5bea;font-weight:700}
+.bas .actif svg{fill:rgba(47,91,234,.18)}
+.bas .manette{color:#e8590c;font-weight:700}
+body{padding-bottom:84px}
+/* Accueil */
+.hero{background:linear-gradient(180deg,#bfe6ff,#e6f6ff);color:#0d2a52;border-radius:0 0 28px 28px;padding:36px 0}
+.hero h1{font-size:clamp(2rem,8vw,4rem)}
+.hero .lead{color:#1d3f6b;margin-bottom:0}
+.long{padding-top:12px}
+.long h2{margin:34px 0 8px}
+.long p,.long li{max-width:46em}
+.bouton{display:inline-block;padding:10px 18px;border:0;border-radius:999px;background:#2f5bea;color:#fff;font:700 15px "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bouton.clair{background:transparent;color:var(--sky);border:1px solid currentColor}
+.boite{margin:14px 0;padding:18px;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
+.boite label{display:grid;gap:4px;margin-bottom:12px;font-size:14px;color:var(--mute)}
+.boite input,.boite textarea,.boite select{width:100%;padding:11px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.avis{margin:10px 0;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--card);overflow-wrap:anywhere}
+.avis p{margin:4px 0 0;white-space:pre-line}
+.avis small{color:var(--mute)}
+.avis button{margin-left:8px;border:0;background:none;color:#d6293e;cursor:pointer;font:inherit}
+.avatars{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.avatars button{width:46px;height:46px;border:2px solid var(--rule);border-radius:50%;background:var(--paper);font-size:24px;cursor:pointer}
+.avatars button[aria-pressed="true"]{border-color:#2f5bea;background:#dbe8ff}
+.voile{position:fixed;inset:0;z-index:75;overflow:auto;display:flex;padding:20px 16px;background:rgba(8,20,45,.6)}
+.voile .boite{position:relative;width:100%;max-width:400px;margin:auto}
+.croix{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:#e03131;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+.search{margin:14px 0}
+.search input{border:1px solid var(--rule)}
 
 /* Fenêtre de chat */
 .chat{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;background:var(--card)}
@@ -137,146 +157,69 @@ footer a{color:var(--sky)}
 
 <!-- ========== STYLE DE L’INTRODUCTION ========== -->
 <style>
-#intro-app{--navy:#071A45;--signal:#2563EB;--ice:#9FD8FF;--text:#EEF6FF;--muted:#8DA0C0;--glass:rgba(10,20,44,.74);position:fixed;inset:0;z-index:80;overflow-x:hidden;overflow-y:auto;background:#04070E;color:var(--text);color-scheme:dark;font-family:'IBM Plex Sans',system-ui,sans-serif;line-height:normal}
-#fx,#intro-app .aurora,#intro-app .grid,#intro-app .books{position:fixed;pointer-events:none}
-#fx{inset:0;width:100%;height:100%}
-#intro-app .aurora{inset:-20%;background:radial-gradient(40% 35% at 30% 30%,rgba(37,99,235,.35),transparent 70%),radial-gradient(35% 30% at 75% 72%,rgba(56,189,248,.16),transparent 70%);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.06)}}
-#intro-app .grid{left:-50%;right:-50%;bottom:-8%;height:70vh;background-image:linear-gradient(rgba(159,216,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(159,216,255,.2) 1px,transparent 1px);background-size:64px 64px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 80%);mask-image:linear-gradient(to top,#000 10%,transparent 80%);animation:move 6s linear infinite}
-@keyframes move{to{background-position:0 64px}}
-#intro-app .books{inset:0;overflow:hidden;transition:opacity .6s}
-#intro-app.auth-open .books{opacity:0}
-#intro-app .fb{position:absolute;bottom:-80px;left:var(--x);width:var(--s);height:var(--s);color:rgba(159,216,255,.42);fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;animation:floatup var(--d) linear var(--l) infinite}
-@keyframes floatup{0%{transform:translateY(0) rotate(0);opacity:0}12%,85%{opacity:.9}100%{transform:translateY(-125vh) rotate(18deg);opacity:0}}
-#intro-app .pic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--ice)}
-#intro-app .intro-wrap{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
-#intro{width:100%;display:flex;flex-direction:column;align-items:center}
-#intro-app .hud-wrap{position:relative;width:clamp(150px,38vw,188px);aspect-ratio:1;animation:in-scale 1.2s cubic-bezier(.2,.8,.2,1) .1s both}
-@keyframes in-scale{from{opacity:0;transform:scale(.7);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-#intro-app .hud{position:absolute;inset:0;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
-#intro-app .badge{position:absolute;inset:14%;border-radius:24%;background:var(--navy);overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px rgba(159,216,255,.3),0 0 46px rgba(37,99,235,.55)}
-#intro-app .badge img{width:100%;height:100%;object-fit:contain;display:block}
-#intro-app .badge::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(90deg,transparent,rgba(159,216,255,.5),transparent);transform:skewX(-14deg);animation:sweep 4.6s ease-in-out 1.4s infinite}
-@keyframes sweep{0%{left:-50%}60%,100%{left:120%}}
-#intro-app .orbit{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(159,216,255,.2);animation:spin 9s linear infinite}
-#intro-app .orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--ice);box-shadow:0 0 14px var(--ice)}
-#intro-app .orbit.o2{inset:-16px;border:1px dashed rgba(37,99,235,.5);animation-duration:22s;animation-direction:reverse}
-#intro-app .orbit.o2::after{top:-4px;width:8px;height:8px;margin-left:-4px;background:var(--signal);box-shadow:0 0 12px var(--signal)}
-#intro-app .corner{position:absolute;width:24px;height:24px;border:2px solid var(--ice);animation:pulse 3s ease-in-out infinite}
-#intro-app .c1{top:-8px;left:-8px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
-#intro-app .c2{top:-8px;right:-8px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
-#intro-app .c3{bottom:-8px;right:-8px;border-left:0;border-top:0;border-radius:0 0 6px 0}
-#intro-app .c4{bottom:-8px;left:-8px;border-right:0;border-top:0;border-radius:0 0 0 6px}
-@keyframes pulse{50%{opacity:.35}}
-@keyframes spin{to{transform:rotate(360deg)}}
-#intro-app .stage{position:relative;width:100%;max-width:640px;min-height:220px;margin-top:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#intro-app .stage.exit{animation:exit .9s ease forwards}
-@keyframes exit{to{opacity:0;filter:blur(14px);transform:translateY(-10px) scale(1.02)}}
-#intro-app .line{margin:0;color:var(--muted);font-size:clamp(1.02rem,2.8vw,1.2rem);line-height:1.7}
-#intro-app .line:not(:empty){margin-bottom:.6em}
-#intro-app .line.big{color:var(--text);font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:clamp(1.9rem,6.4vw,3rem);line-height:1.15;text-shadow:0 0 26px rgba(37,99,235,.85)}
-#intro-app .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px);animation:word 1s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes word{to{opacity:1;filter:blur(0);transform:none}}
-#intro-app .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
-#intro-app .chip{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:rgba(12,26,56,.6);border:1px solid rgba(159,216,255,.22);font-size:.95rem;opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-#intro-app .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
-#intro-app .btn{position:relative;overflow:hidden;min-height:52px;padding:14px 30px;border:0;border-radius:12px;background:linear-gradient(135deg,#3B82F6,var(--signal) 50%,#1E40AF);color:#fff;font:600 1rem/1 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 40px -12px rgba(37,99,235,.9);animation:rise .8s cubic-bezier(.2,.8,.2,1) both;transition:box-shadow .25s}
-#intro-app .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.8s ease-in-out 1.6s infinite}
-@keyframes shine{0%,50%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-#intro-app .btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 50px -10px rgba(37,99,235,1)}
-#intro-app .btn:disabled{opacity:.6;cursor:wait}
-#intro-app .btn.ghost{background:rgba(159,216,255,.05);color:var(--ice);box-shadow:inset 0 0 0 1px rgba(159,216,255,.35)}
-#intro-app .btn.ghost::after{display:none}
-#intro-app .auth{width:100%;max-width:380px;margin-top:24px;display:grid;gap:14px;padding:24px;border-radius:18px;background:var(--glass);border:1px solid rgba(159,216,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px -30px #000;text-align:left;animation:rise .7s both}
-#intro-app .auth h2{margin:0;font-family:'Chakra Petch',sans-serif;font-size:1.5rem;text-align:center}
-#intro-app .auth label{display:grid;gap:7px;font-size:.88rem;color:var(--muted)}
-#intro-app .auth input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(159,216,255,.25);background:rgba(4,10,24,.85);color:var(--text);font:inherit;font-size:16px}
-#intro-app .auth input:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 3px rgba(37,99,235,.35)}
-#intro-app .auth .btn{width:100%}
-#intro-app .msg{min-height:1.4em;margin:0;font-size:.9rem;text-align:center;color:var(--muted)}
-#intro-app .msg.err{color:#FF9A9A}
-#intro-app .msg.ok{color:var(--ice)}
-#intro-app .link{justify-self:center;padding:6px 10px;background:none;border:0;color:var(--ice);font:inherit;cursor:pointer;text-decoration:underline}
+#intro-app{position:fixed;inset:0;z-index:70;overflow:auto;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 100% 85%,#fff3c4 0%,transparent 50%),linear-gradient(170deg,#1c8ee0 0%,#59bdf5 45%,#c5ecff 100%);color:#06264a;text-align:center}
+#intro-app .contenu{position:relative;z-index:1;width:100%;max-width:420px;margin:0 auto;padding:76px 22px 16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#intro-app h1{margin:0 0 14px;font-size:clamp(28px,9vw,40px);line-height:1.15}
+#intro-app p{margin:0 0 12px;font-size:18px;font-weight:500;line-height:1.55}
+#intro-app .auth p{margin:0;font-size:14px}
+.mot{display:inline-block;opacity:0;animation:mot .8s ease forwards}
+@keyframes mot{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
+#actions{opacity:0;animation:mot .8s ease 5s forwards}
+.lecteur-dessin{display:block;width:100%;max-width:460px;height:min(250px,30vh);margin-top:auto;flex:none}
+#intro-app:has(#auth:not([hidden])) .lecteur-dessin{display:none}
+.respire{animation:respire-lit 3s ease-in-out infinite alternate}
+@keyframes respire-lit{to{transform:translateY(-4px)}}
+#intro-app .minis{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#intro-app .mini{padding:8px 16px;border:2px solid #2f5bea;border-radius:999px;background:#2f5bea;color:#fff;font:700 14px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+#intro-app .mini.blanc{background:#fff;color:#2f5bea}
+#intro-app .auth{width:100%;display:grid;gap:12px;padding:20px;border-radius:18px;background:#fff;text-align:left;box-shadow:0 10px 30px rgba(13,42,82,.15)}
+#intro-app .auth h2{font-size:22px;text-align:center}
+#intro-app label{display:grid;gap:4px;font-size:14px}
+#intro-app input{width:100%;padding:11px 12px;border:1px solid #b8d4ee;border-radius:10px;background:#f5faff;color:#0d2a52;font:inherit;font-size:16px}
+#intro-app .msg{margin:0;min-height:1.4em;text-align:center;font-size:14px}
+#intro-app .msg.err{color:#c92a2a}
+@media (prefers-reduced-motion:reduce){.mot,#actions{opacity:1!important}}
 </style>
 
 <!-- ========== STYLE DU JEU ========== -->
 <style>
-#jeu-app{--fond:#03071c;--texte:#eef4ff;--or:#ffd45c;--cyan:#7fd8ff;--vert:#3fe59a;--rouge:#ff4d5e;position:fixed;inset:0;z-index:60;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% -10%,#1d43b8 0%,#0a1650 38%,var(--fond) 78%);color:var(--texte);color-scheme:dark;font-family:Rajdhani,"Trebuchet MS",Arial,sans-serif;line-height:normal}
-#jeu-app::before,#jeu-app::after{content:"";position:fixed;pointer-events:none;z-index:0}
-#jeu-app::before{inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 63% 48%,#bfe4ff,transparent),radial-gradient(2px 2px at 38% 84%,#fff8dc,transparent),radial-gradient(1px 1px at 88% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 74% 92%,#9fd7ff,transparent);background-size:360px 360px;opacity:.8;animation:scintille 50s linear infinite}
-#jeu-app::after{left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,rgba(127,216,255,.09) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 5%,transparent 55%);mask-image:radial-gradient(circle,#000 5%,transparent 55%);animation:tourne 60s linear infinite}
-#jm-app{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
-#jeu-app .quitter{position:absolute;z-index:8;top:calc(12px + env(safe-area-inset-top,0px));right:12px;min-height:40px;padding:0 14px;border:1px solid rgba(127,216,255,.6);border-radius:999px;background:rgba(4,12,48,.85);color:#fff;font:700 15px Rajdhani,Arial,sans-serif;cursor:pointer}
-#jeu-app .ecran{display:none;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:580px}
+#jeu-app{position:fixed;inset:0;z-index:60;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#4db8ff 0%,#9fdcff 55%,#e8f8ff 100%);color:#0d2a52;color-scheme:light;font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.35}
+#jeu-app .quitter{position:absolute;top:12px;right:12px;z-index:8;width:40px;height:40px;border:0;border-radius:50%;background:#e03131;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+#jm-app{min-height:100%;display:flex;padding:60px 14px 20px}
+#jeu-app .ecran{display:none;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:520px;margin:auto}
 #jeu-app .ecran.actif{display:flex}
-#jm-jeu{position:relative}
-#jeu-app .logo{display:flex;flex-direction:column;align-items:center;text-align:center}
-#jeu-app .pre{font:700 15px Orbitron,"Arial Black",sans-serif;letter-spacing:8px;color:var(--cyan);text-shadow:0 0 12px rgba(127,216,255,.8)}
-#jeu-app .titre{margin:6px 0 24px;font:900 clamp(32px,9.5vw,56px)/1.05 Orbitron,"Arial Black",sans-serif;letter-spacing:2px;color:#fff;text-shadow:0 0 6px #fff,0 0 22px var(--or),0 0 48px rgba(47,107,255,.9);animation:respire 4s ease-in-out infinite}
-#jeu-app .titre.petit{margin:0 0 6px;font-size:clamp(22px,6vw,32px);animation:none}
-@keyframes respire{50%{text-shadow:0 0 6px #fff,0 0 34px var(--or),0 0 70px rgba(47,107,255,1)}}
-@keyframes tourne{to{transform:rotate(360deg)}}
-@keyframes scintille{to{background-position:360px 360px}}
-#jeu-app .btn{position:relative;isolation:isolate;overflow:hidden;min-width:min(78vw,280px);padding:16px 26px;border:0;border-radius:16px;cursor:pointer;font:900 16px Orbitron,"Arial Black",sans-serif;letter-spacing:2px;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 rgba(0,0,40,.55);background:linear-gradient(180deg,#6aa2ff 0%,#2b5ff0 48%,#1640b4 52%,#0f2f8e 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,50,.4),0 7px 0 #071a5e,0 14px 26px rgba(0,0,0,.55),0 0 28px rgba(47,107,255,.6);transition:transform .12s,box-shadow .12s,filter .2s}
-#jeu-app .btn::before{content:"";position:absolute;z-index:-1;left:6%;right:6%;top:6px;height:42%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,.04));pointer-events:none}
-#jeu-app .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-22deg);transition:left .7s;pointer-events:none}
-#jeu-app .btn:hover{filter:brightness(1.12)}
-#jeu-app .btn:hover::after{left:130%}
-#jeu-app .btn:active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 #071a5e,0 6px 14px rgba(0,0,0,.5),0 0 18px rgba(47,107,255,.5)}
-#jeu-app .btn.petit{min-width:0;padding:10px 20px;font-size:12px;letter-spacing:1.5px}
-#jeu-app .btn:focus-visible,#jeu-app .rep:focus-visible{outline:3px solid var(--or);outline-offset:4px}
-#jeu-app .reponses{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
-@media (max-width:440px){#jeu-app .reponses{grid-template-columns:1fr}}
-#jeu-app .rep{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 16px;border:0;border-radius:16px;cursor:pointer;color:#fff;font:700 18px/1.2 Rajdhani,"Trebuchet MS",Arial,sans-serif;text-align:left;background:linear-gradient(180deg,#5d9bff 0%,#2a64f2 46%,#1a46c4 54%,#1034a0 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,50,.35),0 6px 0 #0a2170,0 12px 20px rgba(0,0,0,.45),0 0 24px rgba(47,107,255,.65);transition:transform .12s,box-shadow .12s,filter .2s}
-#jeu-app .rep::before{content:"";position:absolute;z-index:-1;left:4%;right:4%;top:5px;height:40%;border-radius:12px;background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.03));pointer-events:none}
-#jeu-app .rep>*{position:relative}
-#jeu-app .rep .l{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:900 14px Orbitron,sans-serif;color:#082064;background:radial-gradient(circle at 35% 30%,#fff,#a8cfff 45%,#3a74ff 100%);box-shadow:0 0 12px rgba(127,216,255,.95),inset 0 -2px 0 rgba(0,0,60,.3)}
-#jeu-app .rep:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-2px)}
-#jeu-app .rep:active:not(:disabled){transform:translateY(5px)}
-#jeu-app .rep:disabled{cursor:default}
-#jeu-app .rep.rate{background:linear-gradient(180deg,#6d2a36,#3e111b);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 3px 0 #22070d;color:#ffb8c0}
-#jeu-app .rep.ok{animation:ok .9s ease-in-out 3;background:linear-gradient(180deg,#9dffd0 0%,#2fd98a 46%,#12a364 54%,#0b7a4b 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 0 #05492b,0 0 34px var(--vert),0 0 70px rgba(63,229,154,.6)}
-#jeu-app .rep.ko{animation:secousse .5s;background:linear-gradient(180deg,#ff9aa4 0%,#f0384c 46%,#c41e33 54%,#8c0f22 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 6px 0 #4e0713,0 0 28px rgba(255,77,94,.85)}
-@keyframes ok{50%{filter:brightness(1.5)}}
-@keyframes secousse{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
-#jeu-app .carte{position:relative;width:100%;padding:22px 18px 20px;border-radius:24px;text-align:center;background:linear-gradient(180deg,rgba(18,50,150,.86),rgba(4,12,48,.92));border:2px solid rgba(127,216,255,.6);box-shadow:0 0 0 6px rgba(47,107,255,.13),0 0 46px rgba(47,107,255,.5),inset 0 0 46px rgba(47,107,255,.28)}
-#jeu-app .carte.entre{animation:entre .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes entre{from{opacity:0;transform:translateX(56px) scale(.97)}to{opacity:1;transform:none}}
-#jeu-app .meta{font:700 13px Orbitron,Arial,sans-serif;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 10px rgba(127,216,255,.8)}
-#jeu-app .question{display:flex;align-items:center;justify-content:center;min-height:3.4em;margin:14px 0 18px;font-size:clamp(20px,5.2vw,26px);font-weight:700;line-height:1.3}
-#jeu-app .hud{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:40px}
-#jm-vies span{display:inline-block;margin-right:4px;font-size:24px;color:var(--rouge);text-shadow:0 0 12px var(--rouge);transition:transform .4s,opacity .4s}
-#jm-vies span.perdue{color:#2a3558;text-shadow:none;opacity:.5;transform:scale(.7) rotate(-25deg)}
-#jm-gain{font:900 clamp(17px,4.6vw,24px) Orbitron,"Arial Black",sans-serif;color:var(--or);text-shadow:0 0 16px rgba(255,212,92,.85)}
-#jm-gain.bump{animation:bump .7s ease-out}
-@keyframes bump{30%{transform:scale(1.4);color:#fff}}
-#jeu-app .echelle{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:100%;margin:0;padding:0;list-style:none}
-#jeu-app .echelle li{padding:5px 9px;border-radius:9px;font:700 13px Rajdhani,Arial,sans-serif;color:#9fb8ff;border:1px solid rgba(127,216,255,.35);background:rgba(4,12,48,.65);transition:all .35s}
-#jeu-app .echelle li.fait{color:#1a1200;background:linear-gradient(180deg,#fff0b0,#e7a72e);border-color:#fff3c4}
-#jeu-app .echelle li.cur{color:#fff;background:linear-gradient(180deg,#6aa2ff,#1f4fe0);border-color:#fff;box-shadow:0 0 16px var(--cyan);transform:scale(1.1)}
-#jeu-app .progres{font-size:15px;letter-spacing:1px;color:#b8cdff}
-#jeu-app .pop{position:absolute;left:50%;bottom:12px;z-index:4;width:min(92%,420px);padding:26px 18px 20px;border-radius:22px;text-align:center;transform:translateX(-50%);background:linear-gradient(180deg,#1c4cb8,#05123a);border:2px solid var(--or);box-shadow:0 0 44px rgba(255,212,92,.55),0 0 90px rgba(47,107,255,.55);animation:monte .65s cubic-bezier(.2,1.25,.3,1)}
-@keyframes monte{from{transform:translate(-50%,160%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-#jeu-app .coche{width:60px;height:60px;margin:-52px auto 8px;display:grid;place-items:center;border-radius:50%;font-size:30px;font-weight:900;color:#052d18;background:radial-gradient(circle at 35% 30%,#e9fff3,var(--vert) 55%,#0b7a48);box-shadow:0 0 30px var(--vert);animation:zoom .55s .15s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes zoom{from{transform:scale(0)}}
-#jeu-app .pop h3{margin:0;font:900 20px Orbitron,sans-serif;letter-spacing:3px;color:#fff}
-#jeu-app .montant{margin:6px 0;font:900 clamp(26px,7vw,34px) Orbitron,sans-serif;color:var(--or);text-shadow:0 0 18px rgba(255,212,92,.8)}
-#jeu-app .pop p{margin:6px 0 0;font-size:16px;line-height:1.35;color:#d6e3ff}
-#jeu-app .fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;border-radius:24px;text-align:center;overflow:hidden;background:rgba(3,7,28,.94)}
-#jeu-app .fin h2{margin:0;font:900 clamp(22px,6.5vw,34px) Orbitron,sans-serif;letter-spacing:2px;color:#fff}
-#jeu-app .fin p{margin:0;font-size:18px;line-height:1.35}
-#jeu-app .fin .explic{font-size:16px;color:#b8cdff}
-#jeu-app .fin.defaite h2{color:var(--rouge);text-shadow:0 0 18px var(--rouge)}
-#jeu-app .fin.victoire::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,212,92,.32) 0 7deg,transparent 7deg 20deg);animation:tourne 14s linear infinite;pointer-events:none}
-#jeu-app .fin.victoire .montant{font-size:clamp(34px,11vw,68px);animation:brille 1.3s ease-in-out infinite alternate}
-@keyframes brille{to{transform:scale(1.07);text-shadow:0 0 30px #fff,0 0 70px var(--or)}}
-#jeu-app .etoile{position:absolute;z-index:-1;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px var(--or);pointer-events:none;animation:etoile 2.4s ease-out infinite;animation-delay:var(--d)}
-@keyframes etoile{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(-140px) scale(0);opacity:0}}
-#jeu-app .manuel{width:100%;padding:20px 22px;border-radius:22px;font-size:18px;line-height:1.45;background:linear-gradient(180deg,rgba(18,50,150,.86),rgba(4,12,48,.92));border:2px solid rgba(127,216,255,.6);box-shadow:0 0 40px rgba(47,107,255,.45)}
-#jeu-app .manuel p{margin:0 0 12px}
-#jeu-app .manuel b{color:var(--or)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro-app .w,#intro-app .chip{opacity:1!important;filter:none!important;transform:none!important}}
+#jeu-app h1,#jeu-app h2{margin:0;text-align:center}
+#jeu-app .titre{font-size:clamp(34px,11vw,54px);font-weight:700;color:#fff;text-shadow:0 4px 0 #1864ab}
+#jeu-app .titre span{display:block;color:#ffe066;font-size:1.25em;line-height:1}
+#jeu-app .trophee{font-size:76px;line-height:1;animation:saute 1.4s ease-in-out infinite alternate}
+@keyframes saute{to{transform:translateY(-10px) rotate(4deg)}}
+#jeu-app .btn{min-width:230px;padding:14px 22px;border:0;border-radius:999px;background:#2f5bea;color:#fff;font:700 17px "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #1b3a9e}
+#jeu-app .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1b3a9e}
+#jeu-app .btn.vert{background:#2f9e44;box-shadow:0 5px 0 #1d6b2c}
+#jeu-app .btn.blanc{background:#fff;color:#2f5bea;box-shadow:0 5px 0 #74b8e8}
+#jeu-app .btn.petit{min-width:0;padding:9px 16px;font-size:14px}
+#jeu-app .btn:disabled{opacity:.45;cursor:default}
+#jeu-app .manuel,#jeu-app .carte,#jeu-app .fin,#jeu-app .pop{width:100%;padding:20px 16px;border-radius:24px;background:#fff;box-shadow:0 12px 30px rgba(13,42,82,.2)}
+#jeu-app .hud{display:flex;justify-content:space-between;width:100%;font-weight:700}
+#jeu-app .barre-p{width:100%;height:12px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden}
+#jm-barre{display:block;height:100%;width:0;background:#2f9e44;transition:width .5s}
+#jeu-app .meta{font-size:12px;font-weight:700;color:#2f5bea;text-align:center}
+#jeu-app .question{margin:12px 0 18px;font-size:clamp(19px,5.4vw,24px);font-weight:700;text-align:center}
+#jeu-app .reponses{display:grid;gap:10px}
+#jeu-app .rep{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:2px solid #c5def5;border-radius:16px;background:#f5faff;color:#0d2a52;font:500 17px "Bricolage Grotesque",system-ui,sans-serif;text-align:left;cursor:pointer}
+#jeu-app .rep .l{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#2f5bea;color:#fff;font-weight:700}
+#jeu-app .rep:nth-child(2) .l{background:#e8590c}#jeu-app .rep:nth-child(3) .l{background:#9c36b5}#jeu-app .rep:nth-child(4) .l{background:#0c8599}
+#jeu-app .rep.rate{opacity:.3}
+#jeu-app .rep.ok{background:#d3f9d8;border-color:#2f9e44}
+#jeu-app .rep.ko{background:#ffe3e3;border-color:#e03131;animation:non .4s}
+@keyframes non{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#jeu-app .jokers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#jeu-app .progres{font-weight:700;text-align:center}
+#jeu-app .pop,#jeu-app .fin{text-align:center}
+#jeu-app .fin{display:flex;flex-direction:column;align-items:center;gap:12px}
+#jeu-app .fin select,#jeu-app .fin a.btn{width:100%;text-align:center;text-decoration:none}
+#jeu-app .fin select{padding:12px;border:2px solid #c5def5;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#0d2a52}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -290,53 +233,43 @@ footer a{color:var(--sky)}
 </svg>
 
 <!-- ========== INTRODUCTION ET CONNEXION ========== -->
-<div id="intro-app">
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="aurora" aria-hidden="true"></div>
-<div class="grid" aria-hidden="true"></div>
-<div class="books" aria-hidden="true">
-<svg class="fb" viewBox="0 0 24 24" style="--x:5%;--s:30px;--d:17s;--l:-4s"><use href="#i-book"/></svg>
-<svg class="fb" viewBox="0 0 24 24" style="--x:17%;--s:46px;--d:22s;--l:-9s"><use href="#i-book"/></svg>
-<svg class="fb" viewBox="0 0 24 24" style="--x:32%;--s:26px;--d:15s;--l:-2s"><use href="#i-book"/></svg>
-<svg class="fb" viewBox="0 0 24 24" style="--x:56%;--s:38px;--d:20s;--l:-12s"><use href="#i-book"/></svg>
-<svg class="fb" viewBox="0 0 24 24" style="--x:73%;--s:28px;--d:16s;--l:-6s"><use href="#i-book"/></svg>
-<svg class="fb" viewBox="0 0 24 24" style="--x:89%;--s:46px;--d:24s;--l:-15s"><use href="#i-book"/></svg>
+<div id="intro-app" hidden>
+<button class="croix" id="skip" type="button" aria-label="Passer cette partie">✕</button>
+<div class="contenu">
+<div id="accueil-intro">
+<h1><span class="mot" style="animation-delay:0.40s">Bienvenue</span> <span class="mot" style="animation-delay:0.58s">sur</span> <span class="mot" style="animation-delay:0.76s">Congo</span> <span class="mot" style="animation-delay:0.94s">Hub</span></h1>
+<p><span class="mot" style="animation-delay:1.50s">Congo</span> <span class="mot" style="animation-delay:1.59s">Hub</span> <span class="mot" style="animation-delay:1.68s">rassemble</span> <span class="mot" style="animation-delay:1.77s">tout</span> <span class="mot" style="animation-delay:1.86s">ce</span> <span class="mot" style="animation-delay:1.95s">qu’il</span> <span class="mot" style="animation-delay:2.04s">faut</span> <span class="mot" style="animation-delay:2.13s">pour</span> <span class="mot" style="animation-delay:2.22s">apprendre,</span> <span class="mot" style="animation-delay:2.31s">comprendre</span> <span class="mot" style="animation-delay:2.40s">l’actualité</span> <span class="mot" style="animation-delay:2.49s">et</span> <span class="mot" style="animation-delay:2.58s">progresser,</span> <span class="mot" style="animation-delay:2.67s">au</span> <span class="mot" style="animation-delay:2.76s">même</span> <span class="mot" style="animation-delay:2.85s">endroit.</span></p>
+<p><span class="mot" style="animation-delay:3.40s">Au</span> <span class="mot" style="animation-delay:3.49s">programme</span> <span class="mot" style="animation-delay:3.58s">:</span> <span class="mot" style="animation-delay:3.67s">des</span> <span class="mot" style="animation-delay:3.76s">cours,</span> <span class="mot" style="animation-delay:3.85s">l’actualité,</span> <span class="mot" style="animation-delay:3.94s">des</span> <span class="mot" style="animation-delay:4.03s">jeux</span> <span class="mot" style="animation-delay:4.12s">de</span> <span class="mot" style="animation-delay:4.21s">quiz</span> <span class="mot" style="animation-delay:4.30s">et</span> <span class="mot" style="animation-delay:4.39s">un</span> <span class="mot" style="animation-delay:4.48s">bot</span> <span class="mot" style="animation-delay:4.57s">avec</span> <span class="mot" style="animation-delay:4.66s">qui</span> <span class="mot" style="animation-delay:4.75s">discuter.</span></p>
 </div>
-<div class="intro-wrap">
-<div id="intro">
-<div class="hud-wrap">
-<div class="hud" id="hud">
-<span class="orbit"></span><span class="orbit o2"></span>
-<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-<div class="badge"><img src="logo.png" alt="Logo Congo Hub" onerror="this.remove()"></div>
-</div>
-</div>
-<div id="stage" class="stage">
-<p id="l1" class="line big"></p>
-<p id="l2" class="line"></p>
-<p id="l3" class="line"></p>
-<div id="chips" class="chips" hidden>
-<span class="chip" style="animation-delay:.1s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-book"/></svg>Cours</span>
-<span class="chip" style="animation-delay:.25s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-news"/></svg>Actualités</span>
-<span class="chip" style="animation-delay:.4s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-quiz"/></svg>Jeux de quiz</span>
-<span class="chip" style="animation-delay:.55s"><svg class="pic" viewBox="0 0 24 24"><use href="#i-bot"/></svg>Le bot</span>
-</div>
-</div>
-<div id="actions" class="actions" hidden>
-<button class="btn" id="login" type="button" style="animation-delay:.05s">Se connecter</button>
-<button class="btn" id="signup" type="button" style="animation-delay:.2s">Créer un compte</button>
-<button class="btn ghost" id="skip" type="button" style="animation-delay:.35s">Sauter</button>
+<div id="actions" class="minis">
+<button class="mini" id="login" type="button">Se connecter</button>
+<button class="mini blanc" id="signup" type="button">Créer un compte</button>
 </div>
 <form id="auth" class="auth" hidden>
 <h2 id="auth-title"></h2>
 <label>Adresse e-mail<input id="email" type="email" required autocomplete="email"></label>
 <label>Mot de passe<input id="password" type="password" minlength="6" required></label>
-<button class="btn" id="auth-submit" type="submit"></button>
+<button class="mini" id="auth-submit" type="submit"></button>
 <p id="msg" class="msg" role="status"></p>
-<button class="link" id="back" type="button">Retour</button>
+<button class="mini blanc" id="back" type="button">Retour</button>
 </form>
 </div>
-</div>
+<svg class="lecteur-dessin" viewBox="0 0 360 250" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Dessin d’une personne qui lit un livre">
+<path d="M0 205C80 175 190 190 250 215s80 20 110 12v23H0z" fill="#74c0fc"/>
+<path d="M0 72c42-12 68 18 60 62-5 29 6 37 28 46 24 11 24 46 2 70H0z" fill="#339af0"/>
+<g class="respire">
+<path d="M62 232c-6-48 8-92 46-96 34-2 48 28 50 66l-20 34z" fill="#ff922b"/>
+<path d="M82 232c22-14 58-24 82-52 10-12 28-10 34 3l24 49c5 12-12 20-20 9l-22-32c-22 24-50 34-78 38z" fill="#1864ab"/>
+<circle cx="122" cy="103" r="31" fill="#a5673f"/>
+<path d="M90 112c-9-32 9-52 34-51 23 1 36 17 30 36-19 1-31-6-37-16-3 14-11 27-27 31z" fill="#1b1b2f"/>
+<circle cx="94" cy="78" r="16" fill="#1b1b2f"/>
+<path d="M137 106q5 4 10 0" fill="none" stroke="#0d2a52" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M134 122q7 5 13 0" fill="none" stroke="#0d2a52" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M114 155c6 28 26 42 62 22" fill="none" stroke="#f76707" stroke-width="17" stroke-linecap="round"/>
+<g stroke="#0d2a52" stroke-width="3" stroke-linejoin="round"><path d="M160 148l33 15 30-23v37l-30 22-33-14z" fill="#ffd43b"/><path d="M193 163v36"/></g>
+<circle cx="178" cy="178" r="9" fill="#a5673f"/>
+</g>
+</svg>
 </div>
 
 <!-- ========== SITE ========== -->
@@ -346,45 +279,83 @@ footer a{color:var(--sky)}
 <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0a3d91"/><path d="M20 20V9M20 20l9.5-5.5M20 20l9.5 5.5M20 20v11M20 20l-9.5 5.5M20 20l-9.5-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="20" cy="9" r="2.6"/><circle cx="29.5" cy="14.5" r="2.6"/><circle cx="29.5" cy="25.5" r="2.6"/><circle cx="20" cy="31" r="2.6"/><circle cx="10.5" cy="25.5" r="2.6"/><circle cx="10.5" cy="14.5" r="2.6"/></g><circle cx="20" cy="20" r="5" fill="#f5c518"/></svg>
 <span>CONGO HUB</span>
 </a>
+<button class="theme" id="mode" type="button" aria-label="Mode sombre"></button>
 </header>
-<div class="barre">
-<nav class="menu" aria-label="Rubriques">
-<a class="rouge" href="#education" data-nav="education"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Éducation</a><a class="noir" href="#actualites" data-nav="actualites"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg>Actualités</a><a class="jaune" href="#confidentiel" data-nav="confidentiel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>Confidentiel</a>
-</nav>
-<button class="fab vert" id="mode" type="button">Mode sombre</button>
-<button class="fab fab-jeu" type="button" data-ouvrir="jeu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quiz"/></svg>Jeu</button>
-<button class="fab fab-chat" type="button" data-ouvrir="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg>Chat</button>
-</div>
 </div>
 <main>
 <section class="hero" data-vue="accueil">
 <div class="wrap">
 <h1><span>Apprendre</span><span>S’informer</span><span>Innover</span><span>Partager</span></h1>
-<p class="lead">Cours d’informatique, de chimie et d’anglais, items d’examen d’État et informations, dans un seul endroit, pensé pour la RDC et l’Afrique.</p>
-<form class="search" role="search" onsubmit="return false">
-<label class="sr" for="q">Rechercher un document</label>
-<input id="q" type="search" placeholder="Chercher un cours, un item ou une information…" autocomplete="off">
-</form>
+<p class="lead">CongoHub réunit des cours, des items d’examen d’État, des actualités, un quiz et un chat, dans un seul endroit pensé pour la RDC et l’Afrique.</p>
 </div>
 </section>
-<section class="wrap services" data-vue="education" hidden>
-<div class="page-h"><h1>Éducation</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div>
+<section class="wrap services" data-vue="cours" hidden>
+<div class="page-h"><h1>Cours</h1><p>Choisis une catégorie pour consulter les cours et les documents disponibles.</p></div>
+<form class="search" role="search" onsubmit="return false"><label class="sr" for="q">Rechercher un document</label><input id="q" type="search" placeholder="Chercher un cours ou un item…" autocomplete="off"></form>
 <div class="sec"><h2>Nos catégories</h2><p id="count" aria-live="polite"></p></div>
 <div id="services" class="list"></div>
 <div id="resultats" class="list" hidden></div>
 <p class="empty" id="empty" hidden>Rien ne correspond. Essayez un mot comme « examen » ou « chimie ».</p>
 </section>
-<section class="wrap portes" data-vue="accueil">
-<div class="portes-grille">
-<a class="porte" href="#education"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg><b>Cours</b><small>Apprenez à votre rythme</small></a>
-<a class="porte" href="#actualites"><svg viewBox="0 0 24 24"><use href="#i-news"/></svg><b>Actualités</b><small>Suivez l’essentiel</small></a>
-<button class="porte" type="button" data-ouvrir="jeu"><svg viewBox="0 0 24 24"><use href="#i-quiz"/></svg><b>Jeux de quiz</b><small>Testez vos connaissances</small></button>
-<button class="porte" type="button" data-ouvrir="chat"><svg viewBox="0 0 24 24"><use href="#i-bot"/></svg><b>Le bot</b><small>Posez vos questions</small></button>
+<section class="wrap long" data-vue="accueil">
+<h2>C’est quoi CongoHub ?</h2>
+<p>CongoHub est une plateforme éducative et informative. Son but est simple : faciliter l’accès aux connaissances pour les élèves, les étudiants et toutes les personnes curieuses, en République démocratique du Congo et partout en Afrique.</p>
+<p>Depuis un téléphone, tu peux lire un cours, préparer un examen, suivre l’actualité, tester ta culture générale et poser une question, sans changer de site.</p>
+<h2>Les cours</h2>
+<p>La rubrique Cours classe les documents par matière pour que tu trouves vite ce que tu cherches :</p>
+<ul>
+<li><b>Informatique</b> : ordinateur et systèmes, bureautique, programmation, intelligence artificielle et d’autres sujets.</li>
+<li><b>Chimie</b> : des notions de base jusqu’aux sujets plus avancés.</li>
+<li><b>Anglais</b> : pour apprendre et pratiquer la langue.</li>
+<li><b>Items d’examen d’État</b> : pour t’entraîner sur des questions et préparer l’Exétat.</li>
+</ul>
+<p>Les documents s’ouvrent directement dans le site. Tu peux changer de page, agrandir le texte et revenir à la liste quand tu veux.</p>
+<p><a class="bouton" href="#cours">Voir les cours</a></p>
+<h2>Les actualités</h2>
+<p>La rubrique Actus rassemble des informations sur la technologie, l’intelligence artificielle, les sciences et l’éducation. Chaque article indique sa source, et un lien permet de consulter la publication d’origine.</p>
+<h2>CongoHub Quiz</h2>
+<p>CongoHub Quiz est le jeu de la plateforme. Tu réponds à 7 questions de suite : sport, musique, histoire, géographie, français, actualités et plus encore. Une seule mauvaise réponse et tu recommences.</p>
+<p>Deux jokers peuvent t’aider une fois par partie : le 50:50, qui retire deux mauvaises réponses, et le changement de question. Si tu réussis les 7 questions, tu gagnes le droit de télécharger <b>un seul fichier</b> de ton choix.</p>
+<p><button class="bouton" type="button" data-ouvrir="jeu">Jouer au quiz</button></p>
+<h2>Le chat</h2>
+<p>Le chat de CongoHub t’oriente dans le site : il retrouve un document, ouvre une rubrique ou te donne l’adresse de contact de l’équipe.</p>
+<h2>Ton espace personnel</h2>
+<p>La lecture des cours ne demande pas de compte. En créant un compte, tu obtiens en plus un espace « Moi » : tu choisis ton pseudo et ton avatar, tu modifies ton profil et tu publies ton avis sur le site.</p>
+<p><a class="bouton clair" href="#moi">Mon espace</a></p>
+<h2>Comment commencer ?</h2>
+<ol>
+<li>Touche « Cours » en bas de l’écran et choisis une matière.</li>
+<li>Ouvre un document et lis à ton rythme.</li>
+<li>Teste-toi avec CongoHub Quiz.</li>
+<li>Partage ton avis pour nous aider à améliorer le site.</li>
+</ol>
+<h2>Nous contacter</h2>
+<p>Une question, une erreur à signaler ou un cours à proposer ? Écris à <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a>.</p>
+<h2>Les avis des utilisateurs</h2>
+<form class="boite" id="avis-form">
+<label>Ton avis<textarea id="avis-texte" rows="3" maxlength="500" required></textarea></label>
+<button class="bouton" type="submit">Publier</button>
+<p id="avis-msg" role="status"></p>
+</form>
+<div id="avis-liste"></div>
+</section>
+<section class="wrap pad" data-vue="moi" hidden>
+<div class="page-h"><h1>Mon espace</h1></div>
+<div id="invite" class="boite">
+<p>Connecte-toi pour avoir ton profil et publier ton avis.</p>
+<button class="bouton" type="button" data-auth="login">Se connecter</button>
+<button class="bouton clair" type="button" data-auth="signup">Créer un compte</button>
 </div>
-<div class="compte"><p id="status"></p><button class="mode" id="logout" type="button">Se connecter</button></div>
+<div id="membre" class="boite" hidden>
+<h2><span id="m-avatar"></span> <span id="m-pseudo"></span></h2>
+<p id="m-infos"></p>
+<button class="bouton" type="button" id="m-modifier">Modifier mon profil</button>
+<a class="bouton clair" href="#accueil" id="m-avis">Donner mon avis</a>
+<button class="bouton clair" type="button" id="logout">Se déconnecter</button>
+</div>
 </section>
 <section class="wrap pad" data-vue="matiere" hidden>
-<a class="retour" href="#education">Retour aux catégories</a>
+<a class="retour" href="#cours">Retour aux catégories</a>
 <div class="page-h"><h1 id="mtitre"></h1><p id="mdesc"></p></div>
 <div id="groupes"></div>
 </section>
@@ -395,7 +366,7 @@ footer a{color:var(--sky)}
 <button class="news-filter" type="button" data-news-filter="Technologie" aria-pressed="false">Technologie</button>
 <button class="news-filter" type="button" data-news-filter="Intelligence artificielle" aria-pressed="false">Intelligence artificielle</button>
 <button class="news-filter" type="button" data-news-filter="Sciences" aria-pressed="false">Sciences</button>
-<button class="news-filter" type="button" data-news-filter="Éducation" aria-pressed="false">Éducation</button>
+<button class="news-filter" type="button" data-news-filter="Éducation" aria-pressed="false">Cours</button>
 </div>
 <p id="news-status" class="news-status" aria-live="polite">Connexion au service d’actualités…</p>
 <div id="news-grid" class="news-grid"></div>
@@ -407,12 +378,13 @@ footer a{color:var(--sky)}
 <p>Informations officielles concernant la plateforme CONGO HUB.</p>
 </div>
 <h2>1. Présentation du site</h2>
-<p>CONGO HUB est une plateforme éducative et informative destinée à faciliter l'accès aux connaissances en RDC et en Afrique. Elle propose des cours, des documents pédagogiques, des actualités, un jeu de quiz et un bot de discussion.</p>
+<p>CONGO HUB est une plateforme éducative et informative destinée à faciliter l'accès aux connaissances en RDC et en Afrique. Elle propose des cours, des documents pédagogiques, des actualités, le jeu CongoHub Quiz et un bot de discussion.</p>
 <h2>2. Responsable et contact</h2>
 <p>Pour toute question concernant le site, son contenu ou la confidentialité, vous pouvez contacter l'équipe de CONGO HUB :</p>
 <p>Adresse électronique : <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a></p>
 <h2>3. Données personnelles</h2>
 <p>La consultation des contenus ne demande pas de compte. La création d'un compte est facultative : l'adresse e-mail et le mot de passe saisis sont alors traités par Supabase, le service d'authentification utilisé par CONGO HUB.</p>
+<p>Le profil (pseudo, avatar, numéro, ville, niveau) est enregistré chez Supabase. Seul le pseudo et l'avatar apparaissent avec les avis publiés ; le numéro, la ville et le niveau ne sont pas affichés aux autres visiteurs. Les avis sont publics et leur auteur peut les supprimer.</p>
 <p id="conf-chat">Les messages écrits dans le chat sont traités dans votre navigateur et ne sont pas enregistrés.</p>
 <p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF, le service d'actualités, le service de connexion et les serveurs qui distribuent les bibliothèques, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p>
 <h2>4. Stockage local</h2>
@@ -430,6 +402,30 @@ footer a{color:var(--sky)}
 CONGO HUB<br>
 <a href="#confidentiel">Informations du site</a>
 </footer>
+
+<nav class="bas" aria-label="Menu principal">
+<a href="#accueil" data-nav="accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+<a href="#cours" data-nav="cours"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg>Cours</a>
+<button class="manette" type="button" data-ouvrir="jeu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 6l-.7 4a2.3 2.3 0 0 1-4 1.2L15 16H9l-2.3 2.2a2.3 2.3 0 0 1-4-1.2L2 13a5 5 0 0 1 5-6z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r=".9"/><circle cx="18" cy="13" r=".9"/></svg>Jeu</button>
+<a href="#actualites" data-nav="actualites"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg>Actus</a>
+<button type="button" data-ouvrir="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bot"/></svg>Chat</button>
+<a href="#moi" data-nav="moi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.500-7 8-7s8 2.500 8 7"/></svg>Moi</a>
+</nav>
+
+<div id="profil" class="voile" role="dialog" aria-modal="true" aria-label="Mon profil" hidden>
+<form class="boite" id="profil-form">
+<button class="croix" type="button" id="profil-fermer" aria-label="Fermer">✕</button>
+<h2>Mon profil</h2>
+<p>Choisis ton avatar</p>
+<div class="avatars" id="avatars"></div>
+<label>Pseudo<input id="p-pseudo" required minlength="2" maxlength="30"></label>
+<label>Numéro de téléphone (facultatif, non affiché)<input id="p-numero" type="tel" maxlength="20"></label>
+<label>Ville (facultatif)<input id="p-ville" maxlength="40"></label>
+<label>Niveau (facultatif)<select id="p-niveau"><option value="">Choisir…</option><option>Élève</option><option>Étudiant</option><option>Enseignant</option><option>Autre</option></select></label>
+<button class="bouton" type="submit">Enregistrer</button>
+<p id="p-msg" role="status"></p>
+</form>
+</div>
 
 <div id="chat" class="chat" role="dialog" aria-label="Chat CONGO HUB" hidden>
 <div class="chat-haut"><b>Chat CONGO HUB</b><button id="chat-fermer" type="button" aria-label="Fermer le chat">✕</button></div>
@@ -452,43 +448,54 @@ CONGO HUB<br>
 </div>
 </div>
 
-<!-- ========== JEU CONGO MILLIONNAIRE ========== -->
-<div id="jeu-app" role="dialog" aria-modal="true" aria-label="Congo Millionnaire" hidden>
-<button class="quitter" type="button" data-jm="quitter">✕ Quitter</button>
+<!-- ========== JEU CONGOHUB QUIZ ========== -->
+<div id="jeu-app" role="dialog" aria-modal="true" aria-label="CongoHub Quiz" hidden>
+<button class="quitter" type="button" data-jm="quitter" aria-label="Quitter le jeu">✕</button>
 <div id="jm-app">
   <section id="jm-accueil" class="ecran actif">
-    <div class="logo"><span class="pre">CONGO</span><h1 class="titre">MILLIONNAIRE</h1></div>
-    <button class="btn" type="button" data-jm="nouvelle">Jouer maintenant</button>
-    <button class="btn" type="button" id="jm-btnReprendre" data-jm="reprendre" hidden>Reprendre</button>
-    <button class="btn" type="button" data-jm="manuel">Menu</button>
+    <div class="trophee" aria-hidden="true">🏆</div>
+    <h1 class="titre">CongoHub <span>QUIZ</span></h1>
+    <button class="btn vert" type="button" data-jm="nouvelle">▶ Jouer</button>
+    <button class="btn" type="button" id="jm-btnReprendre" data-jm="reprendre" hidden>Reprendre ma partie</button>
+    <button class="btn" type="button" id="jm-btnCadeau" data-jm="cadeau" hidden>🎁 Mon fichier gagné</button>
+    <button class="btn blanc" type="button" data-jm="manuel">Règles du jeu</button>
   </section>
   <section id="jm-manuel" class="ecran">
-    <h2 class="titre petit">Manuel du jeu</h2>
+    <h2>Règles du jeu</h2>
     <div class="manuel">
-      <p>Réussissez <b>7 bonnes réponses consécutives</b> pour remporter <b>1 000 000 points</b>.</p>
-      <p>Chaque bonne réponse fait monter le gain fictif : 100, 500, 1 000, 5 000, 10 000, 50 000, puis 1 000 000 points.</p>
-      <p><b>Une seule mauvaise réponse</b> et la partie recommence depuis la première question, avec de nouvelles questions tirées au hasard.</p>
-      <p>La partie est sauvegardée automatiquement dans ce navigateur, et le bouton Reprendre la retrouve. Les gains sont fictifs.</p>
+      <p>Réponds juste à <b>7 questions de suite</b>.</p>
+      <p><b>Une seule mauvaise réponse</b> et la partie recommence avec de nouvelles questions.</p>
+      <p>Deux jokers, une fois par partie : <b>50:50</b> et <b>Changer de question</b>.</p>
+      <p>Le gagnant peut télécharger <b>un seul fichier</b> de son choix par victoire.</p>
     </div>
     <button class="btn" type="button" data-jm="accueil">Retour</button>
   </section>
   <section id="jm-jeu" class="ecran">
-    <div class="hud"><div></div><div id="jm-gain">0 points</div></div>
-    <ol class="echelle" id="jm-echelle"></ol>
-    <div class="progres" id="jm-progres"></div>
+    <div class="hud"><span id="jm-progres"></span><span id="jm-gain"></span></div>
+    <div class="barre-p"><span id="jm-barre"></span></div>
     <div class="carte" id="jm-carte">
       <div class="meta" id="jm-meta"></div>
       <p class="question" id="jm-question"></p>
       <div class="reponses" id="jm-reponses"></div>
     </div>
-    <button class="btn petit" type="button" data-jm="accueil">Accueil</button>
-    <div class="pop" id="jm-pop" hidden aria-live="polite">
-      <div class="coche">✓</div>
-      <h3>Bonne réponse</h3>
-      <div class="montant" id="jm-popMontant"></div>
-      <p id="jm-popExpl"></p>
+    <div class="jokers">
+      <button class="btn petit blanc" type="button" id="jm-moitie" data-jm="moitie">½ 50:50</button>
+      <button class="btn petit blanc" type="button" id="jm-changer" data-jm="changer">🔄 Changer</button>
+      <button class="btn petit blanc" type="button" data-jm="accueil">🏠 Accueil</button>
     </div>
-    <div class="fin" id="jm-fin" hidden aria-live="polite"></div>
+    <div class="pop" id="jm-pop" hidden aria-live="polite"><h2>✅ Bonne réponse</h2><p id="jm-popExpl"></p></div>
+    <div class="progres" id="jm-alerte" aria-live="polite"></div>
+  </section>
+  <section id="jm-fin" class="ecran" aria-live="polite">
+    <div class="fin">
+      <div class="trophee" aria-hidden="true">🎉</div>
+      <h2>Bravo, tu as gagné !</h2>
+      <p id="jm-finTexte"></p>
+      <select id="jm-choix" aria-label="Choisir un fichier"></select>
+      <button class="btn vert" type="button" id="jm-prendre" data-jm="prendre">Choisir ce fichier</button>
+      <a class="btn vert" id="jm-lien" hidden>⬇ Télécharger</a>
+    </div>
+    <button class="btn blanc" type="button" data-jm="accueil">Accueil du jeu</button>
   </section>
 </div>
 </div>
@@ -557,8 +564,6 @@ function initialiserCatalogue(){
   count.textContent=SERVICES.length+' catégories';
   $('q').oninput=function(e){
     var t=norm(e.target.value.trim());
-    /* depuis l’accueil, les résultats s’affichent sous la recherche */
-    if((location.hash.slice(1)||'accueil')==='accueil')document.querySelector('[data-vue="education"]').hidden=!t;
     if(!t){res.hidden=true;res.innerHTML='';liste.hidden=false;vide.hidden=true;count.textContent=SERVICES.length+' catégories';return}
     var trouves=DOCUMENTS.filter(function(d){var m=matiere(d.matiere);return norm([d.titre,d.type,d.groupe,m?m.nom:''].join(' ')).indexOf(t)>-1});
     liste.hidden=true;res.hidden=false;
@@ -590,25 +595,25 @@ function afficherMatiere(m){
   ordre.sort(function(a,b){return (parseInt(a,10)||99)-(parseInt(b,10)||99)||a.localeCompare(b)});
   $('groupes').innerHTML=ordre.length?ordre.map(function(g){return '<h3 class="grp">'+esc(g)+'</h3>'+par[g].map(function(d){return ligne(d,d.type)}).join('')}).join(''):'<p class="empty">Aucun document pour le moment.</p>';
 }
-var NAV={accueil:'',education:'education',actualites:'actualites',confidentiel:'confidentiel'};
 function route(){
   var v=location.hash.slice(1)||'accueil';
   var m=matiere(v);
-  var vue=v==='actualites'?'news':(m?'matiere':(v==='education'?'education':(v==='confidentiel'?'confidentiel':'accueil')));
+  if(v==='education')v='cours';
+  var vue=v==='actualites'?'news':(m?'matiere':(['cours','confidentiel','moi'].indexOf(v)>-1?v:'accueil'));
   var q=$('q');
   if(q.value){q.value='';if(q.oninput)q.oninput({target:q})}
   document.querySelectorAll('[data-vue]').forEach(function(el){el.hidden=el.getAttribute('data-vue')!==vue});
   if(m&&v!=='actualites')afficherMatiere(m);
   if(vue==='news')chargerNews();
-  var cle=vue==='news'?'actualites':(m?'education':(vue==='education'?'education':NAV[vue]));
-  document.querySelectorAll('.menu a').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-nav')===cle)});
+  var cle=vue==='news'?'actualites':(vue==='matiere'?'cours':vue);
+  document.querySelectorAll('.bas a').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-nav')===cle)});
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 
 var mode=$('mode');
 function sombre(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
-function libelle(){mode.textContent=sombre()?'Mode clair':'Mode sombre'}
+function libelle(){mode.textContent=sombre()?'☀️':'🌙';mode.setAttribute('aria-label',sombre()?'Mode clair':'Mode sombre')}
 try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-theme',sv)}catch(err){}
 libelle();
 mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
@@ -677,7 +682,7 @@ function choix(liste){
 function fermerChat(){chat.hidden=true}
 function aller(h){return function(){fermerChat();location.hash=h}}
 function jouer(){fermerChat();window.CongoJeu.ouvrir()}
-function menuChat(){return [['Cours',aller('education')],['Actualités',aller('actualites')],['Jouer au quiz',jouer]]}
+function menuChat(){return [['Cours',aller('cours')],['Actualités',aller('actualites')],['Jouer au quiz',jouer]]}
 function ouvrirChat(){
   chat.hidden=false;
   if(!fil.children.length){bulle('Bonjour, je suis le chat de CONGO HUB. Que puis-je faire pour vous ?');choix(menuChat())}
@@ -694,14 +699,14 @@ function chercherDocs(t){
 function repondreLocal(texte){
   var t=norm(texte),docs=chercherDocs(t);
   if(docs.length){bulle('Voici ce que j’ai trouvé :');choix(docs.map(function(d){return [d.titre,function(){fermerChat();ouvrir(d)}]}));return}
-  if(/\b(jeux?|jouer|quiz|millionnaire)\b/.test(t)){bulle('Congo Millionnaire : 7 bonnes réponses pour atteindre 1 000 000 points.');choix([['Lancer le jeu',jouer]]);return}
+  if(/\b(jeux?|jouer|quiz)\b/.test(t)){bulle('CongoHub Quiz : réussissez 7 questions de suite pour télécharger un fichier.');choix([['Lancer le jeu',jouer]]);return}
   var sujets=[[/informatique|ordinateur/,'informatique'],[/chimie/,'chimie'],[/anglais|english/,'anglais'],[/examen|exetat|items?\b/,'examens']];
   for(var i=0;i<sujets.length;i++){
     if(sujets[i][0].test(t)){var m=matiere(sujets[i][1]);bulle(m.desc);choix([['Ouvrir : '+m.nom,aller(m.id)]]);return}
   }
   if(/actu|news|information|nouvelle/.test(t)){bulle('Les dernières informations sont dans la rubrique Actualités.');choix([['Voir les actualités',aller('actualites')]]);return}
   if(/contact|mail|adresse|probleme/.test(t)){bulle('Vous pouvez écrire à l’équipe : voltixaiapp@gmail.com');return}
-  if(/compte|connexion|connecter|mot de passe|inscri/.test(t)){bulle('Le compte est facultatif. Le bouton de connexion se trouve en bas de la page d’accueil.');choix([['Aller à l’accueil',aller('accueil')]]);return}
+  if(/compte|connexion|connecter|mot de passe|inscri/.test(t)){bulle('Le compte est facultatif. Tout se trouve dans l’espace Moi, en bas de l’écran.');choix([['Ouvrir mon espace',aller('moi')]]);return}
   if(/\b(bonjour|bonsoir|salut|mbote|jambo|hello)\b/.test(t)){bulle('Bonjour ! Que puis-je faire pour vous ?');choix(menuChat());return}
   if(/merci/.test(t)){bulle('Avec plaisir !');return}
   bulle('Je ne sais pas encore répondre à cette question. Voici ce que je peux faire :');choix(menuChat());
@@ -732,207 +737,164 @@ chargerCatalogue().then(function(){route()});
 })();
 </script>
 
-<!-- ========== SCRIPT DE L’INTRODUCTION ========== -->
+<!-- ========== COMPTES, PROFIL ET AVIS ========== -->
 <script>
 (function(){
-const SUPABASE_URL = 'https://ngjihvlzxqygojitzxie.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_JPRTvBLX8Iql9l4R905v9A_TFZnNYWA';
-const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const sb = window.supabase ? window.supabase.createClient('https://ngjihvlzxqygojitzxie.supabase.co', 'sb_publishable_JPRTvBLX8Iql9l4R905v9A_TFZnNYWA') : null;
+const $ = id => document.getElementById(id);
+const AVATARS = ['🙂','🦁','🐘','🦊','🐼','🚀','⚽','📚'];
+const PAS_ACTIF = 'Cette fonction n’est pas encore activée. Réessaie plus tard.';
+let user = null, profil = null, mode = 'login', avatar = AVATARS[0];
+const memo = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) {} };
 
-const $ = s => document.querySelector(s);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const app = $('#intro-app');
-const stage = $('#stage'), l1 = $('#l1'), l2 = $('#l2'), l3 = $('#l3'), chips = $('#chips');
-const actions = $('#actions'), authForm = $('#auth'), hud = $('#hud');
-const emailIn = $('#email'), passIn = $('#password'), submitBtn = $('#auth-submit'), msgEl = $('#msg');
-let currentUser = null, mode = 'login';
-
-const WELCOME = 'Bienvenue sur Congo Hub';
-const IMPORTANCE = 'Congo Hub rassemble tout ce qu’il faut pour apprendre, comprendre l’actualité et progresser, au même endroit.';
-const CONTENT = 'Au programme : des cours, l’actualité, des jeux de quiz et un bot avec qui discuter.';
-
-function fill(el, text, t0 = 0, step = 70) {
-  el.textContent = '';
-  const words = text.split(' ');
-  words.forEach((w, i) => {
-    const s = document.createElement('span');
-    s.className = 'w';
-    s.textContent = w;
-    s.style.animationDelay = (t0 + i * step) + 'ms';
-    el.append(s, ' ');
-  });
-  return t0 + (words.length - 1) * step + 1000;
-}
-
-async function leave(after) {
-  stage.classList.add('exit');
-  await sleep(900);
-  l1.textContent = l2.textContent = l3.textContent = '';
-  if (after) after();
-  stage.classList.remove('exit');
-}
-
-async function play() {
-  await sleep(600);
-  await sleep(fill(l1, WELCOME, 0, 120) + 1500);
-  await leave();
-  const a = fill(l2, IMPORTANCE, 0, 70);
-  const b = fill(l3, CONTENT, a + 250, 70);
-  await sleep(b + 300);
-  chips.hidden = false;
-  await sleep(2800);
-  await leave(() => { chips.hidden = true; });
-  actions.hidden = false;
-}
-
-function memoIntro(passee) {
-  try { passee ? sessionStorage.setItem('congohub-intro', '1') : sessionStorage.removeItem('congohub-intro'); } catch (e) {}
-}
-
-function entrerSite(user) {
-  currentUser = user;
-  app.hidden = true;
-  app.classList.remove('auth-open');
-  arreterFond();
-  memoIntro(true);
-  $('#status').textContent = user ? 'Connecté avec ' + user.email : 'Vous naviguez sans compte.';
-  $('#logout').textContent = user ? 'Se déconnecter' : 'Se connecter';
-}
-
-function revenirIntro() {
-  memoIntro(false);
-  app.hidden = false;
-  app.classList.remove('auth-open');
-  l1.textContent = l2.textContent = l3.textContent = '';
-  chips.hidden = true;
-  stage.hidden = false;
-  authForm.hidden = true;
-  actions.hidden = false;
-  lancerFond();
-}
-
-function openAuth(m) {
+/* ----- écran de bienvenue et connexion ----- */
+function montrerIntro(m) {
+  $('intro-app').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('auth').hidden = !m;
+  $('actions').hidden = !!m;
+  $('accueil-intro').hidden = !!m;
+  if (!m) return;
   mode = m;
-  app.classList.add('auth-open');
-  actions.hidden = true;
-  stage.hidden = true;
-  authForm.hidden = false;
-  $('#auth-title').textContent = m === 'login' ? 'Se connecter' : 'Créer un compte';
-  submitBtn.textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
-  passIn.autocomplete = m === 'login' ? 'current-password' : 'new-password';
-  say('');
-  emailIn.focus();
+  $('auth-title').textContent = m === 'login' ? 'Se connecter' : 'Créer un compte';
+  $('auth-submit').textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
+  $('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+  dire('msg', '');
 }
-
-function say(text, type = '') {
-  msgEl.textContent = text;
-  msgEl.className = 'msg ' + type;
-}
-
-function translate(m) {
+function fermerIntro() { $('intro-app').hidden = true; document.body.style.overflow = ''; memo('congohub-intro', '1'); }
+function dire(id, t, err) { $(id).textContent = t; $(id).className = 'msg' + (err ? ' err' : ''); }
+function traduire(m) {
   if (/invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
-  if (/not confirmed/i.test(m)) return 'Confirmez d’abord votre adresse e-mail grâce au lien reçu par mail.';
+  if (/not confirmed/i.test(m)) return 'Confirme d’abord ton adresse grâce au lien reçu par e-mail.';
   if (/already registered/i.test(m)) return 'Un compte existe déjà avec cette adresse.';
-  if (/at least 6/i.test(m)) return 'Le mot de passe doit contenir au moins 6 caractères.';
   return m;
 }
-
-async function submitAuth(e) {
+$('login').onclick = () => montrerIntro('login');
+$('signup').onclick = () => montrerIntro('signup');
+$('back').onclick = () => montrerIntro();
+$('skip').onclick = fermerIntro;
+document.addEventListener('click', e => { const b = e.target.closest('[data-auth]'); if (b) montrerIntro(b.dataset.auth); });
+$('auth').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!sb) return say('La connexion est indisponible pour le moment.', 'err');
-  const email = emailIn.value.trim(), password = passIn.value;
-  submitBtn.disabled = true;
-  say('Patientez…');
+  if (!sb) return dire('msg', 'La connexion est indisponible pour le moment.', true);
+  const email = $('email').value.trim(), password = $('password').value;
+  $('auth-submit').disabled = true;
+  dire('msg', 'Patiente…');
   try {
-    const res = mode === 'login'
-      ? await sb.auth.signInWithPassword({ email, password })
-      : await sb.auth.signUp({ email, password });
-    if (res.error) return say(translate(res.error.message), 'err');
-    if (res.data.session) { passIn.value = ''; return entrerSite(res.data.user); }
-    say('Compte créé. Ouvrez le lien reçu par e-mail pour le confirmer, puis connectez-vous.', 'ok');
-  } catch (err) {
-    say('Problème de connexion. Réessayez.', 'err');
-  } finally {
-    submitBtn.disabled = false;
-  }
-}
-
-$('#login').onclick = () => openAuth('login');
-$('#signup').onclick = () => openAuth('signup');
-$('#skip').onclick = () => entrerSite(null);
-$('#back').onclick = () => {
-  authForm.hidden = true;
-  stage.hidden = false;
-  actions.hidden = false;
-  app.classList.remove('auth-open');
-};
-authForm.addEventListener('submit', submitAuth);
-$('#logout').onclick = async () => {
-  const wasLogged = !!currentUser;
-  if (wasLogged) { try { await sb.auth.signOut(); } catch (e) {} currentUser = null; }
-  revenirIntro();
-  if (!wasLogged) openAuth('login');
-};
-
-addEventListener('pointermove', e => {
-  if (still || app.hidden) return;
-  hud.style.setProperty('--ry', ((e.clientX / innerWidth - .5) * 18).toFixed(2) + 'deg');
-  hud.style.setProperty('--rx', ((.5 - e.clientY / innerHeight) * 18).toFixed(2) + 'deg');
+    const r = mode === 'login' ? await sb.auth.signInWithPassword({ email, password }) : await sb.auth.signUp({ email, password });
+    if (r.error) return dire('msg', traduire(r.error.message), true);
+    if (!r.data.session) return dire('msg', 'Compte créé. Ouvre le lien reçu par e-mail, puis connecte-toi.');
+    $('password').value = '';
+    fermerIntro();
+    await connecte(r.data.session.user);
+  } catch (err) { dire('msg', 'Problème de connexion. Réessaie.', true); }
+  finally { $('auth-submit').disabled = false; }
 });
 
-/* Fond animé (arrêté quand on est sur le site) */
-const fx = $('#fx'), ctx = fx.getContext('2d');
-let W = 0, H = 0, dots = [], image = 0, fondActif = false;
-function resize() {
-  W = fx.width = innerWidth;
-  H = fx.height = innerHeight;
-  const n = Math.min(64, Math.round(W * H / 17000));
-  dots = Array.from({ length: n }, () => ({
-    x: Math.random() * W, y: Math.random() * H,
-    vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3
-  }));
+/* ----- profil ----- */
+function afficherMoi() {
+  $('invite').hidden = !!user;
+  $('membre').hidden = !user;
+  if (!user) return;
+  const p = profil || {};
+  $('m-avatar').textContent = p.avatar || AVATARS[0];
+  $('m-pseudo').textContent = p.pseudo || user.email;
+  $('m-infos').textContent = [user.email, p.numero, p.ville, p.niveau].filter(Boolean).join(' · ');
 }
-function draw() {
-  ctx.clearRect(0, 0, W, H);
-  for (const d of dots) {
-    d.x += d.vx; d.y += d.vy;
-    if (d.x < 0 || d.x > W) d.vx *= -1;
-    if (d.y < 0 || d.y > H) d.vy *= -1;
-    ctx.fillStyle = 'rgba(159,216,255,.8)';
-    ctx.fillRect(d.x, d.y, 1.6, 1.6);
-  }
-  for (let i = 0; i < dots.length; i++) {
-    for (let j = i + 1; j < dots.length; j++) {
-      const a = dots[i], b = dots[j];
-      const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      if (dist < 140) {
-        ctx.strokeStyle = `rgba(37,99,235,${(0.28 * (1 - dist / 140)).toFixed(3)})`;
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-      }
-    }
-  }
-  if (!still && fondActif) image = requestAnimationFrame(draw);
+function choisirAvatar(a) {
+  avatar = a;
+  $('avatars').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === a)));
 }
-function lancerFond() { if (fondActif) return; fondActif = true; resize(); draw(); }
-function arreterFond() { fondActif = false; cancelAnimationFrame(image); }
-addEventListener('resize', () => { if (!fondActif) return; resize(); if (still) draw(); });
+AVATARS.forEach(a => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = a; b.onclick = () => choisirAvatar(a);
+  $('avatars').append(b);
+});
+function ouvrirProfil() {
+  const p = profil || {};
+  ['pseudo','numero','ville','niveau'].forEach(k => $('p-' + k).value = p[k] || '');
+  choisirAvatar(p.avatar || AVATARS[0]);
+  dire('p-msg', '');
+  $('profil').hidden = false;
+}
+$('m-modifier').onclick = ouvrirProfil;
+$('profil-fermer').onclick = () => { $('profil').hidden = true; };
+$('profil-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!user) return;
+  const p = { id: user.id, avatar };
+  ['pseudo','numero','ville','niveau'].forEach(k => p[k] = $('p-' + k).value.trim());
+  dire('p-msg', 'Enregistrement…');
+  try {
+    const { error } = await sb.from('profils').upsert(p);
+    if (error) return dire('p-msg', PAS_ACTIF, true);
+    profil = p; $('profil').hidden = true; afficherMoi();
+  } catch (err) { dire('p-msg', 'Problème de connexion. Réessaie.', true); }
+});
+async function connecte(u) {
+  user = u; profil = null;
+  let erreur = null;
+  try {
+    const r = await sb.from('profils').select('*').eq('id', u.id).maybeSingle();
+    profil = r.data; erreur = r.error;
+  } catch (e) { erreur = e; }
+  afficherMoi(); chargerAvis();
+  /* nouveau compte : le tableau à remplir apparaît */
+  if (!profil && !erreur && !memo('congohub-profil-vu')) { memo('congohub-profil-vu', '1'); ouvrirProfil(); }
+}
+$('logout').onclick = async () => {
+  try { await sb.auth.signOut(); } catch (e) {}
+  user = profil = null; afficherMoi(); chargerAvis();
+};
 
-/* Déjà connecté ou introduction déjà passée : accueil direct */
+/* ----- avis ----- */
+async function chargerAvis() {
+  const liste = $('avis-liste');
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from('avis').select('*').order('cree_le', { ascending: false }).limit(50);
+    if (error) { liste.textContent = 'Les avis seront bientôt disponibles.'; return; }
+    liste.textContent = data.length ? '' : 'Aucun avis pour le moment. Sois le premier !';
+    data.forEach(a => {
+      const d = document.createElement('div'); d.className = 'avis';
+      const n = document.createElement('b'); n.textContent = a.avatar + ' ' + a.pseudo;
+      const q = document.createElement('small'); q.textContent = ' · ' + new Date(a.cree_le).toLocaleDateString('fr-FR');
+      const t = document.createElement('p'); t.textContent = a.message;
+      d.append(n, q);
+      if (user && a.auteur === user.id) {
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = 'Supprimer';
+        x.onclick = async () => { await sb.from('avis').delete().eq('id', a.id); chargerAvis(); };
+        d.append(x);
+      }
+      d.append(t); liste.append(d);
+    });
+  } catch (e) { liste.textContent = 'Impossible de charger les avis.'; }
+}
+$('avis-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const message = $('avis-texte').value.trim();
+  if (!message) return;
+  if (!user) return montrerIntro('login');
+  if (!profil) return ouvrirProfil();
+  dire('avis-msg', 'Publication…');
+  try {
+    const { error } = await sb.from('avis').insert({ message });
+    if (error) return dire('avis-msg', PAS_ACTIF, true);
+    $('avis-texte').value = ''; dire('avis-msg', 'Merci, ton avis est publié.'); chargerAvis();
+  } catch (err) { dire('avis-msg', 'Problème de connexion. Réessaie.', true); }
+});
+
 (async () => {
   let session = null;
+  if (!memo('congohub-intro')) montrerIntro();
   try { if (sb) session = (await sb.auth.getSession()).data.session; } catch (e) {}
-  if (session) return entrerSite(session.user);
-  let passee = false;
-  try { passee = sessionStorage.getItem('congohub-intro') === '1'; } catch (e) {}
-  if (passee) return entrerSite(null);
-  lancerFond();
-  play();
+  if (session) { fermerIntro(); await connecte(session.user); }
+  else { afficherMoi(); chargerAvis(); }
 })();
 })();
 </script>
 
 <!-- ========== SCRIPT DU JEU ========== -->
-<script src="jeu.js?v=2"></script>
+<script src="jeu.js?v=3"></script>
 </body>
 </html>
