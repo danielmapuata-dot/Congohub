@@ -113,7 +113,7 @@ const BANQUE = [
 {"id":"SPO-20","c":"Sport","s":"Football","q":"Quel pays a remporté la Coupe d'Afrique des nations (CAN) le plus souvent ?","a":["Cameroun","Nigeria","Égypte","Ghana"],"r":2,"x":"L'Égypte est la nation la plus titrée de l'histoire de la CAN.","n":2}
 ];
 const GAINS = [100, 500, 1000, 5000, 10000, 50000, 1000000];
-const CLE = 'congo_millionnaire_partie_v2';
+const CLE = 'congohub_quiz_partie_v3';
 const $ = id => document.getElementById('jm-' + id);
 const fmt = n => n.toLocaleString('fr-FR') + ' points';
 const stock = {
@@ -143,30 +143,63 @@ function voir(id) {
   app.querySelectorAll('.ecran').forEach(s => s.classList.toggle('actif', s.id === 'jm-' + id));
   app.scrollTop = 0;
 }
+/* ----- récompense : un seul fichier par victoire ----- */
+const CADEAU = 'congohub_quiz_cadeau';
+let cadeauMemoire = null;
+function lireCadeau() { try { return JSON.parse(localStorage.getItem(CADEAU)) || cadeauMemoire; } catch (e) { return cadeauMemoire; } }
+function garderCadeau(c) { cadeauMemoire = c; try { localStorage.setItem(CADEAU, JSON.stringify(c)); } catch (e) {} }
+async function cadeau() {
+  voir('fin');
+  const c = lireCadeau(), choix = $('choix'), lien = $('lien'), prendre = $('prendre');
+  if (!c) return accueil();
+  choix.hidden = prendre.hidden = !!c.fichier;
+  lien.hidden = !c.fichier;
+  if (c.fichier) {
+    $('finTexte').textContent = 'Ton fichier : ' + c.titre;
+    lien.href = c.fichier; lien.setAttribute('download', c.fichier.split('/').pop());
+    return;
+  }
+  $('finTexte').textContent = 'Choisis un seul fichier. Attention, le choix est définitif.';
+  choix.innerHTML = ''; prendre.disabled = true;
+  try {
+    const liste = await (await fetch('data/cours.json', { cache: 'no-store' })).json();
+    liste.filter(d => d.titre && d.fichier).forEach(d => {
+      const o = document.createElement('option'); o.value = d.fichier; o.textContent = d.titre; choix.append(o);
+    });
+    prendre.disabled = false;
+  } catch (e) { $('finTexte').textContent = 'La liste des fichiers ne se charge pas. Reviens avec « Mon fichier gagné ».'; }
+}
+function prendre() {
+  const c = lireCadeau(), o = $('choix').selectedOptions[0];
+  if (!c || c.fichier || !o) return;
+  garderCadeau({ fichier: o.value, titre: o.textContent });
+  cadeau();
+}
+
+/* ----- partie ----- */
 function accueil() {
   clearTimeout(minuterie); verrou = false;
-  const s = stock.lire();
-  if (s && s.i >= 7) stock.effacer();
   $('btnReprendre').hidden = !stock.lire();
+  $('btnCadeau').hidden = !lireCadeau();
   voir('accueil');
 }
-function nouvellePartie() {
+function lancer() {
   clearTimeout(minuterie); verrou = false;
-  S = { i: 0, g: 0, m: [], q: tirer() };
-  stock.ecrire(S);
-  $('pop').hidden = true; $('fin').hidden = true;
+  $('pop').hidden = true; $('alerte').textContent = '';
   voir('jeu'); afficher();
+}
+function nouvellePartie() {
+  S = { i: 0, g: 0, m: [], q: tirer(), j5: false, jc: false };
+  stock.ecrire(S); lancer();
 }
 function reprendre() {
   const s = stock.lire();
   if (!s) return accueil();
-  clearTimeout(minuterie); verrou = false;
-  S = s; $('pop').hidden = true; $('fin').hidden = true;
-  voir('jeu'); afficher();
+  S = s; lancer();
 }
 function afficher() {
   const b = BANQUE[S.q[S.i].i];
-  $('meta').textContent = 'QUESTION ' + (S.i + 1) + ' · ' + b.c.toUpperCase() + (b.s ? ' · ' + b.s.toUpperCase() : '');
+  $('meta').textContent = b.c.toUpperCase() + (b.s ? ' · ' + b.s.toUpperCase() : '');
   $('question').textContent = b.q;
   const box = $('reponses');
   box.innerHTML = '';
@@ -183,51 +216,52 @@ function afficher() {
     btn.onclick = () => repondre(btn);
     box.append(btn);
   });
-  const c = $('carte'); c.classList.remove('entre'); void c.offsetWidth; c.classList.add('entre');
   majAffichage();
 }
 function majAffichage() {
-  $('gain').textContent = fmt(S.g);
-  $('echelle').innerHTML = GAINS.map((g, k) => `<li class="${k < S.i ? 'fait' : k === S.i ? 'cur' : ''}">${g.toLocaleString('fr-FR')}</li>`).join('');
-  $('progres').textContent = 'Bonnes réponses : ' + S.i + ' / 7';
+  $('progres').textContent = 'Question ' + Math.min(S.i + 1, 7) + ' / 7';
+  $('gain').textContent = '⭐ ' + S.i;
+  $('barre').style.width = (S.i / 7 * 100) + '%';
+  $('moitie').disabled = S.j5;
+  $('changer').disabled = S.jc;
+}
+function moitie() {
+  if (verrou || S.j5) return;
+  const b = BANQUE[S.q[S.i].i];
+  S.m = [0, 1, 2, 3].filter(n => n !== b.r).sort(() => Math.random() - .5).slice(0, 2);
+  S.j5 = true; stock.ecrire(S); afficher();
+}
+function changer() {
+  if (verrou || S.jc) return;
+  const pris = S.q.map(x => x.i);
+  const neuve = tirer().find(x => !pris.includes(x.i));
+  if (!neuve) return;
+  S.q[S.i] = neuve; S.m = []; S.jc = true; stock.ecrire(S); afficher();
 }
 function repondre(btn) {
   if (verrou || btn.disabled) return;
   const b = BANQUE[S.q[S.i].i];
+  verrou = true;
+  app.querySelectorAll('.rep').forEach(x => x.disabled = true);
   if (+btn.dataset.o === b.r) {
-    verrou = true;
     btn.classList.add('ok');
-    app.querySelectorAll('.rep').forEach(x => x.disabled = true);
-    S.g = GAINS[S.i];
-    S.i++;
-    S.m = [];
-    stock.ecrire(S);
+    S.i++; S.m = [];
+    if (S.i >= 7) { stock.effacer(); garderCadeau({}); }
+    else stock.ecrire(S);
     majAffichage();
-    const g = $('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump');
+    $('popExpl').textContent = b.x;
+    $('pop').hidden = false;
     minuterie = setTimeout(() => {
-      if (S.i >= 7) return victoire();
-      $('popMontant').textContent = fmt(S.g);
-      $('popExpl').textContent = b.x;
-      $('pop').hidden = false;
-      minuterie = setTimeout(() => { $('pop').hidden = true; verrou = false; afficher(); }, 2600);
-    }, 900);
+      $('pop').hidden = true; verrou = false;
+      if (S.i >= 7) return cadeau();
+      afficher();
+    }, 2200);
   } else {
-    verrou = true;
     btn.classList.add('ko');
-    app.querySelectorAll('.rep').forEach(x => x.disabled = true);
     stock.effacer();
-    $('progres').textContent = 'Mauvaise réponse ! La partie recommence…';
+    $('alerte').textContent = 'Mauvaise réponse ! La partie recommence…';
     minuterie = setTimeout(nouvellePartie, 2000);
   }
-}
-function victoire() {
-  stock.effacer();
-  const fin = $('fin');
-  fin.className = 'fin victoire';
-  fin.innerHTML = '<h2>FÉLICITATIONS !</h2><div class="montant">' + fmt(S.g) + '</div><p>Tu as réussi les 7 questions.</p>'
-    + '<button class="btn" type="button" data-jm="nouvelle">Rejouer</button>'
-    + '<button class="btn" type="button" data-jm="accueil">Accueil</button>';
-  fin.hidden = false;
 }
 function ouvrir() {
   app.hidden = false;
@@ -239,7 +273,7 @@ function quitter() {
   app.hidden = true;
   document.body.style.overflow = '';
 }
-const actions = { nouvelle: nouvellePartie, reprendre, accueil, quitter, manuel: () => voir('manuel') };
+const actions = { nouvelle: nouvellePartie, reprendre, accueil, quitter, manuel: () => voir('manuel'), cadeau, prendre, moitie, changer };
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-jm]');
   if (b) actions[b.dataset.jm]();
