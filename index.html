@@ -10,6 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
 
+<script>
+/* avant tout affichage : la présentation est-elle déjà passée ? */
+try{if(localStorage.getItem('congohub-intro')||localStorage.getItem('sb-ngjihvlzxqygojitzxie-auth-token'))document.documentElement.classList.add('sans-intro')}catch(e){}
+</script>
+<style>.sans-intro #intro-app{display:none}</style>
+
 <!-- ========== STYLE DU SITE ========== -->
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -165,7 +171,7 @@ body{padding-bottom:84px}
 .mot{display:inline-block;opacity:0;animation:mot .8s ease forwards}
 @keyframes mot{from{opacity:0;filter:blur(8px);transform:translateY(12px)}to{opacity:1;filter:none;transform:none}}
 #actions{opacity:0;animation:mot .8s ease 5s forwards}
-.lecteur-dessin{display:block;width:100%;max-width:460px;height:min(250px,30vh);margin-top:auto;flex:none}
+.lecteur-dessin{display:block;width:100%;max-width:460px;height:min(280px,34vh);margin:auto auto 0;flex:none}
 #intro-app:has(#auth:not([hidden])) .lecteur-dessin{display:none}
 .respire{animation:respire-lit 3s ease-in-out infinite alternate}
 @keyframes respire-lit{to{transform:translateY(-4px)}}
@@ -179,6 +185,22 @@ body{padding-bottom:84px}
 #intro-app .msg{margin:0;min-height:1.4em;text-align:center;font-size:14px}
 #intro-app .msg.err{color:#c92a2a}
 @media (prefers-reduced-motion:reduce){.mot,#actions{opacity:1!important}}
+/* décor futuriste */
+#skip{z-index:3}
+#intro-app{background:radial-gradient(90% 45% at 50% 100%,rgba(190,245,255,.95),transparent 70%),linear-gradient(180deg,#04295c 0%,#0869b8 42%,#35b7f2 75%,#9fe6ff 100%);color:#fff}
+#intro-app::before{content:"";position:fixed;left:-60%;right:-60%;bottom:0;height:42vh;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);background-size:44px 44px;transform:perspective(320px) rotateX(58deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent);animation:grille 3s linear infinite}
+@keyframes grille{to{background-position:0 44px}}
+#intro-app h1{text-shadow:0 0 18px rgba(125,225,255,.9);letter-spacing:.5px}
+#intro-app p{text-shadow:0 1px 6px rgba(3,30,70,.55)}
+#intro-app .auth{color:#06264a}#intro-app .auth p{text-shadow:none}
+#intro-app .mini{background:linear-gradient(135deg,#22d3ee,#2563eb);border-color:#a5f3fc;box-shadow:0 0 16px rgba(103,232,249,.75)}
+#intro-app .mini.blanc{background:rgba(255,255,255,.92);color:#1d4ed8}
+.holo{animation:holo 2.4s ease-in-out infinite alternate}
+@keyframes holo{to{transform:translateY(-7px)}}
+.onde{transform-box:fill-box;transform-origin:center;animation:onde 1.8s ease-out infinite}
+@keyframes onde{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+.bit{animation:bit 3.2s ease-in-out infinite}
+@keyframes bit{0%,100%{opacity:.15;transform:translateY(6px)}50%{opacity:1;transform:translateY(-8px)}}
 </style>
 
 <!-- ========== STYLE DU JEU ========== -->
@@ -233,7 +255,7 @@ body{padding-bottom:84px}
 </svg>
 
 <!-- ========== INTRODUCTION ET CONNEXION ========== -->
-<div id="intro-app" hidden>
+<div id="intro-app">
 <button class="croix" id="skip" type="button" aria-label="Passer cette partie">✕</button>
 <div class="contenu">
 <div id="accueil-intro">
@@ -254,20 +276,49 @@ body{padding-bottom:84px}
 <button class="mini blanc" id="back" type="button">Retour</button>
 </form>
 </div>
-<svg class="lecteur-dessin" viewBox="0 0 360 250" preserveAspectRatio="xMinYMax meet" role="img" aria-label="Dessin d’une personne qui lit un livre">
-<path d="M0 205C80 175 190 190 250 215s80 20 110 12v23H0z" fill="#74c0fc"/>
-<path d="M0 72c42-12 68 18 60 62-5 29 6 37 28 46 24 11 24 46 2 70H0z" fill="#339af0"/>
-<g class="respire">
-<path d="M62 232c-6-48 8-92 46-96 34-2 48 28 50 66l-20 34z" fill="#ff922b"/>
-<path d="M82 232c22-14 58-24 82-52 10-12 28-10 34 3l24 49c5 12-12 20-20 9l-22-32c-22 24-50 34-78 38z" fill="#1864ab"/>
-<circle cx="122" cy="103" r="31" fill="#a5673f"/>
-<path d="M90 112c-9-32 9-52 34-51 23 1 36 17 30 36-19 1-31-6-37-16-3 14-11 27-27 31z" fill="#1b1b2f"/>
-<circle cx="94" cy="78" r="16" fill="#1b1b2f"/>
-<path d="M137 106q5 4 10 0" fill="none" stroke="#0d2a52" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M134 122q7 5 13 0" fill="none" stroke="#0d2a52" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M114 155c6 28 26 42 62 22" fill="none" stroke="#f76707" stroke-width="17" stroke-linecap="round"/>
-<g stroke="#0d2a52" stroke-width="3" stroke-linejoin="round"><path d="M160 148l33 15 30-23v37l-30 22-33-14z" fill="#ffd43b"/><path d="M193 163v36"/></g>
-<circle cx="178" cy="178" r="9" fill="#a5673f"/>
+<svg class="lecteur-dessin" viewBox="0 0 360 260" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Dessin d’une personne avec un casque qui touche un livre holographique">
+<defs>
+<linearGradient id="g-pull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb04d"/><stop offset="1" stop-color="#f4511e"/></linearGradient>
+<linearGradient id="g-jean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#14225c"/></linearGradient>
+<linearGradient id="g-peau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9784c"/><stop offset="1" stop-color="#8a5030"/></linearGradient>
+<linearGradient id="g-holo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0fdff" stop-opacity=".95"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".55"/></linearGradient>
+<radialGradient id="g-halo"><stop offset="0" stop-color="#a5f3fc" stop-opacity=".9"/><stop offset="1" stop-color="#a5f3fc" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="170" cy="242" rx="150" ry="15" fill="none" stroke="#e0fdff" stroke-width="2" opacity=".8"/>
+<ellipse cx="170" cy="242" rx="112" ry="9" fill="#67e8f9" opacity=".35"/>
+<ellipse cx="260" cy="150" rx="95" ry="80" fill="url(#g-halo)" opacity=".7"/>
+<!-- jambes -->
+<path d="M88 220C112 196 150 192 178 168c14-12 34-6 38 10l18 48-19 8-25-42c-24 24-58 46-96 46z" fill="url(#g-jean)"/>
+<path d="M213 224l22-8c14 4 27 10 28 18 1 6-6 8-16 8h-30z" fill="#fff"/><path d="M217 238h45" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/>
+<!-- buste -->
+<path d="M66 226c-6-46 2-96 38-112 20-9 45-2 54 18 9 22 6 58 0 84-22 18-66 22-92 10z" fill="url(#g-pull)"/>
+<path d="M108 118c8 12 26 14 36 2" fill="none" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/>
+<!-- tête -->
+<path d="M117 100h22v22c-6 7-17 7-22 0z" fill="#8a5030"/>
+<path d="M97 75c0-24 15-38 35-38s33 14 33 34l7 14c1 3-1 4-6 4-1 19-12 28-27 28-24 0-42-18-42-42z" fill="url(#g-peau)"/>
+<path d="M96 92C78 72 82 36 112 27c22-12 56-4 60 27-14 2-30-3-40-12-3 14-10 22-21 26 2 12-2 22-15 24z" fill="#141428"/>
+<circle cx="88" cy="55" r="19" fill="#141428"/>
+<path d="M150 75q6 4 12 0" fill="none" stroke="#141428" stroke-width="3" stroke-linecap="round"/>
+<path d="M149 66q7-4 14 0" fill="none" stroke="#141428" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 97q7 5 13-1" fill="none" stroke="#4a2414" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M112 80C106 42 126 25 146 31" fill="none" stroke="#0ea5e9" stroke-width="7" stroke-linecap="round"/>
+<circle cx="115" cy="84" r="14" fill="#0ea5e9"/><circle cx="115" cy="84" r="7" fill="#a5f3fc"/>
+<!-- livre holographique -->
+<g class="holo">
+<path d="M262 196L226 160h74z" fill="#67e8f9" opacity=".22"/>
+<path d="M211 119q27-13 52 7v44q-25-19-52-7z" fill="url(#g-holo)" stroke="#fff" stroke-width="2"/>
+<path d="M315 119q-27-13-52 7v44q25-19 52-7z" fill="url(#g-holo)" stroke="#fff" stroke-width="2"/>
+<path d="M221 130q17-5 32 5M221 141q17-5 32 5M221 152q17-5 32 5M305 130q-17-5-32 5M305 141q-17-5-32 5M305 152q-17-5-32 5" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"/>
+</g>
+<!-- bras et main qui touche le livre -->
+<path d="M126 143c6 30 20 40 40 33l30-19" fill="none" stroke="#e8590c" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 158l13-9" stroke="#9c5c38" stroke-width="13" stroke-linecap="round"/>
+<path d="M207 149l15-8" stroke="#9c5c38" stroke-width="5.5" stroke-linecap="round"/>
+<circle class="onde" cx="224" cy="140" r="11" fill="none" stroke="#fff" stroke-width="2.5"/>
+<circle cx="224" cy="140" r="3.5" fill="#fff"/>
+<!-- éléments qui s’envolent du livre -->
+<g fill="#fff" font-family="monospace" font-weight="700" font-size="17">
+<text class="bit" x="238" y="98">A+</text><text class="bit" style="animation-delay:-1s" x="292" y="84">{ }</text><text class="bit" style="animation-delay:-2s" x="322" y="128">π</text><text class="bit" style="animation-delay:-1.6s" x="198" y="86">01</text><text class="bit" style="animation-delay:-.5s" x="266" y="62">H₂O</text>
 </g>
 </svg>
 </div>
@@ -385,7 +436,7 @@ body{padding-bottom:84px}
 <h2>3. Données personnelles</h2>
 <p>La consultation des contenus ne demande pas de compte. La création d'un compte est facultative : l'adresse e-mail et le mot de passe saisis sont alors traités par Supabase, le service d'authentification utilisé par CONGO HUB.</p>
 <p>Le profil (pseudo, avatar, numéro, ville, niveau) est enregistré chez Supabase. Seul le pseudo et l'avatar apparaissent avec les avis publiés ; le numéro, la ville et le niveau ne sont pas affichés aux autres visiteurs. Les avis sont publics et leur auteur peut les supprimer.</p>
-<p id="conf-chat">Les messages écrits dans le chat sont traités dans votre navigateur et ne sont pas enregistrés.</p>
+<p id="conf-chat"></p>
 <p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF, le service d'actualités, le service de connexion et les serveurs qui distribuent les bibliothèques, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p>
 <h2>4. Stockage local</h2>
 <p>Le site utilise le stockage du navigateur pour mémoriser le choix du mode clair ou sombre, la partie en cours du jeu, la session de connexion et le passage de l'introduction.</p>
@@ -669,9 +720,10 @@ zone.oncontextmenu=function(e){e.preventDefault()};
    Laisser vide : le bot répond avec les règles ci-dessous.
    Pour une vraie IA : mettre ici l’adresse de VOTRE serveur (Apps Script, Supabase Edge Function…).
    Il reçoit {message} et doit renvoyer {reponse}. Ne mettez jamais une clé d’API dans ce fichier. */
-var CHAT_API_URL='';
+var CHAT_API_URL='/api/chat';
+var historique=[];
 var chat=$('chat'),fil=$('chat-fil'),champ=$('chat-q');
-if(CHAT_API_URL)$('conf-chat').textContent='Les messages écrits dans le chat sont envoyés à un service externe afin de générer la réponse.';
+if(CHAT_API_URL)$('conf-chat').textContent='Les messages écrits dans le chat sont envoyés à l’IA Gemini de Google afin de générer la réponse. N’y écrivez pas d’informations personnelles.';
 function bas(){fil.scrollTop=fil.scrollHeight}
 function bulle(texte,moi){var p=document.createElement('div');p.className='bulle'+(moi?' moi':'');p.textContent=texte;fil.appendChild(p);bas();return p}
 function choix(liste){
@@ -718,10 +770,11 @@ $('chat-form').onsubmit=async function(e){
   if(!CHAT_API_URL){repondreLocal(t);return}
   var attente=bulle('…');
   try{
-    var r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({message:t})});
+    var r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({message:t,historique:historique})});
     var d=await r.json();
     if(!d.reponse)throw new Error('Réponse vide');
     attente.textContent=d.reponse;bas();
+    historique=historique.concat({moi:true,texte:t},{moi:false,texte:d.reponse}).slice(-6);
   }catch(err){attente.remove();repondreLocal(t)}
 };
 $('chat-fermer').onclick=fermerChat;
@@ -749,6 +802,7 @@ const memo = (k, v) => { try { if (v === undefined) return sessionStorage.getIte
 
 /* ----- écran de bienvenue et connexion ----- */
 function montrerIntro(m) {
+  document.documentElement.classList.remove('sans-intro');
   $('intro-app').hidden = false;
   document.body.style.overflow = 'hidden';
   $('auth').hidden = !m;
@@ -761,7 +815,7 @@ function montrerIntro(m) {
   $('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
   dire('msg', '');
 }
-function fermerIntro() { $('intro-app').hidden = true; document.body.style.overflow = ''; memo('congohub-intro', '1'); }
+function fermerIntro() { $('intro-app').hidden = true; document.body.style.overflow = ''; try { localStorage.setItem('congohub-intro', '1'); } catch (e) {} }
 function dire(id, t, err) { $(id).textContent = t; $(id).className = 'msg' + (err ? ' err' : ''); }
 function traduire(m) {
   if (/invalid login/i.test(m)) return 'E-mail ou mot de passe incorrect.';
@@ -886,7 +940,8 @@ $('avis-form').addEventListener('submit', async e => {
 
 (async () => {
   let session = null;
-  if (!memo('congohub-intro')) montrerIntro();
+  if (!document.documentElement.classList.contains('sans-intro')) montrerIntro();
+  else $('intro-app').hidden = true;
   try { if (sb) session = (await sb.auth.getSession()).data.session; } catch (e) {}
   if (session) { fermerIntro(); await connecte(session.user); }
   else { afficherMoi(); chargerAvis(); }
@@ -898,3 +953,4 @@ $('avis-form').addEventListener('submit', async e => {
 <script src="jeu.js?v=3"></script>
 </body>
 </html>
+ô
