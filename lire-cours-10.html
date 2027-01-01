@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programmer avec Python – Congo Hub</title>
+<meta name="description" content="Python est un langage de programmation polyvalent, connu pour sa syntaxe relativement lisible. Il est utilisé dans l’éducation, l’automatisation, le">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-10">
+<meta property="og:title" content="Programmer avec Python">
+<meta property="og:description" content="Python est un langage de programmation polyvalent, connu pour sa syntaxe relativement lisible. Il est utilisé dans l’éducation, l’automatisation, le">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-10">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Programmer avec Python</h1>
+<article>
+<p>COURS 10</p>
+<h2>PROGRAMMATION AVEC PYTHON</h2>
+<p>Cours pratique — apprendre à écrire, exécuter et améliorer des programmes</p>
+<p>Objectifs pédagogiques : installer ou utiliser un environnement Python, comprendre la syntaxe, manipuler les variables et les données, utiliser les conditions, les boucles, les fonctions, les listes et les dictionnaires, lire et écrire des fichiers simples, puis réaliser un mini-projet.</p>
+<h2>CHAPITRE 1 — Découvrir Python</h2>
+<p>Python est un langage de programmation polyvalent, connu pour sa syntaxe relativement lisible. Il est utilisé dans l’éducation, l’automatisation, le développement web, l’analyse de données, les sciences et certains projets d’intelligence artificielle.</p>
+<h2>1.1 Pourquoi apprendre Python ?</h2>
+<ul>
+<li>Sa syntaxe permet de se concentrer sur la logique du programme.</li>
+<li>Il fonctionne sur plusieurs systèmes : Windows, Linux et macOS, ainsi que dans certains environnements Android.</li>
+<li>Il possède une grande bibliothèque standard et un vaste écosystème de modules.</li>
+<li>Il convient aux débutants tout en étant utilisé dans des projets professionnels.</li>
+</ul>
+<h2>1.2 Python 3</h2>
+<p>Pour apprendre, utilise une version récente de Python 3. Les exemples de ce cours sont destinés à Python 3. Selon l’appareil, on peut utiliser l’interpréteur installé, un éditeur de code ou un environnement pédagogique en ligne. Sur téléphone, privilégie une solution fiable et évite de saisir des informations personnelles dans des sites inconnus.</p>
+<h2>CHAPITRE 2 — Premier programme</h2>
+<h2>2.1 Afficher un texte</h2>
+<pre>print(&quot;Bonjour le monde !&quot;)</pre>
+<p>La fonction print() affiche une information à l’écran. Les textes sont généralement écrits entre guillemets simples ou doubles.</p>
+<h2>2.2 Commentaires</h2>
+<pre># Ceci est un commentaire
+print(&quot;Je commence Python&quot;)</pre>
+<p>Un commentaire sert à expliquer le code. Python ne l’exécute pas.</p>
+<h2>2.3 Respecter l’écriture</h2>
+<ul>
+<li>Les noms de fonctions et variables doivent être écrits correctement.</li>
+<li>Les chaînes de caractères doivent être entourées de guillemets.</li>
+<li>Les parenthèses et les deux-points doivent être placés au bon endroit.</li>
+<li>Python distingue les majuscules des minuscules : nom et Nom sont deux noms différents.</li>
+</ul>
+<h2>CHAPITRE 3 — Variables et types de données</h2>
+<p>Une variable est un nom associé à une valeur. En Python, on crée généralement une variable en lui affectant directement une valeur.</p>
+<pre>nom = &quot;Amina&quot;
+age = 15
+moyenne = 13.5</pre>
+<pre>est_inscrit = True
+print(nom, age, moyenne, est_inscrit)</pre>
+<h2>3.1 Types fondamentaux</h2>
+<div class="defile"><table><tr><th>Type</th><th>Description</th><th>Exemple</th></tr><tr><td>int</td><td>Nombre entier</td><td>24</td></tr><tr><td>float</td><td>Nombre décimal</td><td>12.75</td></tr><tr><td>str</td><td>Texte</td><td>&#x27;Bonjour&#x27;</td></tr><tr><td>bool</td><td>Valeur logique</td><td>True ou False</td></tr></table></div>
+<h2>3.2 Vérifier le type</h2>
+<pre>prix = 2500
+print(type(prix))</pre>
+<p>La fonction type() indique le type d’une valeur.</p>
+<h2>3.3 Convertir une valeur</h2>
+<pre>age_texte = &quot;16&quot;
+age_nombre = int(age_texte)
+prix = float(&quot;12.5&quot;)
+print(age_nombre + 1)</pre>
+<p>Conversions courantes : int() vers un entier, float() vers un nombre décimal et str() vers du texte. Une conversion peut échouer si le texte ne représente pas une valeur valide.</p>
+<h2>CHAPITRE 4 — Lire les données au clavier</h2>
+<p>La fonction input() demande une information à l’utilisateur. Elle renvoie toujours une chaîne de caractères.</p>
+<pre>prenom = input(&quot;Quel est ton prénom ? &quot;)
+print(&quot;Bienvenue&quot;, prenom)</pre>
+<h2>4.1 Lire un nombre</h2>
+<pre>age = int(input(&quot;Quel âge as-tu ? &quot;))
+print(&quot;L’année prochaine, tu auras&quot;, age + 1, &quot;ans.&quot;)</pre>
+<p>Si l’utilisateur écrit un texte qui ne peut pas être converti en nombre, Python déclenche une erreur. Il faut donc prévoir une validation pour les programmes destinés à être utilisés par d’autres personnes.</p>
+<h2>CHAPITRE 5 — Opérateurs et calculs</h2>
+<div class="defile"><table><tr><th>Opérateur</th><th>Signification</th><th>Exemple</th></tr><tr><td>+</td><td>Addition</td><td>7 + 2 donne 9</td></tr><tr><td>-</td><td>Soustraction</td><td>7 - 2 donne 5</td></tr><tr><td>*</td><td>Multiplication</td><td>7 * 2 donne 14</td></tr><tr><td>/</td><td>Division</td><td>7 / 2 donne 3.5</td></tr><tr><td>//</td><td>Division entière</td><td>7 // 2 donne 3</td></tr><tr><td>%</td><td>Reste de division</td><td>7 % 2 donne 1</td></tr><tr><td>**</td><td>Puissance</td><td>2 ** 3 donne 8</td></tr></table></div>
+<h2>5.1 Priorité des opérations</h2>
+<p>Python respecte les priorités mathématiques habituelles : les parenthèses sont évaluées avant les opérations qu’elles regroupent, puis les puissances, les multiplications/divisions et les additions/soustractions. Utilise les parenthèses pour rendre un calcul plus clair.</p>
+<pre>resultat = (5 + 3) * 2
+print(resultat) # 16</pre>
+<h2>CHAPITRE 6 — Conditions</h2>
+<p>Une condition permet d’exécuter un bloc seulement si une expression est vraie. En Python, on utilise if, elif et else. Les deux-points et l’indentation sont indispensables.</p>
+<pre>note = 14
+if note &gt;= 10:
+   print(&quot;Réussi&quot;)
+else:
+   print(&quot;À améliorer&quot;)</pre>
+<h2>6.1 Plusieurs choix</h2>
+<pre>moyenne = 15
+if moyenne &gt;= 16:
+   print(&quot;Très bien&quot;)
+elif moyenne &gt;= 10:
+   print(&quot;Réussi&quot;)
+else:
+   print(&quot;Insuffisant&quot;)</pre>
+<h2>6.2 Comparaisons et logique</h2>
+<ul>
+<li>Égalité : == ; différence : !=.</li>
+<li>Supérieur : &gt; ; inférieur : &lt;.</li>
+<li>Supérieur ou égal : &gt;= ; inférieur ou égal : &lt;=.</li>
+<li>Logique : and (ET), or (OU), not (NON).</li>
+</ul>
+<pre>age = 17
+if age &gt;= 13 and age &lt;= 19:
+   print(&quot;Âge compris entre 13 et 19 ans&quot;)</pre>
+<h2>CHAPITRE 7 — Les boucles</h2>
+<h2>7.1 Boucle for</h2>
+<p>La boucle for parcourt les éléments d’une séquence ou d’un ensemble de valeurs.</p>
+<pre>for nombre in range(1, 6):
+   print(nombre)</pre>
+<p>range(1, 6) produit les valeurs 1, 2, 3, 4 et 5 : la borne finale n’est pas incluse.</p>
+<h2>7.2 Boucle while</h2>
+<p>La boucle while répète les instructions tant que la condition est vraie.</p>
+<pre>compteur = 1
+while compteur &lt;= 5:
+   print(compteur)
+   compteur = compteur + 1</pre>
+<h2>7.3 Contrôler une boucle</h2>
+<p>break permet de quitter immédiatement une boucle. continue passe à l’itération suivante. Il faut les utiliser avec discernement afin de garder un programme facile à comprendre.</p>
+<p>Attention : une boucle while peut devenir infinie si sa condition ne devient jamais fausse.</p>
+<h2>CHAPITRE 8 — Les chaînes de caractères</h2>
+<p>Une chaîne (type str) représente du texte. On peut l’afficher, la mesurer, la découper et rechercher des éléments.</p>
+<pre>message = &quot;Bienvenue à Kinshasa&quot;
+print(len(message))
+print(message.upper())</pre>
+<pre>print(message.lower())</pre>
+<h2>8.1 Quelques opérations</h2>
+<ul>
+<li>len(texte) donne le nombre de caractères.</li>
+<li>texte.upper() produit une version en majuscules.</li>
+<li>texte.lower() produit une version en minuscules.</li>
+<li>texte.strip() retire les espaces au début et à la fin.</li>
+<li>texte.replace(a, b) remplace des occurrences de a par b.</li>
+<li>texte.split() découpe le texte en une liste, par défaut selon les espaces.</li>
+</ul>
+<h2>8.2 Assemblage et f-string</h2>
+<pre>prenom = &quot;Amina&quot;
+age = 15
+print(f&quot;{prenom} a {age} ans.&quot;)</pre>
+<p>Les f-strings permettent d’insérer facilement des variables ou expressions dans un texte.</p>
+<h2>CHAPITRE 9 — Listes et tuples</h2>
+<h2>9.1 Les listes</h2>
+<p>Une liste stocke plusieurs éléments dans un ordre donné. Elle peut être modifiée après sa création.</p>
+<pre>fruits = [&quot;mangue&quot;, &quot;orange&quot;, &quot;banane&quot;]
+print(fruits[0])
+fruits.append(&quot;ananas&quot;)
+print(fruits)
+print(len(fruits))</pre>
+<p>Les indices commencent à zéro : fruits[0] désigne le premier élément. Un indice inexistant provoque une erreur.</p>
+<h2>9.2 Parcourir une liste</h2>
+<pre>notes = [12, 15, 9, 17]
+for note in notes:
+   print(note)</pre>
+<h2>9.3 Quelques méthodes</h2>
+<ul>
+<li>append(x) ajoute un élément à la fin.</li>
+<li>remove(x) retire la première occurrence de x.</li>
+<li>pop() retire et renvoie le dernier élément par défaut.</li>
+<li>sort() trie la liste sur place.</li>
+<li>len(liste) donne le nombre d’éléments.</li>
+</ul>
+<h2>9.4 Les tuples</h2>
+<p>Un tuple ressemble à une liste, mais il est non modifiable après sa création. Exemple : coordonnees = ( -4.3, 15.3 ). On l’utilise pour regrouper des valeurs qui ne doivent pas être changées.</p>
+<h2>CHAPITRE 10 — Dictionnaires et ensembles</h2>
+<h2>10.1 Dictionnaire</h2>
+<p>Un dictionnaire associe des clés à des valeurs. Il est pratique pour représenter une fiche ou un objet décrit par plusieurs propriétés.</p>
+<pre>eleve = {
+   &quot;nom&quot;: &quot;Amina&quot;,
+   &quot;classe&quot;: &quot;4e scientifique&quot;,
+   &quot;moyenne&quot;: 14.5
+}</pre>
+<pre>print(eleve[&quot;nom&quot;])
+eleve[&quot;moyenne&quot;] = 15</pre>
+<p>On accède à une valeur avec sa clé. La méthode get() permet de demander une clé sans provoquer directement une erreur si elle est absente.</p>
+<pre>print(eleve.get(&quot;classe&quot;))
+print(eleve.get(&quot;ecole&quot;, &quot;Non renseignée&quot;))</pre>
+<h2>10.2 Ensembles</h2>
+<p>Un ensemble (type set) conserve des éléments uniques et ne garantit pas un ordre d’affichage. Il est utile pour éliminer les doublons et effectuer des opérations d’union ou d’intersection.</p>
+<pre>villes = {&quot;Kinshasa&quot;, &quot;Goma&quot;, &quot;Lubumbashi&quot;, &quot;Goma&quot;}
+print(villes) # chaque valeur apparaît une seule fois</pre>
+<h2>CHAPITRE 11 — Fonctions</h2>
+<p>Une fonction regroupe des instructions sous un nom afin de les réutiliser. On la définit avec def.</p>
+<pre>def saluer(prenom):
+   print(f&quot;Bonjour {prenom} !&quot;)</pre>
+<pre>saluer(&quot;Amina&quot;)</pre>
+<h2>11.1 Retourner un résultat</h2>
+<pre>def carre(nombre):
+   return nombre * nombre</pre>
+<pre>resultat = carre(6)
+print(resultat) # 36</pre>
+<p>print() affiche une valeur; return renvoie un résultat à la partie du programme qui a appelé la fonction.</p>
+<h2>11.2 Paramètres par défaut</h2>
+<pre>def saluer(prenom, message=&quot;Bienvenue&quot;):
+   print(f&quot;{message}, {prenom} !&quot;)</pre>
+<pre>saluer(&quot;Paul&quot;)
+saluer(&quot;Amina&quot;, &quot;Bonjour&quot;)</pre>
+<h2>11.3 Pourquoi créer des fonctions ?</h2>
+<ul>
+<li>Éviter de répéter le même code.</li>
+<li>Découper un programme en tâches compréhensibles.</li>
+<li>Tester une partie du programme séparément.</li>
+<li>Faciliter les modifications et la maintenance.</li>
+</ul>
+<h2>CHAPITRE 12 — Modules et bibliothèques</h2>
+<p>Un module est un fichier ou un ensemble de fonctions que l’on peut importer dans un programme. Python fournit une bibliothèque standard.</p>
+<pre>import math
+print(math.sqrt(81))
+print(math.pi)</pre>
+<p>On peut aussi importer une fonction précise : from math import sqrt. Pour les bibliothèques externes, l’installation se fait généralement avec un gestionnaire comme pip, en vérifiant que le paquet provient d’une source fiable.</p>
+<h2>Exemples de modules standards</h2>
+<ul>
+<li>math : fonctions mathématiques.</li>
+<li>random : génération de valeurs pseudo-aléatoires pour des usages ordinaires.</li>
+<li>datetime : dates et heures.</li>
+<li>statistics : calculs statistiques de base.</li>
+<li>json : lecture et écriture de données au format JSON.</li>
+</ul>
+<h2>CHAPITRE 13 — Lire et écrire un fichier texte</h2>
+<p>Python peut lire et écrire des fichiers. La forme with permet de fermer automatiquement le fichier après utilisation.</p>
+<pre>with open(&quot;message.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as fichier:
+   fichier.write(&quot;Bonjour depuis Python !&quot;)</pre>
+<pre>with open(&quot;message.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as fichier:
+   contenu = fichier.read()
+   print(contenu)</pre>
+<p>Le mode w crée ou remplace le contenu d’un fichier; r sert à lire; a ajoute du contenu à la fin. Attention : le mode w peut effacer le contenu existant. Travaille sur des fichiers de test et conserve une sauvegarde des documents importants.</p>
+<h2>CHAPITRE 14 — Gérer les erreurs avec try et except</h2>
+<p>Un programme peut recevoir une donnée inattendue. try et except permettent de traiter certaines erreurs sans interrompre brutalement l’application.</p>
+<pre>try:
+   age = int(input(&quot;Entre ton âge : &quot;))
+   print(&quot;L’année prochaine :&quot;, age + 1)
+except ValueError:
+   print(&quot;Erreur : entre un nombre entier.&quot;)</pre>
+<p>Il vaut mieux traiter les erreurs attendues précisément plutôt que de masquer tous les problèmes avec une exception trop générale.</p>
+<h2>CHAPITRE 15 — Projet pratique : carnet de notes</h2>
+<p>But : créer un petit programme qui conserve des notes en mémoire, affiche leur moyenne et indique si le résultat atteint 10/20. Ce projet est volontairement simple et ne sauvegarde pas les données après fermeture.</p>
+<pre>notes = []</pre>
+<pre>while True:
+   saisie = input(&quot;Entre une note ou tape fin : &quot;)
+   if saisie.lower() == &quot;fin&quot;:
+       break
+   try:
+       note = float(saisie)
+       if 0 &lt;= note &lt;= 20:
+           notes.append(note)
+       else:
+           print(&quot;La note doit être entre 0 et 20.&quot;)
+   except ValueError:
+       print(&quot;Entre un nombre valide.&quot;)</pre>
+<pre>if len(notes) &gt; 0:
+   moyenne = sum(notes) / len(notes)
+   print(f&quot;Moyenne : {moyenne:.2f}/20&quot;)
+   if moyenne &gt;= 10:
+       print(&quot;Moyenne suffisante&quot;)
+   else:
+       print(&quot;Moyenne insuffisante&quot;)
+else:
+   print(&quot;Aucune note saisie.&quot;)</pre>
+<h2>Comprendre le projet</h2>
+<ul>
+<li>notes = [] crée une liste vide.</li>
+<li>while True démarre une boucle qui s’arrête avec break.</li>
+<li>input() demande une valeur à l’utilisateur.</li>
+<li>try/except gère une saisie qui n’est pas numérique.</li>
+<li>append() ajoute une note valide à la liste.</li>
+<li>sum() additionne les notes et len() compte les notes.</li>
+<li>:.2f affiche la moyenne avec deux chiffres après la virgule.</li>
+</ul>
+<h2>Améliorations</h2>
+<ul>
+<li>Afficher la note la plus élevée et la plus faible.</li>
+<li>Enregistrer les notes dans un fichier.</li>
+<li>Demander le nom de l’élève.</li>
+<li>Ajouter une appréciation selon la moyenne.</li>
+</ul>
+<h2>CHAPITRE 16 — Bonnes pratiques et sécurité</h2>
+<ul>
+<li>Choisir des noms de variables explicites.</li>
+<li>Utiliser des fonctions pour organiser le code.</li>
+<li>Respecter l’indentation et garder une présentation cohérente.</li>
+<li>Tester les entrées et les valeurs limites.</li>
+<li>Ne jamais publier de mots de passe, clés API ou données privées dans un dépôt public.</li>
+<li>Installer les bibliothèques depuis des sources reconnues et vérifier leur nom.</li>
+<li>Ne pas exécuter un script inconnu sans comprendre ce qu’il fait.</li>
+<li>Faire des copies de sauvegarde des fichiers importants.</li>
+</ul>
+<h2>GLOSSAIRE</h2>
+<div class="defile"><table><tr><th>Bibliothèque</th><th>Ensemble de modules et de fonctions réutilisables.</th></tr><tr><td>Boucle</td><td>Structure qui répète des instructions.</td></tr><tr><td>Dictionnaire</td><td>Structure qui associe des clés à des valeurs.</td></tr><tr><td>Fonction</td><td>Bloc de code réutilisable défini avec def.</td></tr><tr><td>Indentation</td><td>Espaces qui délimitent les blocs en Python.</td></tr><tr><td>Liste</td><td>Collection ordonnée et modifiable d’éléments.</td></tr><tr><td>Module</td><td>Fichier ou composant contenant du code réutilisable.</td></tr><tr><td>Exception</td><td>Événement signalant une erreur ou une situation particulière.</td></tr><tr><td>Tuple</td><td>Collection ordonnée non modifiable.</td></tr><tr><td>Variable</td><td>Nom associé à une valeur.</td></tr></table></div>
+<h2>EXERCICES D’APPLICATION</h2>
+<p>1. Écris une instruction Python qui affiche le texte « Bonjour RDC ! ».</p>
+<p>2. Quelle est la différence entre int, float, str et bool ?</p>
+<p>3. Que renvoie input() : un nombre ou une chaîne de caractères ?</p>
+<p>4. Écris un programme qui demande deux nombres et affiche leur somme.</p>
+<p>5. Écris une condition qui affiche « Admis » si une note est supérieure ou égale à 10.</p>
+<p>6. Que produit range(1, 5) dans une boucle for ?</p>
+<p>7. Quelle différence existe-t-il entre une liste et un tuple ?</p>
+<p>8. À quoi sert un dictionnaire ?</p>
+<p>9. Quelle différence existe-t-il entre print() et return ?</p>
+<p>10. Pourquoi utilise-t-on try et except ?</p>
+<h2>Corrigé indicatif</h2>
+<p>1. print(&quot;Bonjour RDC !&quot;)</p>
+<p>2. int : entier; float : décimal; str : texte; bool : vrai ou faux.</p>
+<p>3. Une chaîne de caractères.</p>
+<p>4. a = float(input(&quot;Premier nombre : &quot;)); b = float(input(&quot;Deuxième nombre : &quot;)); print(a + b).</p>
+<p>5. if note &gt;= 10: print(&quot;Admis&quot;)</p>
+<p>6. Les valeurs 1, 2, 3 et 4; la borne finale 5 est exclue.</p>
+<p>7. Une liste est modifiable; un tuple ne l’est pas.</p>
+<p>8. Il associe des clés à des valeurs.</p>
+<p>9. print affiche; return renvoie une valeur depuis une fonction.</p>
+<p>10. Pour gérer des erreurs attendues, par exemple une saisie non numérique.</p>
+<h2>ÉVALUATION FINALE</h2>
+<p>1. Explique ce qu’est Python et cite trois domaines où il est utilisé.</p>
+<p>2. Écris un programme qui demande un prénom et affiche un message personnalisé.</p>
+<p>3. Écris une boucle qui affiche les nombres pairs de 2 à 20.</p>
+<p>4. Crée une fonction qui reçoit deux nombres et retourne leur produit.</p>
+<p>5. Explique comment une liste et un dictionnaire organisent les données.</p>
+<p>6. Écris un programme qui demande une note et vérifie qu’elle est comprise entre 0 et 20.</p>
+<p>7. Décris le rôle de try/except et donne un exemple d’erreur qu’il peut traiter.</p>
+<p>8. Présente les principales étapes de ton projet de carnet de notes.</p>
+<p>Critères de réussite : syntaxe correcte, indentation régulière, choix adapté des types, conditions et boucles cohérentes, fonctions compréhensibles et traitement des entrées invalides.</p>
+<p>FIN DU COURS 10 — Prochain cours : 11. Développement web : HTML et CSS.</p>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-cours-11">Développement web : HTML et CSS</a><a class="carte" href="/lire-cours-12">JavaScript et l’interactivité web</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

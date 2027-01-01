@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript et l’interactivité web – Congo Hub</title>
+<meta name="description" content="À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle de JavaScript, intégrer un fichier JavaScript à une page HTML, utiliser des variables,">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-12">
+<meta property="og:title" content="JavaScript et l’interactivité web">
+<meta property="og:description" content="À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle de JavaScript, intégrer un fichier JavaScript à une page HTML, utiliser des variables,">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-12">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>JavaScript et l’interactivité web</h1>
+<article>
+<h2>COURS D’INFORMATIQUE — N° 12 JAVASCRIPT ET INTERACTIVITÉ WEB</h2>
+<h2>Donner vie aux pages web grâce à la programmation côté navigateur</h2>
+<h2>Niveau : Débutant à intermédiaire Objectif : comprendre JavaScript et créer des interactions simples et utiles dans une page web.</h2>
+<h2>Cours théorique • Exemples commentés • Travaux pratiques • Exercices corrigés</h2>
+<h2>Objectifs pédagogiques</h2>
+<p>À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle de JavaScript, intégrer un fichier JavaScript à une page HTML, utiliser des variables, conditions, boucles et fonctions, réagir aux événements de l’utilisateur, modifier le contenu d’une page avec le DOM et réaliser une petite application interactive.</p>
+<h2>Plan du cours</h2>
+<ul>
+<li>1. Découvrir JavaScript</li>
+<li>2. Ajouter JavaScript à une page web</li>
+<li>3. Syntaxe, variables et types</li>
+<li>4. Opérateurs et conversions</li>
+<li>5. Conditions et répétitions</li>
+<li>6. Fonctions et portée des variables</li>
+<li>7. Tableaux et objets</li>
+<li>8. DOM : modifier une page HTML</li>
+<li>9. Événements et formulaires</li>
+<li>10. Stockage local et données JSON</li>
+<li>11. Asynchronisme et requêtes web</li>
+<li>12. Projet pratique : liste de tâches</li>
+<li>13. Sécurité, débogage, glossaire et exercices</li>
+</ul>
+<h2>1. Découvrir JavaScript</h2>
+<p>JavaScript est un langage de programmation largement utilisé pour rendre les pages web interactives. Il peut réagir à un clic, vérifier un formulaire, afficher un message, mettre à jour une liste ou communiquer avec un serveur.</p>
+<h2>1.1 HTML, CSS et JavaScript</h2>
+<ul>
+<li>HTML organise le contenu et sa signification.</li>
+<li>CSS définit l’apparence et la disposition.</li>
+<li>JavaScript ajoute des comportements et des interactions.</li>
+</ul>
+<p>Exemple : sur une page de cours, HTML affiche le bouton « Voir la réponse », CSS le met en forme et JavaScript affiche la réponse lorsque le visiteur clique.</p>
+<h2>1.2 Où JavaScript peut-il fonctionner ?</h2>
+<p>JavaScript fonctionne dans les navigateurs modernes. Il peut aussi être utilisé côté serveur avec des environnements comme Node.js. Dans ce cours, nous étudions surtout JavaScript dans le navigateur.</p>
+<h2>1.3 Un premier exemple</h2>
+<pre>console.log(&quot;Bonjour !&quot;);
+alert(&quot;Bienvenue dans mon site.&quot;);</pre>
+<p>console.log écrit une information dans la console du navigateur. alert affiche une petite boîte de dialogue. La console est particulièrement utile pour tester et rechercher des erreurs.</p>
+<h2>2. Ajouter JavaScript à une page web</h2>
+<h2>2.1 Script directement dans HTML</h2>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+ &lt;meta charset=&quot;UTF-8&quot;&gt;
+ &lt;title&gt;Premier test JavaScript&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h1&gt;Ma page&lt;/h1&gt;
+ &lt;script&gt;
+   console.log(&quot;La page est chargée&quot;);
+ &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>La balise script peut contenir du code JavaScript. Pour un projet organisé, il est préférable de placer le code dans un fichier séparé.</p>
+<h2>2.2 Fichier externe</h2>
+<pre>&lt;!-- Dans index.html, juste avant &lt;/body&gt; --&gt;
+&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</pre>
+<p>Le fichier script.js doit se trouver au chemin indiqué. On peut également utiliser defer dans head pour demander au navigateur d’exécuter le script après l’analyse du HTML.</p>
+<pre>&lt;script src=&quot;script.js&quot; defer&gt;&lt;/script&gt;</pre>
+<h2>2.3 Respecter les majuscules</h2>
+<p>JavaScript distingue les majuscules et les minuscules. message, Message et MESSAGE sont trois noms différents. Les noms de fichiers et chemins doivent également être écrits correctement.</p>
+<h2>3. Syntaxe, variables et types</h2>
+<h2>3.1 Instructions et commentaires</h2>
+<pre>// Ceci est un commentaire sur une ligne
+/*
+ Ceci est un commentaire
+ sur plusieurs lignes
+*/
+console.log(&quot;Apprendre JavaScript&quot;);</pre>
+<p>Les commentaires expliquent le code et ne sont pas exécutés. Le point-virgule termine souvent une instruction. JavaScript peut parfois l’insérer automatiquement, mais écrire des instructions claires évite des ambiguïtés.</p>
+<h2>3.2 Déclarer des variables</h2>
+<pre>let age = 15;
+const pays = &quot;RDC&quot;;
+var ancienStyle = &quot;À éviter dans le nouveau code&quot;;</pre>
+<p>let déclare une variable dont la valeur peut être réaffectée. const déclare une liaison qui ne peut pas être réaffectée. var est une ancienne manière de déclarer des variables ; privilégiez let et const.</p>
+<h2>3.3 Types de données fondamentaux</h2>
+<div class="defile"><table><tr><th>Type</th><th>Exemple</th><th>Description</th></tr><tr><td>string</td><td>&quot;Bonjour&quot;</td><td>Texte</td></tr><tr><td>number</td><td>25 ou 3.14</td><td>Nombre</td></tr><tr><td>boolean</td><td>true / false</td><td>Vrai ou faux</td></tr><tr><td>undefined</td><td>let x;</td><td>Valeur non définie</td></tr><tr><td>null</td><td>let resultat = null;</td><td>Absence volontaire de valeur</td></tr></table></div>
+<div class="defile"><table><tr><th>Type</th><th>Exemple</th><th>Description</th></tr><tr><td>object</td><td>{nom: &quot;Amina&quot;}</td><td>Objet regroupant des données</td></tr><tr><td>bigint</td><td>123n</td><td>Entier de très grande taille</td></tr></table></div>
+<h2>3.4 Afficher et demander une information</h2>
+<pre>const nom = &quot;Daniel&quot;;
+console.log(&quot;Bonjour &quot; + nom);
+console.log(`Bonjour ${nom}`);</pre>
+<pre>const reponse = prompt(&quot;Quel est votre prénom ?&quot;);
+console.log(reponse);</pre>
+<p>Les accents graves permettent d’écrire une chaîne de caractères avec des expressions entre ${ }. prompt demande une saisie simple à l’utilisateur. Dans une vraie interface, un formulaire HTML est souvent préférable.</p>
+<h2>4. Opérateurs et conversions</h2>
+<h2>4.1 Opérateurs arithmétiques</h2>
+<p>Les principaux opérateurs sont + (addition), - (soustraction), * (multiplication), / (division), % (reste d’une division) et ** (puissance).</p>
+<pre>const total = 12 + 8;
+const reste = 17 % 5;
+const carre = 4 ** 2;</pre>
+<h2>4.2 Comparaison</h2>
+<p>== compare avec conversion possible des types ; === compare la valeur et le type. Il est généralement recommandé d’utiliser ===. Les autres opérateurs sont !==, &gt;, &lt;, &gt;= et &lt;=.</p>
+<pre>console.log(5 === 5); // true
+console.log(5 === &quot;5&quot;); // false
+console.log(8 &gt;= 6); // true</pre>
+<h2>4.3 Opérateurs logiques</h2>
+<p>&amp;&amp; signifie ET ; || signifie OU ; ! signifie NON. Ils permettent de combiner des conditions.</p>
+<pre>const majeur = true;
+const inscrit = true;
+console.log(majeur &amp;&amp; inscrit);</pre>
+<h2>4.4 Convertir des valeurs</h2>
+<pre>const texte = &quot;42&quot;;
+const nombre = Number(texte);
+const entier = parseInt(&quot;27&quot;, 10);
+const decimal = parseFloat(&quot;3.5&quot;);
+const mot = String(100);</pre>
+<p>Une saisie provenant d’un champ HTML est généralement du texte. Il faut la convertir avant d’effectuer un calcul numérique et vérifier que le résultat est valide avec Number.isNaN().</p>
+<h2>5. Conditions et répétitions</h2>
+<h2>5.1 Condition if / else</h2>
+<pre>const note = 14;</pre>
+<pre>if (note &gt;= 10) {
+ console.log(&quot;Réussi&quot;);
+} else {
+ console.log(&quot;À améliorer&quot;);
+}</pre>
+<p>Le bloc if s’exécute si la condition est vraie. Le bloc else s’exécute dans le cas contraire. else if permet de tester plusieurs situations.</p>
+<h2>5.2 switch</h2>
+<pre>const jour = 2;</pre>
+<pre>switch (jour) {
+ case 1:
+   console.log(&quot;Lundi&quot;);
+   break;
+ case 2:
+   console.log(&quot;Mardi&quot;);
+   break;
+ default:
+   console.log(&quot;Autre jour&quot;);
+}</pre>
+<p>switch compare une expression à plusieurs valeurs. break évite de continuer dans les cas suivants. default représente le cas par défaut.</p>
+<h2>5.3 Boucle for</h2>
+<pre>for (let i = 1; i &lt;= 5; i++) {
+ console.log(&quot;Étape &quot; + i);
+}</pre>
+<p>La boucle for est pratique lorsque le nombre de répétitions est connu. L’initialisation crée le compteur, la condition détermine si la boucle continue et l’expression finale fait évoluer le compteur.</p>
+<h2>5.4 Boucle while</h2>
+<pre>let compteur = 1;</pre>
+<pre>while (compteur &lt;= 3) {
+ console.log(compteur);
+ compteur++;
+}</pre>
+<p>while répète un bloc tant que la condition est vraie. Il faut modifier la condition dans la boucle pour éviter une répétition infinie.</p>
+<h2>6. Fonctions et portée des variables</h2>
+<p>Une fonction regroupe des instructions que l’on peut réutiliser. Elle peut recevoir des paramètres et retourner un résultat.</p>
+<pre>function additionner(a, b) {
+ return a + b;
+}</pre>
+<pre>const resultat = additionner(4, 6);
+console.log(resultat);</pre>
+<h2>6.1 Fonction fléchée</h2>
+<pre>const doubler = (nombre) =&gt; {
+ return nombre * 2;
+};</pre>
+<pre>console.log(doubler(5));</pre>
+<p>Pour une fonction très courte, on peut écrire : const doubler = nombre =&gt; nombre * 2;.</p>
+<h2>6.2 Paramètres et retour</h2>
+<p>Les paramètres sont les valeurs reçues par la fonction. return renvoie un résultat et termine l’exécution de la fonction. Une fonction sans return renvoie undefined.</p>
+<h2>6.3 Portée</h2>
+<p>Une variable déclarée avec let ou const dans un bloc est limitée à ce bloc. Déclarer les variables au plus près de leur utilisation aide à éviter les confusions.</p>
+<h2>7. Tableaux et objets</h2>
+<h2>7.1 Tableaux</h2>
+<pre>const matieres = [&quot;Maths&quot;, &quot;Français&quot;, &quot;Informatique&quot;];
+console.log(matieres[0]); // Maths
+matieres.push(&quot;Anglais&quot;);
+console.log(matieres.length);</pre>
+<p>Un tableau conserve une collection ordonnée. Les positions commencent à zéro. push ajoute un élément à la fin ; length donne le nombre d’éléments.</p>
+<h2>7.2 Parcourir un tableau</h2>
+<pre>const notes = [12, 15, 10];</pre>
+<pre>for (const note of notes) {
+ console.log(note);
+}</pre>
+<pre>const doubles = notes.map(n =&gt; n * 2);</pre>
+<p>for...of parcourt les valeurs d’un tableau. map crée un nouveau tableau en transformant chaque élément.</p>
+<h2>7.3 Objets</h2>
+<pre>const eleve = {
+ prenom: &quot;Amina&quot;,
+ classe: &quot;4e scientifique&quot;,
+ actif: true
+};</pre>
+<pre>console.log(eleve.prenom);
+eleve.actif = false;</pre>
+<p>Un objet regroupe des propriétés sous forme de paires clé-valeur. On accède à une propriété avec objet.propriete ou objet[&quot;propriete&quot;].</p>
+<h2>8. DOM : modifier une page HTML</h2>
+<p>Le DOM (Document Object Model) est une représentation de la page HTML que JavaScript peut parcourir et modifier. Il permet de sélectionner des éléments, changer leur texte, modifier leurs classes et créer de nouveaux éléments.</p>
+<h2>8.1 Sélectionner un élément</h2>
+<pre>const titre = document.querySelector(&quot;h1&quot;);
+const bouton = document.getElementById(&quot;monBouton&quot;);</pre>
+<p>querySelector sélectionne le premier élément correspondant à un sélecteur CSS. getElementById recherche un élément par son identifiant.</p>
+<h2>8.2 Modifier le contenu et les classes</h2>
+<pre>titre.textContent = &quot;Bienvenue sur mon site&quot;;
+titre.classList.add(&quot;important&quot;);
+titre.classList.remove(&quot;ancien-style&quot;);
+titre.classList.toggle(&quot;actif&quot;);</pre>
+<p>textContent modifie le texte. classList permet d’ajouter, supprimer ou basculer des classes CSS. Pour afficher du texte provenant d’un utilisateur, privilégiez textContent plutôt que innerHTML afin d’éviter d’interpréter ce texte comme du code HTML.</p>
+<h2>8.3 Créer un élément</h2>
+<pre>const paragraphe = document.createElement(&quot;p&quot;);
+paragraphe.textContent = &quot;Un nouveau paragraphe.&quot;;
+document.body.appendChild(paragraphe);</pre>
+<p>createElement crée un élément ; appendChild l’ajoute à un autre élément.</p>
+<h2>9. Événements et formulaires</h2>
+<p>Un événement est une action ou un changement détecté par le navigateur : clic, saisie, envoi de formulaire, chargement de page ou pression d’une touche.</p>
+<h2>9.1 Écouter un clic</h2>
+<pre>const bouton = document.querySelector(&quot;#monBouton&quot;);</pre>
+<pre>bouton.addEventListener(&quot;click&quot;, () =&gt; {
+ alert(&quot;Vous avez cliqué !&quot;);
+});</pre>
+<p>addEventListener associe une fonction à un événement. Cette méthode est préférable à l’écriture de code JavaScript directement dans l’attribut HTML onclick.</p>
+<h2>9.2 Lire un champ de formulaire</h2>
+<pre>const formulaire = document.querySelector(&quot;#contact&quot;);
+const champNom = document.querySelector(&quot;#nom&quot;);</pre>
+<pre>formulaire.addEventListener(&quot;submit&quot;, (event) =&gt; {
+ event.preventDefault();
+ const nom = champNom.value.trim();</pre>
+<pre>if (nom === &quot;&quot;) {
+ alert(&quot;Veuillez saisir votre nom.&quot;);
+ return;
+}</pre>
+<pre>alert(&quot;Bonjour &quot; + nom);
+});</pre>
+<p>submit se produit lors de l’envoi du formulaire. preventDefault empêche le comportement normal du formulaire. trim supprime les espaces au début et à la fin. Cette validation dans le navigateur améliore l’expérience, mais elle ne remplace jamais une validation côté serveur.</p>
+<h2>10. Stockage local et données JSON</h2>
+<h2>10.1 localStorage</h2>
+<p>localStorage permet de conserver de petites données dans le navigateur, même après la fermeture de la page. Les valeurs sont stockées sous forme de chaînes de caractères.</p>
+<pre>localStorage.setItem(&quot;theme&quot;, &quot;sombre&quot;);
+const theme = localStorage.getItem(&quot;theme&quot;);
+localStorage.removeItem(&quot;theme&quot;);</pre>
+<p>Ne stockez pas de mots de passe, de données bancaires ou d’informations sensibles dans localStorage. Les scripts de la page peuvent y accéder.</p>
+<h2>10.2 JSON</h2>
+<p>JSON est un format textuel courant pour échanger des données. JSON.stringify transforme une valeur JavaScript en texte JSON ; JSON.parse transforme un texte JSON valide en valeur JavaScript.</p>
+<pre>const profil = { nom: &quot;Amina&quot;, niveau: 4 };
+const texte = JSON.stringify(profil);
+const copie = JSON.parse(texte);
+console.log(copie.nom);</pre>
+<h2>11. Asynchronisme et requêtes web</h2>
+<p>Certaines opérations prennent du temps : récupérer des données sur Internet, lire un fichier ou attendre une réponse. JavaScript utilise notamment les promesses et async/await pour gérer ces opérations sans bloquer inutilement l’interface.</p>
+<h2>11.1 Exemple avec fetch</h2>
+<pre>async function chargerDonnees() {
+ try {
+   const reponse = await fetch(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;);</pre>
+<pre>if (!reponse.ok) {
+ throw new Error(&quot;La requête a échoué&quot;);
+}</pre>
+<pre>const donnees = await reponse.json();
+console.log(donnees);
+} catch (erreur) {
+console.error(&quot;Erreur :&quot;, erreur);
+}
+}</pre>
+<pre>chargerDonnees();</pre>
+<p>fetch envoie une requête réseau et renvoie une promesse. await attend son résultat dans une fonction async. response.json lit le corps JSON. try/catch permet de traiter les erreurs. Une réponse HTTP d’erreur doit être vérifiée avec reponse.ok.</p>
+<p>Dans un vrai projet, vérifiez la fiabilité du service distant, la disponibilité de la connexion et les règles de partage de ressources (CORS). Ne mettez jamais une clé API secrète dans un script public côté navigateur.</p>
+<h2>12. Projet pratique : une liste de tâches</h2>
+<p>Objectif : créer une petite application qui permet d’ajouter des tâches, de les afficher et de les supprimer. Créez un dossier avec trois fichiers : index.html, style.css et script.js.</p>
+<h2>12.1 Fichier index.html</h2>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+ &lt;meta charset=&quot;UTF-8&quot;&gt;
+ &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+ &lt;title&gt;Ma liste de tâches&lt;/title&gt;
+ &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+ &lt;script src=&quot;script.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;main class=&quot;conteneur&quot;&gt;
+   &lt;h1&gt;Ma liste de tâches&lt;/h1&gt;
+   &lt;form id=&quot;formulaire&quot;&gt;
+     &lt;label for=&quot;tache&quot;&gt;Nouvelle tâche&lt;/label&gt;
+     &lt;input id=&quot;tache&quot; type=&quot;text&quot; required&gt;
+     &lt;button type=&quot;submit&quot;&gt;Ajouter&lt;/button&gt;
+   &lt;/form&gt;
+   &lt;ul id=&quot;liste&quot;&gt;&lt;/ul&gt;
+ &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h2>12.2 Fichier style.css</h2>
+<pre>.conteneur {
+ max-width: 600px;
+ width: 92%;
+ margin: 30px auto;</pre>
+<pre>padding: 20px;
+font-family: Arial, sans-serif;
+background: #f3f5f7;
+border-radius: 12px;
+}</pre>
+<pre>form {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+}</pre>
+<pre>input {
+ flex: 1;
+ min-width: 150px;
+ padding: 10px;
+}</pre>
+<pre>button {
+ padding: 10px 14px;
+ cursor: pointer;
+}</pre>
+<pre>li {
+ margin: 10px 0;
+ padding: 10px;
+ background: white;
+}</pre>
+<h2>12.3 Fichier script.js</h2>
+<pre>const formulaire = document.querySelector(&quot;#formulaire&quot;);
+const champ = document.querySelector(&quot;#tache&quot;);
+const liste = document.querySelector(&quot;#liste&quot;);</pre>
+<pre>formulaire.addEventListener(&quot;submit&quot;, (event) =&gt; {
+ event.preventDefault();</pre>
+<pre>const texte = champ.value.trim();
+if (texte === &quot;&quot;) return;</pre>
+<pre>const element = document.createElement(&quot;li&quot;);
+const contenu = document.createElement(&quot;span&quot;);
+const supprimer = document.createElement(&quot;button&quot;);</pre>
+<pre>contenu.textContent = texte;
+supprimer.textContent = &quot;Supprimer&quot;;
+supprimer.type = &quot;button&quot;;</pre>
+<pre>supprimer.addEventListener(&quot;click&quot;, () =&gt; {
+ element.remove();
+});</pre>
+<pre>element.append(contenu, &quot; &quot;, supprimer);
+liste.appendChild(element);</pre>
+<pre>champ.value = &quot;&quot;;
+champ.focus();
+});</pre>
+<p>Enregistrez les trois fichiers dans le même dossier, puis ouvrez index.html dans le navigateur. Saisissez une tâche et cliquez sur Ajouter. Le bouton Supprimer retire la tâche correspondante. Les tâches disparaissent au rechargement : l’enregistrement permanent n’est pas inclus dans cette première version.</p>
+<h2>12.4 Améliorations possibles</h2>
+<ul>
+<li>Ajouter une case permettant de marquer une tâche comme terminée.</li>
+<li>Enregistrer la liste dans localStorage.</li>
+<li>Afficher un message lorsque la liste est vide.</li>
+<li>Ajouter une date limite et un filtre des tâches.</li>
+</ul>
+<h2>13. Débogage, sécurité et bonnes pratiques</h2>
+<h2>13.1 Déboguer</h2>
+<ul>
+<li>Lire le message d’erreur dans la console du navigateur.</li>
+<li>Vérifier les noms des variables, les parenthèses, les accolades et les guillemets.</li>
+<li>Tester le code par petites étapes avec console.log.</li>
+<li>Vérifier que les éléments HTML existent avant de les sélectionner.</li>
+</ul>
+<h2>13.2 Sécurité</h2>
+<ul>
+<li>Ne jamais insérer une donnée utilisateur non fiable avec innerHTML sans traitement approprié.</li>
+<li>Ne jamais publier une clé secrète ou un mot de passe dans JavaScript envoyé au navigateur.</li>
+<li>Valider les données côté serveur lorsqu’elles sont envoyées à un service.</li>
+<li>Demander uniquement les informations nécessaires et expliquer leur utilisation.</li>
+</ul>
+<h2>13.3 Bonnes habitudes</h2>
+<ul>
+<li>Choisir des noms de variables explicites et cohérents.</li>
+<li>Découper le programme en petites fonctions.</li>
+<li>Indenter le code et ajouter des commentaires utiles.</li>
+<li>Tester les cas normaux, les champs vides et les erreurs.</li>
+<li>Séparer HTML, CSS et JavaScript dans des fichiers distincts pour les projets structurés.</li>
+</ul>
+<h2>14. Glossaire</h2>
+<ul>
+<li>JavaScript : Langage de programmation utilisé notamment pour rendre les pages web interactives.</li>
+<li>Variable : Nom associé à une valeur pouvant être utilisée dans un programme.</li>
+<li>Constante : Déclaration dont la liaison ne peut pas être réaffectée.</li>
+<li>Fonction : Bloc de code réutilisable qui peut recevoir des paramètres.</li>
+<li>Tableau : Collection ordonnée de valeurs.</li>
+<li>Objet : Ensemble de propriétés organisées par clés.</li>
+<li>DOM : Représentation de la page HTML manipulable par JavaScript.</li>
+<li>Événement : Action ou changement détecté par le navigateur.</li>
+<li>Écouteur : Fonction associée à un événement.</li>
+<li>JSON : Format textuel d’échange de données.</li>
+<li>API : Interface permettant à des programmes de communiquer.</li>
+<li>Asynchrone : Mode d’exécution permettant de gérer des opérations qui prennent du temps.</li>
+</ul>
+<h2>15. Exercices d’application</h2>
+<p>Exercice 1 : expliquez les rôles respectifs de HTML, CSS et JavaScript.</p>
+<p>Exercice 2 : quelle est la différence entre let et const ?</p>
+<p>Exercice 3 : écrivez une condition qui affiche « Admis » si une note est supérieure ou égale à 10, sinon « Non admis ».</p>
+<p>Exercice 4 : écrivez une fonction carre qui reçoit un nombre et retourne son carré.</p>
+<p>Exercice 5 : quel est le rôle de addEventListener ?</p>
+<p>Exercice 6 : quelle méthode permet de sélectionner le premier élément correspondant à un sélecteur CSS ?</p>
+<p>Exercice 7 : créez un bouton qui, lorsqu’on clique dessus, modifie le texte d’un paragraphe.</p>
+<p>Exercice 8 : pourquoi une validation JavaScript ne suffit-elle pas pour protéger les données d’un formulaire ?</p>
+<h2>16. Corrigés</h2>
+<p>1. HTML structure le contenu, CSS règle l’apparence et JavaScript ajoute les comportements interactifs.</p>
+<h2>2. let permet de réaffecter la variable ; const interdit de réaffecter la liaison.</h2>
+<h2>3. if (note &gt;= 10) { console.log(&quot;Admis&quot;); } else { console.log(&quot;Non admis&quot;); }</h2>
+<h2>4. function carre(n) { return n * n; }</h2>
+<h2>5. Il associe une fonction à un événement, par exemple un clic.</h2>
+<h2>6. document.querySelector().</h2>
+<p>7. Sélectionner le bouton et le paragraphe, puis ajouter un écouteur click qui affecte un nouveau texte à la propriété textContent du paragraphe.</p>
+<p>8. Le code côté navigateur peut être modifié ou contourné. Les données doivent aussi être vérifiées et protégées côté serveur.</p>
+<h2>17. Évaluation finale</h2>
+<ul>
+<li>1. Que signifie DOM ?</li>
+<li>2. Quelle instruction affiche un message dans la console ?</li>
+<li>3. Quel opérateur compare strictement valeur et type ?</li>
+<li>4. Quel mot-clé permet de déclarer une fonction asynchrone ?</li>
+<li>5. Quelle méthode ajoute un écouteur d’événement ?</li>
+<li>6. Quelle méthode ajoute une valeur dans localStorage ?</li>
+<li>7. Quelle méthode transforme un objet en texte JSON ?</li>
+<li>8. Pourquoi faut-il vérifier reponse.ok après fetch ?</li>
+<li>9. Pourquoi utiliser textContent pour afficher un texte saisi ?</li>
+<li>10. Où faut-il protéger une donnée envoyée à un serveur ?</li>
+</ul>
+<h2>Réponses attendues</h2>
+<p>1. Document Object Model. 2. console.log(). 3. ===. 4. async. 5. addEventListener(). 6. setItem(). 7. JSON.stringify(). 8. Parce qu’une réponse HTTP d’erreur ne provoque pas nécessairement le rejet de la promesse fetch. 9. Pour afficher le texte sans l’interpréter comme du HTML. 10. La validation et la protection doivent être effectuées côté serveur, en plus des contrôles côté navigateur.</p>
+<h2>Conclusion</h2>
+<p>JavaScript permet de transformer une page statique en interface interactive. Pour progresser, il faut pratiquer les variables, conditions, fonctions, tableaux, DOM et événements, puis apprendre à gérer les données et les requêtes réseau. Commencez par de petits projets, testez chaque fonctionnalité et améliorez progressivement votre code.</p>
+<p>Prochain cours : N° 13 — Bases de données et SQL.</p>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-apprendre-a-coder">Apprendre à coder : guide pour débutants</a><a class="carte" href="/lire-intelligence-artificielle">Bien utiliser l’intelligence artificielle et le prompt engineering</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apprendre à programmer en Java – Congo Hub</title>
+<meta name="description" content="Les 4 Piliers de la Programmation Orientée Objet Encapsulation : Protéger les attributs avec private et contrôler leur accès via des méthodes publiques">
+<link rel="canonical" href="https://congohub.pages.dev/lire-java">
+<meta property="og:title" content="Apprendre à programmer en Java">
+<meta property="og:description" content="Les 4 Piliers de la Programmation Orientée Objet Encapsulation : Protéger les attributs avec private et contrôler leur accès via des méthodes publiques">
+<meta property="og:url" content="https://congohub.pages.dev/lire-java">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Apprendre à programmer en Java</h1>
+<article>
+<p>SUPPORT DE FORMATION · DÉVELOPPEMENT LOGICIEL</p>
+<h2>Apprendre à Programmer en Java</h2>
+<h3>Des fondamentaux de la syntaxe à la Programmation Orientée Objet</h3>
+<h2>1. Introduction et Architecture de Java</h2>
+<h3>Java est un langage de programmation généraliste, fortement typé et orienté objet. Sa conception repose sur le principe « Write Once, Run Anywhere » (écrire une fois, exécuter partout) : le code source n&#x27;est pas compilé directement en langage machine, mais en un code intermédiaire universel appelé bytecode.</h3>
+<h3>Pour développer et exécuter des programmes Java, trois composants essentiels interviennent dans l&#x27;écosystème :</h3>
+<h3>JVM (Java Virtual Machine) : La machine virtuelle qui interprète ou compile à la volée le bytecode pour le système d&#x27;exploitation hôte (Windows, Linux, macOS). JRE (Java Runtime Environment) : L&#x27;environnement d&#x27;exécution contenant la JVM ainsi que les bibliothèques standards nécessaires pour lancer une application Java. JDK (Java Development Kit) : Le kit complet destiné aux développeurs, incluant le JRE, le compilateur ( javac ) et des outils de débogage.</h3>
+<h2>2. Structure d&#x27;un Premier Programme</h2>
+<h3>En Java, tout code exécutable doit obligatoirement résider à l&#x27;intérieur d&#x27;une classe. Le nom du fichier source doit correspondre exactement au nom de la classe publique qu&#x27;il contient, suivi de l&#x27;extension .java (par exemple Bonjour.java).</h3>
+<pre>public class Bonjour {
+    // Point d&#x27;entrée obligatoire de l&#x27;application
+    public static void main(String[] args) {
+        System.out.println(&quot;Bienvenue dans le cours Java !&quot;);
+    }
+}</pre>
+<h3>La méthode main constitue le point de départ de l&#x27;exécution. Les instructions se terminent systématiquement par un point-virgule (; ) et les blocs de code sont délimités par des accolades ( {</h3>
+<pre>} ).</pre>
+<h2>3. Variables et Types de Données Primitifs</h2>
+<h3>Java est un langage à typage statique : chaque variable doit être déclarée avec son type avant d&#x27;être utilisée. Les huit types primitifs permettent de stocker des valeurs simples directement en mémoire.</h3>
+<div class="defile"><table><tr><th>Type</th><th>Catégorie</th><th>Taille</th><th>Exemple de déclaration</th></tr><tr><td>byte</td><td>Entier très court</td><td>8 bits</td><td>byte niveau = 12;</td></tr><tr><td>short</td><td>Entier court</td><td>16 bits</td><td>short annee = 2026;</td></tr><tr><td>int</td><td>Entier standard (par défaut)</td><td>32 bits</td><td>int population = 150000;</td></tr><tr><td>long</td><td>Entier long</td><td>64 bits</td><td>long distance = 384400000L;</td></tr><tr><td>float</td><td>Nombre décimal simple</td><td>32 bits</td><td>float taux = 19.6f;</td></tr><tr><td>double</td><td>Nombre décimal double précision</td><td>64 bits</td><td>double prix = 49.99;</td></tr><tr><td>char</td><td>Caractère unique Unicode</td><td>16 bits</td><td>char initiale = &#x27;J&#x27;;</td></tr><tr><td>boolean</td><td>Valeur logique (vrai ou faux)</td><td>1 bit</td><td>boolean estActif = true;</td></tr></table></div>
+<h3>Pour manipuler du texte, Java fournit la classe String (type référence), qui s&#x27;écrit avec une majuscule et utilise des guillemets doubles : String nom = &quot;Alice&quot;; . Le mot-clé final permet quant à lui de déclarer une constante dont la valeur ne pourra plus être modifiée.</h3>
+<h2>4. Opérateurs et Structures de Contrôle</h2>
+<h3>Les opérateurs arithmétiques classiques ( + , - , * , / , % pour le reste de la division entière) s&#x27;associent aux opérateurs de comparaison ( == , != , &lt; , &gt; , &lt;= , &gt;= ) et logiques (&amp;&amp; pour ET, || pour OU, ! pour NON).</h3>
+<h3>4.1 Structures conditionnelles</h3>
+<h3>Les instructions if / else if / else permettent d&#x27;orienter l&#x27;exécution selon le résultat d&#x27;une expression booléenne.</h3>
+<pre>int note = 15;</pre>
+<pre>if (note &gt;= 16) {
+    System.out.println(&quot;Mention Très Bien&quot;);
+} else if (note &gt;= 10) {
+    System.out.println(&quot;Admis&quot;);
+} else {
+    System.out.println(&quot;Ajourné&quot;);
+}</pre>
+<h3>4.2 Boucles itératives</h3>
+<h3>Les boucles permettent de répéter un bloc d&#x27;instructions tant qu&#x27;une condition reste vraie :</h3>
+<h3>Boucle for : Idéale lorsque le nombre d&#x27;itérations est connu à l&#x27;avance (initialisation ; condition ; incrémentation). Boucle while : Répète le bloc tant que la condition testée au début est vraie. Boucle do-while : Exécute le bloc au moins une fois avant de vérifier la condition à la fin.</h3>
+<pre>for (int i = 1; i &lt;= 5; i++) {
+    System.out.println(&quot;Itération numéro : &quot; + i);
+}</pre>
+<h2>5. Tableaux et Collections de Base</h2>
+<h3>Un tableau (array) est une structure de taille fixe regroupant des éléments d&#x27;un même type, accessibles par un indice commençant toujours à zéro ( 0 ).</h3>
+<pre>int[] scores = {12, 18, 15, 9};
+System.out.println(&quot;Premier score : &quot; + scores[0]);
+System.out.println(&quot;Nombre d&#x27;éléments : &quot; + scores.length);</pre>
+<pre>// Parcours simplifié avec la boucle for-each
+for (int score : scores) {
+    System.out.println(score);
+}</pre>
+<h3>Lorsque le nombre d&#x27;éléments doit évoluer dynamiquement, on privilégie la classe ArrayList du package java.util , qui offre des méthodes pratiques comme add() , get() , remove() et</h3>
+<pre>size() .</pre>
+<h2>5.2 Collections, Génériques et Interfaces Essentielles</h2>
+<h3>Les génériques (&lt;Type&gt; ) permettent de paramétrer une collection ou une classe avec un type précis, garantissant la sécurité du typage à la compilation et évitant les conversions manuelles (casts) risquées.</h3>
+<pre>import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;</pre>
+<pre>public class DemoCollections {
+    public static void main(String[] args) {
+        // Liste ordonnée acceptant les doublons
+        List&lt;String&gt; langages = new ArrayList&lt;&gt;();
+        langages.add(&quot;Java&quot;);
+        langages.add(&quot;Python&quot;);
+        langages.add(&quot;Java&quot;);</pre>
+<pre>// Ensemble sans doublons
+Set&lt;String&gt; uniques = new HashSet&lt;&gt;(langages);</pre>
+<pre>// Association clé -&gt; valeur
+Map&lt;String, Integer&gt; ages = new HashMap&lt;&gt;();
+ages.put(&quot;Alice&quot;, 24);
+ages.put(&quot;Bob&quot;, 29);</pre>
+<pre>System.out.println(&quot;Uniques : &quot; + uniques.size() + &quot; | Âge Alice : &quot; +
+ages.get(&quot;Alice&quot;));
+}
+}</pre>
+<div class="defile"><table><tr><th></th><th>Interface</th><th></th><th></th><th>Implémentation courante</th><th>Comportement principal</th></tr><tr><td></td><td>List&lt;E&gt;</td><td></td><td></td><td>ArrayList&lt;E&gt;, LinkedList&lt;E&gt;</td><td>Séquence indexée, conserve l&#x27;ordre d&#x27;insertion, autorise les doublons.</td></tr><tr><td></td><td>Set&lt;E&gt;</td><td></td><td></td><td>HashSet&lt;E&gt; , TreeSet&lt;E&gt;</td><td>Interdit les doublons selon equals() et hashCode() .</td></tr><tr><td></td><td>Map&lt;K,</td><td></td><td></td><td>HashMap&lt;K, V&gt; , TreeMap&lt;K, V&gt;</td><td>Associe chaque clé unique à une valeur.</td></tr><tr><td></td><td>V&gt;</td><td></td><td></td><td>V&gt;</td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div>
+<pre>ArrayList&lt;E&gt;
+LinkedList&lt;E&gt;</pre>
+<div class="defile"><table><tr><th>TreeMap&lt;K,</th><th></th></tr></table></div>
+<h2>6. Programmation Orientée Objet (POO)</h2>
+<h3>La POO consiste à modéliser un logiciel sous forme d&#x27;entités autonomes appelées objets. Une classe représente le plan de fabrication (le modèle), tandis qu&#x27;un objet est une instance concrète créée à partir de cette classe.</h3>
+<h3>6.1 Classes, Attributs, Constructeurs et Méthodes</h3>
+<h3>Une classe regroupe des données (les attributs) et des comportements (les méthodes). Le constructeur est une méthode spéciale portant le même nom que la classe, appelée automatiquement lors de l&#x27;instanciation avec le mot-clé new .</h3>
+<pre>public class CompteBancaire {
+    // Attributs privés (Encapsulation)
+    private String titulaire;
+    private double solde;</pre>
+<pre>// Constructeur
+public CompteBancaire(String titulaire, double soldeInitial) {
+    this.titulaire = titulaire;
+    this.solde = soldeInitial;
+}</pre>
+<pre>// Méthode d&#x27;action
+public void deposer(double montant) {
+    if (montant &gt; 0) {
+        this.solde += montant;
+    }
+}</pre>
+<pre>// Accesseur (Getter)
+public double getSolde() {
+    return this.solde;
+}
+}</pre>
+<p>Les 4 Piliers de la Programmation Orientée Objet Encapsulation : Protéger les attributs avec private et contrôler leur accès via des méthodes publiques (getters/setters). Héritage : Permettre à une sous-classe de réutiliser les propriétés d&#x27;une classe mère via le mot-clé</p>
+<pre>extends .</pre>
+<p>Polymorphisme : Capacité d&#x27;un objet à prendre plusieurs formes, notamment en redéfinissant ( @Override ) une méthode héritée. Abstraction : Masquer la complexité interne à l&#x27;aide de classes abstraites ( abstract ) ou d&#x27;interfaces ( interface ).</p>
+<h3>6.2 Héritage et Polymorphisme en pratique</h3>
+<h3>L&#x27;héritage évite la duplication de code en factorisant les comportements communs dans une classe parente. Le mot-clé super permet d&#x27;appeler le constructeur ou une méthode de la classe mère.</h3>
+<pre>public class CompteEpargne extends CompteBancaire {
+    private double tauxInteret;</pre>
+<pre>public CompteEpargne(String titulaire, double solde, double taux) {
+    super(titulaire, solde);
+    this.tauxInteret = taux;
+}</pre>
+<pre>public void appliquerInterets() {
+    double interets = getSolde() * this.tauxInteret;
+    deposer(interets);
+}
+}</pre>
+<pre>6.3 Classes Abstraites et Interfaces</pre>
+<pre>Une classe abstraite ( abstract class ) ne peut pas être instanciée directement et
+peut contenir des méthodes concrètes ainsi que des méthodes abstraites (sans
+corps) à implémenter dans les sous-classes. Une interface ( interface ) définit un
+contrat de comportements qu&#x27;une classe adopte via le mot-clé implements ,
+permettant d&#x27;implémenter plusieurs interfaces.
+  public interface Exportable {
+      String exporterCsv();
+  }</pre>
+<pre>public abstract class Forme {
+    public abstract double calculerAire();
+}</pre>
+<pre>public class Rectangle extends Forme implements Exportable {
+    private double largeur;
+    private double hauteur;</pre>
+<pre>public Rectangle(double largeur, double hauteur) {
+    this.largeur = largeur;
+    this.hauteur = hauteur;
+}</pre>
+<pre>@Override
+public double calculerAire() {
+    return largeur * hauteur;
+}</pre>
+<pre>@Override
+public String exporterCsv() {
+    return largeur + &quot;;&quot; + hauteur + &quot;;&quot; + calculerAire();
+}
+}
+7. Gestion des Exceptions
+Une exception est une erreur survenant pendant l&#x27;exécution d&#x27;un programme
+(division par zéro, fichier introuvable, indice hors limites). Pour éviter l&#x27;arrêt
+brutal de l&#x27;application, Java utilise le mécanisme try / catch / finally .
+try {
+int resultat = 10 / 0;
+System.out.println(resultat);
+} catch (ArithmeticException e) {
+System.out.println(&quot;Erreur mathématique : division par zéro
+impossible.&quot;);
+} finally {
+System.out.println(&quot;Ce bloc s&#x27;exécute systématiquement.&quot;);
+}</pre>
+<pre>Les exceptions dites vérifiées (checked exceptions), comme celles liées aux
+fichiers, obligent à les traiter avec try / catch ou à les déclarer dans la
+signature de la méthode avec throws . La structure try-with-resources ferme
+automatiquement les ressources ouvrables (fichiers, flux) à la fin du bloc.
+7.2 Entrées / Sorties et Lecture de Fichiers
+Pour lire les saisies clavier, la classe Scanner ( java.util.Scanner ) est
+pratique en initiation. Pour manipuler des fichiers texte de manière fiable, les
+classes Path , Files et BufferedReader (packages java.nio.file et java.io )
+sont recommandées.
+  import java.io.BufferedReader;
+  import java.io.IOException;
+  import java.nio.charset.StandardCharsets;
+  import java.nio.file.Files;
+  import java.nio.file.Path;
+  import java.util.List;</pre>
+<pre>public class GestionFichiers {
+    public static void main(String[] args) {
+        Path chemin = Path.of(&quot;notes.txt&quot;);
+        try {
+            // Écriture d&#x27;une liste de lignes
+            Files.write(chemin, List.of(&quot;Ligne 1 : Bases Java&quot;, &quot;Ligne 2 :
+POO et Collections&quot;), StandardCharsets.UTF_8);</pre>
+<pre>// Lecture ligne par ligne avec fermeture automatique
+try (BufferedReader lecteur = Files.newBufferedReader(chemin,
+StandardCharsets.UTF_8)) {
+    String ligne;
+    while ((ligne = lecteur.readLine()) != null) {
+        System.out.println(ligne);
+    }
+}
+} catch (IOException e) {
+System.out.println(&quot;Erreur d&#x27;entrée/sortie : &quot; + e.getMessage());
+}
+}
+}
+8. Méthodologie et Bonnes Pratiques
+Pour écrire un code Java lisible, maintenable et conforme aux standards
+professionnels, respectez systématiquement les conventions suivantes :</pre>
+<pre>Conventions de nommage : Utilisez le PascalCase pour les noms de classes (ex.
+               , le camelCase pour les variables et méthodes (ex.</pre>
+<pre>GestionClient
+calculerTotal
+TAUX_TVA</pre>
+<pre>, et les MAJUSCULES_AVEC_UNDERSCORE pour les constantes (ex.</pre>
+<pre>Responsabilité unique : Chaque classe et chaque méthode doit accomplir une
+tâche précise et bien délimitée.
+Comparaison d&#x27;objets : Utilisez toujours la méthode .equals() pour comparer le
+contenu de deux chaînes de caractères ( String ) ou de deux objets, et réservez
+== aux types primitifs.
+9. Exercices Pratiques et Corrigés
+Pratiquez ces trois exercices progressifs pour consolider vos acquis sur les
+conditions, les collections et la modélisation orientée objet.
+Exercice 1 : Analyse d&#x27;une liste de nombres
+Énoncé : À partir d&#x27;une liste d&#x27;entiers, calculez la moyenne des valeurs positives
+et affichez combien d&#x27;éléments sont strictement supérieurs à 10.
+List&lt;Integer&gt; valeurs = List.of(4, 15, -2, 22, 8, 11);
+int sommePositifs = 0;
+int compteurPositifs = 0;
+int superieursADix = 0;</pre>
+<pre>for (int v : valeurs) {
+    if (v &gt; 0) {
+        sommePositifs += v;
+        compteurPositifs++;
+    }
+    if (v &gt; 10) {
+        superieursADix++;
+    }
+}
+double moyenne = compteurPositifs &gt; 0 ? (double) sommePositifs /
+compteurPositifs : 0.0;
+System.out.println(&quot;Moyenne positifs : &quot; + moyenne + &quot; | &gt; 10 : &quot; +
+superieursADix);
+Exercice 2 : Compteur d&#x27;occurrences avec une Map
+Énoncé : Comptez le nombre d&#x27;apparitions de chaque mot dans un tableau de chaînes
+de caractères.
+String[] mots = {&quot;java&quot;, &quot;code&quot;, &quot;java&quot;, &quot;objet&quot;, &quot;code&quot;, &quot;java&quot;};
+Map&lt;String, Integer&gt; frequences = new HashMap&lt;&gt;();</pre>
+<pre>for (String mot : mots) {
+    frequences.put(mot, frequences.getOrDefault(mot, 0) + 1);
+}
+System.out.println(frequences);
+Exercice 3 : Modélisation d&#x27;un catalogue de tâches
+Énoncé : Créez une classe Tache possédant un t</pre>
+<div class="defile"><table><tr><th></th><th>terminee</th></tr><tr><td>marquerTerminee()</td><td></td></tr></table></div>
+<pre>(booléen), avec un constructeur et une méthode</pre>
+<pre>public class Tache {
+    private final String titre;
+    private boolean terminee;</pre>
+<pre>public Tache(String titre) {
+    this.titre = titre;
+    this.terminee = false;
+}</pre>
+<pre>public void marquerTerminee() {
+    this.terminee = true;
+}</pre>
+<pre>public String getTitre() {
+    return titre;
+}</pre>
+<pre>public boolean isTerminee() {
+    return terminee;
+}
+}</pre>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-ordinateur">Apprendre à utiliser l’ordinateur</a><a class="carte" href="/lire-anglais">Cours approfondi d’anglais</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

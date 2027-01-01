@@ -365,4 +365,178 @@ const BANQUE = [
 {"id": "DM-254", "c": "Culture générale", "s": "", "q": "Combien de minutes compte une journée de 24 heures ?", "a": ["1 200", "1 440", "1 600", "1 800"], "r": 1, "x": "24 × 60 = 1 440 minutes.", "n": 1},
 {"id": "DM-255", "c": "Culture générale", "s": "", "q": "Quel est l'élément chimique de numéro atomique 1 ?", "a": ["L'hélium", "L'hydrogène", "Le carbone", "L'oxygène"], "r": 1, "x": "L'hydrogène (H) est l'élément le plus léger de l'univers.", "n": 1},
 {"id": "DM-256", "c": "Culture générale", "s": "", "q": "Quel peintre espagnol a réalisé 'Guernica' ?", "a": ["Salvador Dalí", "Pablo Picasso", "Joan Miró", "Francisco de Goya"], "r": 1, "x": "Pablo Picasso a peint 'Guernica' en 1937.", "n": 1},
-{"id": "DM-257", "c": "Culture générale", "s": "", "q": "Quelle planè
+{"id": "DM-257", "c": "Culture générale", "s": "", "q": "Quelle planète est surnommée la 'planète rouge' ?", "a": ["Vénus", "Mars", "Jupiter", "Saturne"], "r": 1, "x": "L'oxyde de fer à sa surface donne à Mars sa teinte rougeâtre.", "n": 1},
+{"id": "DM-258", "c": "Culture générale", "s": "", "q": "Quel est le nom de la galaxie dans laquelle se trouve le Système solaire ?", "a": ["Andromède", "La Voie lactée", "Triangulum", "Sombrero"], "r": 1, "x": "Notre Système solaire appartient à la Voie lactée.", "n": 1},
+{"id": "DM-259", "c": "Culture générale", "s": "", "q": "Combien de langues officielles compte l'ONU ?", "a": ["4", "6", "8", "10"], "r": 1, "x": "Arabe, chinois, anglais, français, russe et espagnol.", "n": 2},
+{"id": "DM-260", "c": "Culture générale", "s": "", "q": "Quel compositeur allemand est l'auteur de la 'Neuvième Symphonie' ('Ode à la joie') ?", "a": ["Johann Sebastian Bach", "Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Richard Wagner"], "r": 1, "x": "Beethoven a achevé sa 9e Symphonie en 1824.", "n": 1}
+];
+const GAINS = [100, 500, 1000, 5000, 10000, 50000, 1000000];
+const CLE = 'congohub_quiz_partie_v3';
+const $ = id => document.getElementById('jm-' + id);
+const fmt = n => n.toLocaleString('fr-FR') + ' points';
+const stock = {
+  lire() { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } },
+  ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {} },
+  effacer() { try { localStorage.removeItem(CLE); } catch (e) {} }
+};
+let S = null, verrou = false, minuterie = null;
+
+function melange(t) {
+  for (let i = t.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [t[i], t[j]] = [t[j], t[i]]; }
+  return t;
+}
+function tirer() {
+  const utilises = new Set(), liste = [];
+  for (let k = 0; k < 7; k++) {
+    const niveau = k < 4 ? 1 : 2;
+    let pool = BANQUE.map((_, i) => i).filter(i => !utilises.has(i) && BANQUE[i].n === niveau);
+    if (!pool.length) pool = BANQUE.map((_, i) => i).filter(i => !utilises.has(i));
+    const i = pool[Math.random() * pool.length | 0];
+    utilises.add(i);
+    liste.push({ i, p: melange([0, 1, 2, 3]) });
+  }
+  return liste;
+}
+function voir(id) {
+  app.querySelectorAll('.ecran').forEach(s => s.classList.toggle('actif', s.id === 'jm-' + id));
+  app.scrollTop = 0;
+}
+/* ----- récompense : un seul fichier par victoire ----- */
+const CADEAU = 'congohub_quiz_cadeau';
+let cadeauMemoire = null;
+function lireCadeau() { try { return JSON.parse(localStorage.getItem(CADEAU)) || cadeauMemoire; } catch (e) { return cadeauMemoire; } }
+function garderCadeau(c) { cadeauMemoire = c; try { localStorage.setItem(CADEAU, JSON.stringify(c)); } catch (e) {} }
+async function cadeau() {
+  voir('fin');
+  const c = lireCadeau(), choix = $('choix'), lien = $('lien'), prendre = $('prendre');
+  if (!c) return accueil();
+  choix.hidden = prendre.hidden = !!c.fichier;
+  lien.hidden = !c.fichier;
+  if (c.fichier) {
+    $('finTexte').textContent = 'Ton fichier : ' + c.titre;
+    lien.href = c.fichier; lien.setAttribute('download', c.fichier.split('/').pop());
+    return;
+  }
+  $('finTexte').textContent = 'Choisis un seul fichier. Attention, le choix est définitif.';
+  choix.innerHTML = ''; prendre.disabled = true;
+  try {
+    const liste = await (await fetch('data/cours.json', { cache: 'no-store' })).json();
+    liste.filter(d => d.titre && d.fichier).forEach(d => {
+      const o = document.createElement('option'); o.value = d.fichier; o.textContent = d.titre; choix.append(o);
+    });
+    prendre.disabled = false;
+  } catch (e) { $('finTexte').textContent = 'La liste des fichiers ne se charge pas. Reviens avec « Mon fichier gagné ».'; }
+}
+function prendre() {
+  const c = lireCadeau(), o = $('choix').selectedOptions[0];
+  if (!c || c.fichier || !o) return;
+  garderCadeau({ fichier: o.value, titre: o.textContent });
+  cadeau();
+}
+
+/* ----- partie ----- */
+function accueil() {
+  clearTimeout(minuterie); verrou = false;
+  $('btnReprendre').hidden = !stock.lire();
+  $('btnCadeau').hidden = !lireCadeau();
+  voir('accueil');
+}
+function lancer() {
+  clearTimeout(minuterie); verrou = false;
+  $('pop').hidden = true;
+  voir('jeu'); afficher();
+}
+function nouvellePartie() {
+  S = { i: 0, g: 0, m: [], q: tirer(), j5: false, jc: false };
+  stock.ecrire(S); lancer();
+}
+function reprendre() {
+  const s = stock.lire();
+  if (!s) return accueil();
+  S = s; lancer();
+}
+function afficher() {
+  const b = BANQUE[S.q[S.i].i];
+  $('meta').textContent = b.c.toUpperCase() + (b.s ? ' · ' + b.s.toUpperCase() : '');
+  $('question').textContent = b.q;
+  const box = $('reponses');
+  box.innerHTML = '';
+  S.q[S.i].p.forEach((orig, k) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rep';
+    btn.dataset.o = orig;
+    const l = document.createElement('span'); l.className = 'l'; l.textContent = 'ABCD'[k];
+    const t = document.createElement('span'); t.textContent = b.a[orig];
+    btn.append(l, t);
+    btn.disabled = S.m.includes(orig);
+    if (btn.disabled) btn.classList.add('rate');
+    btn.onclick = () => repondre(btn);
+    box.append(btn);
+  });
+  majAffichage();
+}
+function majAffichage() {
+  $('progres').textContent = 'Question ' + Math.min(S.i + 1, 7) + ' / 7';
+  $('gain').textContent = '⭐ ' + S.i;
+  $('barre').style.width = (S.i / 7 * 100) + '%';
+  $('moitie').disabled = S.j5;
+  $('changer').disabled = S.jc;
+}
+function moitie() {
+  if (verrou || S.j5) return;
+  const b = BANQUE[S.q[S.i].i];
+  S.m = [0, 1, 2, 3].filter(n => n !== b.r).sort(() => Math.random() - .5).slice(0, 2);
+  S.j5 = true; stock.ecrire(S); afficher();
+}
+function changer() {
+  if (verrou || S.jc) return;
+  const pris = S.q.map(x => x.i);
+  const neuve = tirer().find(x => !pris.includes(x.i));
+  if (!neuve) return;
+  S.q[S.i] = neuve; S.m = []; S.jc = true; stock.ecrire(S); afficher();
+}
+function repondre(btn) {
+  if (verrou || btn.disabled) return;
+  const b = BANQUE[S.q[S.i].i];
+  verrou = true;
+  app.querySelectorAll('.rep').forEach(x => x.disabled = true);
+  if (+btn.dataset.o === b.r) {
+    btn.classList.add('ok');
+    S.i++; S.m = [];
+    if (S.i >= 7) { stock.effacer(); garderCadeau({}); }
+    else stock.ecrire(S);
+    majAffichage();
+    $('popExpl').textContent = b.x;
+    $('pop').hidden = false;
+    minuterie = setTimeout(() => {
+      $('pop').hidden = true; verrou = false;
+      if (S.i >= 7) return cadeau();
+      afficher();
+    }, 2200);
+  } else {
+    btn.classList.add('ko');
+    stock.effacer();
+    $('overScore').textContent = S.i + ' bonne(s) réponse(s) sur 7';
+    minuterie = setTimeout(() => { verrou = false; voir('over'); }, 1200);
+  }
+}
+function ouvrir() {
+  app.hidden = false;
+  document.body.style.overflow = 'hidden';
+  accueil();
+}
+function quitter() {
+  clearTimeout(minuterie); verrou = false;
+  app.hidden = true;
+  document.body.style.overflow = '';
+}
+const actions = { nouvelle: nouvellePartie, reprendre, accueil, quitter, manuel: () => voir('manuel'), cadeau, prendre, moitie, changer,
+  partager: () => window.CongoPartager('J’ai fait ' + S.i + '/7 au CongoHub Quiz. Tu fais mieux ?', location.origin + '/#quiz'),
+  partagerVictoire: () => window.CongoPartager('J’ai réussi les 7 questions du CongoHub Quiz !', location.origin + '/#quiz') };
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-jm]');
+  if (b) actions[b.dataset.jm]();
+});
+window.CongoJeu = { ouvrir };
+})();

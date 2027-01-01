@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Développement web : HTML et CSS – Congo Hub</title>
+<meta name="description" content="Niveau : Initiation à intermédiaire Public : Élèves, débutants et autodidactes Objectif : créer une première page web structurée, lisible et adaptée au">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-11">
+<meta property="og:title" content="Développement web : HTML et CSS">
+<meta property="og:description" content="Niveau : Initiation à intermédiaire Public : Élèves, débutants et autodidactes Objectif : créer une première page web structurée, lisible et adaptée au">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-11">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Développement web : HTML et CSS</h1>
+<article>
+<h2>COURS D’INFORMATIQUE — N° 11</h2>
+<h2>DÉVELOPPEMENT WEB HTML ET CSS</h2>
+<h2>Apprendre à construire et à mettre en forme des pages web</h2>
+<p>Niveau : Initiation à intermédiaire Public : Élèves, débutants et autodidactes Objectif : créer une première page web structurée, lisible et adaptée au téléphone.</p>
+<p>Support pédagogique — Cours théorique, exemples, travaux pratiques et exercices corrigés</p>
+<h2>Objectifs pédagogiques</h2>
+<p>À la fin de ce cours, l’apprenant doit pouvoir expliquer le fonctionnement général d’une page web, distinguer HTML de CSS, écrire un document HTML valide, organiser son contenu avec des balises sémantiques, appliquer des styles CSS et créer une page qui s’adapte aux petits et grands écrans.</p>
+<h2>Plan du cours</h2>
+<ul>
+<li>1. Comprendre le développement web</li>
+<li>2. HTML : structure et contenu</li>
+<li>3. Les principales balises HTML</li>
+<li>4. Formulaires et accessibilité</li>
+<li>5. CSS : présentation et mise en forme</li>
+<li>6. Le modèle de boîte et la disposition</li>
+<li>7. Le responsive design</li>
+<li>8. Projet pratique : une page de présentation</li>
+<li>9. Bonnes pratiques, glossaire et exercices</li>
+</ul>
+<h2>1. Comprendre le développement web</h2>
+<p>Le développement web consiste à créer des pages et des applications accessibles avec un navigateur, comme Chrome, Firefox ou Edge. Un site web peut contenir du texte, des images, des vidéos, des formulaires et des fonctions interactives.</p>
+<h3>1.1 Les trois technologies souvent rencontrées</h3>
+<ul>
+<li>HTML (HyperText Markup Language) : décrit la structure et le sens du contenu. Il indique par exemple quel texte est un titre, un paragraphe ou un lien.</li>
+<li>CSS (Cascading Style Sheets) : contrôle l’apparence : couleurs, tailles, espacements, alignement et adaptation aux écrans.</li>
+<li>JavaScript : ajoute des comportements interactifs, comme ouvrir un menu ou vérifier un formulaire.</li>
+</ul>
+<p>Analogie : HTML construit les pièces d’une maison, CSS organise leur apparence et JavaScript permet à certains éléments de réagir aux actions des occupants.</p>
+<h3>1.2 Comment une page arrive dans le navigateur</h3>
+<p>L’utilisateur saisit une adresse ou clique sur un lien. Le navigateur demande les ressources au serveur web. Le serveur renvoie notamment le fichier HTML, les feuilles CSS, les images et parfois des scripts. Le navigateur interprète ces fichiers et affiche la page. Un site simple peut être constitué de fichiers statiques, sans base de données.</p>
+<h3>1.3 Outils nécessaires</h3>
+<ul>
+<li>Un éditeur de texte ou de code : Visual Studio Code sur ordinateur, ou un éditeur de code adapté sur Android.</li>
+<li>Un navigateur web récent pour ouvrir et tester les pages.</li>
+<li>Un dossier de projet contenant les fichiers HTML, CSS et les images.</li>
+<li>Une connexion Internet est utile pour apprendre et consulter la documentation, mais une page locale simple peut être créée hors connexion.</li>
+</ul>
+<h2>2. HTML : structure et contenu</h2>
+<p>HTML est un langage de balisage. Il utilise des balises écrites entre chevrons. La plupart des éléments possèdent une balise ouvrante et une balise fermante. Le contenu se place entre les deux.</p>
+<pre>&lt;p&gt;Bienvenue sur mon site.&lt;/p&gt;</pre>
+<p>Ici, &lt;p&gt; ouvre un paragraphe et &lt;/p&gt; le ferme. Certaines balises, comme &lt;img&gt;, sont dites vides : elles ne contiennent pas de texte entre deux balises.</p>
+<h3>2.1 Structure minimale d’un document</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+ &lt;meta charset=&quot;UTF-8&quot;&gt;
+ &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+ &lt;title&gt;Ma première page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+ &lt;h1&gt;Bienvenue&lt;/h1&gt;
+ &lt;p&gt;Ceci est ma première page web.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Explication : DOCTYPE annonce un document HTML moderne. L’élément html contient toute la page. head contient les informations de configuration. Le titre apparaît dans l’onglet du navigateur. body contient le contenu visible. L’attribut lang indique la langue principale.</p>
+<h3>2.2 Attributs</h3>
+<p>Un attribut apporte une information supplémentaire à une balise. Il est généralement écrit dans la balise ouvrante, sous la forme nom=&quot;valeur&quot;. Exemple : &lt;html lang=&quot;fr&quot;&gt;. Les attributs id et class servent notamment à cibler des éléments avec CSS.</p>
+<h3>2.3 Titres et paragraphes</h3>
+<pre>&lt;h1&gt;Titre principal&lt;/h1&gt;
+&lt;h2&gt;Grande section&lt;/h2&gt;
+&lt;h3&gt;Sous-section&lt;/h3&gt;
+&lt;p&gt;Un paragraphe présente une idée.&lt;/p&gt;
+&lt;p&gt;Une autre idée peut être placée dans un autre paragraphe.&lt;/p&gt;</pre>
+<p>Utilisez les niveaux de titre dans un ordre logique. h1 représente généralement le titre principal de la page. Les titres ne doivent pas être choisis uniquement pour obtenir une taille de texte particulière.</p>
+<h3>2.4 Liens hypertextes</h3>
+<pre>&lt;a href=&quot;https://example.com&quot;&gt;Visiter le site&lt;/a&gt;
+&lt;a href=&quot;contact.html&quot;&gt;Page de contact&lt;/a&gt;</pre>
+<p>L’attribut href indique la destination. Un lien doit avoir un texte compréhensible, même lorsqu’il est lu hors de son paragraphe.</p>
+<h3>2.5 Images</h3>
+<pre>&lt;img src=&quot;images/ecole.jpg&quot; alt=&quot;Bâtiment de l’école&quot; width=&quot;600&quot;&gt;</pre>
+<p>src indique le chemin de l’image. alt fournit une description textuelle utile aux personnes qui ne voient pas l’image ou lorsque celle-ci ne se charge pas. Une image décorative peut avoir alt=&quot;&quot;.</p>
+<h3>2.6 Listes</h3>
+<pre>&lt;ul&gt;
+ &lt;li&gt;HTML&lt;/li&gt;
+ &lt;li&gt;CSS&lt;/li&gt;
+ &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</pre>
+<pre>&lt;ol&gt;
+ &lt;li&gt;Créer le fichier&lt;/li&gt;
+ &lt;li&gt;Écrire le code&lt;/li&gt;
+ &lt;li&gt;Ouvrir dans le navigateur&lt;/li&gt;
+&lt;/ol&gt;</pre>
+<p>ul crée une liste non ordonnée ; ol crée une liste numérotée ; li représente chaque élément.</p>
+<h3>2.7 Tableaux</h3>
+<pre>&lt;table&gt;
+ &lt;caption&gt;Exemple de résultats&lt;/caption&gt;
+ &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Matière&lt;/th&gt;&lt;th&gt;Note&lt;/th&gt;&lt;/tr&gt;
+ &lt;/thead&gt;
+ &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Informatique&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Mathématiques&lt;/td&gt;&lt;td&gt;14&lt;/td&gt;&lt;/tr&gt;
+ &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+<p>Un tableau sert à présenter des données qui se comparent par lignes et colonnes. Il ne doit pas être utilisé pour organiser toute la mise en page.</p>
+<h2>3. Les principales balises HTML</h2>
+<div class="defile"><table><tr><th>Balise</th><th>Rôle</th></tr><tr><td>header</td><td>En-tête d’une page ou d’une section</td></tr><tr><td>nav</td><td>Zone de navigation contenant des liens</td></tr><tr><td>main</td><td>Contenu principal de la page</td></tr><tr><td>section</td><td>Section thématique</td></tr><tr><td>article</td><td>Contenu autonome, comme un article</td></tr><tr><td>aside</td><td>Contenu complémentaire</td></tr><tr><td>footer</td><td>Pied de page</td></tr><tr><td>div</td><td>Conteneur générique sans sens particulier</td></tr><tr><td>span</td><td>Conteneur générique en ligne</td></tr><tr><td>strong</td><td>Importance forte d’un texte</td></tr><tr><td>em</td><td>Mise en emphase d’un texte</td></tr></table></div>
+<p>Les balises sémantiques rendent le document plus compréhensible pour les navigateurs, les moteurs de recherche et les technologies d’assistance. Choisissez une balise selon le rôle du contenu, pas seulement selon son apparence.</p>
+<h2>4. Formulaires et accessibilité</h2>
+<p>Un formulaire permet à un visiteur de transmettre des informations. Il peut servir à envoyer un message, effectuer une recherche ou s’inscrire à un service.</p>
+<pre>&lt;form&gt;
+ &lt;label for=&quot;nom&quot;&gt;Votre nom :&lt;/label&gt;
+ &lt;input type=&quot;text&quot; id=&quot;nom&quot; name=&quot;nom&quot; required&gt;</pre>
+<pre>&lt;label for=&quot;message&quot;&gt;Votre message :&lt;/label&gt;
+&lt;textarea id=&quot;message&quot; name=&quot;message&quot;&gt;&lt;/textarea&gt;</pre>
+<pre>&lt;button type=&quot;submit&quot;&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</pre>
+<p>label associe une indication à un champ. required rend la saisie obligatoire dans le navigateur. Attention : ce code affiche un formulaire, mais ne stocke ni n’envoie automatiquement les données. Pour recevoir les réponses, il faut un service ou un programme côté serveur.</p>
+<h3>4.1 Types de champs courants</h3>
+<ul>
+<li>text : texte court ; email : adresse électronique ; password : mot de passe ; number : valeur numérique.</li>
+<li>checkbox : choix indépendants ; radio : choix unique dans un groupe ; date : date.</li>
+<li>textarea : texte long ; select : liste de choix ; button : bouton.</li>
+</ul>
+<h3>4.2 Principes d’accessibilité</h3>
+<ul>
+<li>Donner un texte alternatif pertinent aux images informatives.</li>
+<li>Associer chaque champ de formulaire à un label.</li>
+<li>Conserver un contraste suffisant entre le texte et l’arrière-plan.</li>
+<li>Utiliser des titres organisés logiquement et des liens explicites.</li>
+<li>Vérifier que les éléments peuvent être utilisés au clavier et que les boutons ont un nom clair.</li>
+</ul>
+<h2>5. CSS : présentation et mise en forme</h2>
+<p>CSS signifie Cascading Style Sheets. Une règle CSS contient un sélecteur et un bloc de déclarations. Chaque déclaration associe une propriété à une valeur.</p>
+<pre>p {
+ color: #333333;
+ font-size: 16px;
+}</pre>
+<p>Le sélecteur p cible les paragraphes. color définit la couleur du texte et font-size sa taille.</p>
+<h3>5.1 Trois façons d’ajouter du CSS</h3>
+<p>CSS externe — méthode recommandée : créer un fichier style.css et le relier dans head.</p>
+<pre>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</pre>
+<p>CSS interne : placer les règles dans une balise style située dans head. CSS en ligne : utiliser l’attribut style directement dans un élément. Cette dernière méthode est pratique pour un test, mais devient difficile à maintenir sur un grand site.</p>
+<h3>5.2 Sélecteurs courants</h3>
+<pre>p { color: navy; } /* tous les paragraphes */
+.titre { color: green; } /* classe titre */
+#principal { padding: 20px; } /* identifiant principal */
+nav a { text-decoration: none; } /* liens dans nav */</pre>
+<p>Une classe peut être réutilisée sur plusieurs éléments. Un id doit identifier un élément unique dans une page. En CSS, une classe commence par un point et un identifiant par #.</p>
+<h3>5.3 Couleurs, texte et arrière-plan</h3>
+<pre>body {
+ font-family: Arial, sans-serif;
+ color: #222222;
+ background-color: #f4f6f8;
+}
+h1 {
+ font-size: 2rem;
+ text-align: center;
+}
+a {
+ color: #145da0;
+}</pre>
+<p>Les couleurs peuvent être écrites avec des noms, des valeurs hexadécimales ou des fonctions RGB. Les unités courantes sont px, %, em, rem, vw et vh. rem est relative à la taille de police de l’élément racine.</p>
+<h3>5.4 Espacements et bordures</h3>
+<pre>.carte {
+ margin: 20px; /* espace extérieur */
+ padding: 16px; /* espace intérieur */
+ border: 1px solid #cccccc;
+ border-radius: 10px;
+}</pre>
+<p>margin crée un espace autour de l’élément ; padding crée un espace entre son contenu et sa bordure ; border dessine une bordure.</p>
+<h2>6. Le modèle de boîte et la disposition</h2>
+<p>En CSS, chaque élément est représenté par une boîte. Le modèle classique comprend le contenu, le padding, la bordure et la marge. La propriété box-sizing: border-box facilite le calcul des dimensions : la largeur déclarée inclut alors le contenu, le padding et la bordure.</p>
+<pre>* {
+ box-sizing: border-box;
+}
+.conteneur {
+ width: 90%;
+ max-width: 1000px;
+ margin: 0 auto;
+}</pre>
+<h3>6.1 Flexbox</h3>
+<p>Flexbox organise des éléments sur une ligne ou une colonne. Il est très utile pour aligner un menu, des cartes ou des boutons.</p>
+<pre>.menu {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ flex-wrap: wrap;
+}</pre>
+<p>justify-content répartit les éléments sur l’axe principal ; align-items les aligne sur l’axe secondaire ; gap définit l’espace entre eux ; flex-wrap autorise le retour à la ligne.</p>
+<h3>6.2 Grid</h3>
+<p>CSS Grid organise une interface en lignes et colonnes. Il convient notamment aux galeries ou aux grilles de cartes.</p>
+<pre>.grille {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+}</pre>
+<h2>7. Responsive design : adapter le site aux écrans</h2>
+<p>Le responsive design consiste à adapter la présentation à la largeur et aux caractéristiques de l’écran. Il est essentiel de tester un site sur téléphone, tablette et ordinateur.</p>
+<h3>7.1 La balise viewport</h3>
+<p>La balise meta viewport, présente dans le modèle HTML du cours, indique au navigateur mobile comment utiliser la largeur de l’écran.</p>
+<h3>7.2 Media queries</h3>
+<pre>.cartes {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 16px;
+}</pre>
+<pre>@media (max-width: 700px) {
+ .cartes {
+    grid-template-columns: 1fr;
+ }
+}</pre>
+<p>La règle @media applique un style lorsque la condition est vraie. Dans cet exemple, les cartes passent sur une seule colonne lorsque l’écran mesure au plus 700 pixels de large.</p>
+<h3>7.3 Conseils</h3>
+<ul>
+<li>Éviter les largeurs fixes trop grandes ; préférer max-width, %, flexbox ou grid.</li>
+<li>Prévoir des images flexibles : max-width: 100% et height: auto.</li>
+<li>Utiliser des tailles de texte lisibles et des boutons faciles à toucher.</li>
+<li>Tester les menus, les liens et les formulaires sur un petit écran.</li>
+</ul>
+<h2>8. Projet pratique : créer une page de présentation</h2>
+<p>Objectif : réaliser une petite page intitulée « Mon espace numérique », avec un en-tête, un menu, une présentation, une liste de services et un pied de page. Créez un dossier projet-web, puis deux fichiers : index.html et style.css.</p>
+<h3>8.1 Fichier index.html</h3>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+ &lt;meta charset=&quot;UTF-8&quot;&gt;
+ &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+ &lt;title&gt;Mon espace numérique&lt;/title&gt;
+ &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</pre>
+<pre>&lt;/head&gt;
+&lt;body&gt;
+ &lt;header class=&quot;entete&quot;&gt;
+    &lt;h1&gt;Mon espace numérique&lt;/h1&gt;
+    &lt;p&gt;Apprendre, découvrir et partager.&lt;/p&gt;
+ &lt;/header&gt;</pre>
+<pre>&lt;nav class=&quot;menu&quot;&gt;
+  &lt;a href=&quot;#accueil&quot;&gt;Accueil&lt;/a&gt;
+  &lt;a href=&quot;#services&quot;&gt;Services&lt;/a&gt;
+  &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;</pre>
+<pre>&lt;main&gt;
+  &lt;section id=&quot;accueil&quot; class=&quot;carte&quot;&gt;
+    &lt;h2&gt;Bienvenue&lt;/h2&gt;
+    &lt;p&gt;Ce site présente mes activités et mes ressources.&lt;/p&gt;
+  &lt;/section&gt;</pre>
+<pre>&lt;section id=&quot;services&quot; class=&quot;carte&quot;&gt;
+ &lt;h2&gt;Nos services&lt;/h2&gt;
+ &lt;ul&gt;
+    &lt;li&gt;Cours et exercices&lt;/li&gt;
+    &lt;li&gt;Actualités&lt;/li&gt;
+    &lt;li&gt;Communauté et multimédia&lt;/li&gt;
+ &lt;/ul&gt;
+&lt;/section&gt;</pre>
+<pre>&lt;section id=&quot;contact&quot; class=&quot;carte&quot;&gt;
+ &lt;h2&gt;Contact&lt;/h2&gt;
+ &lt;p&gt;Écrivez-nous pour obtenir des renseignements.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/main&gt;</pre>
+<pre>&lt;footer&gt;
+  &lt;p&gt;© 2026 — Mon espace numérique&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<h3>8.2 Fichier style.css</h3>
+<pre>* {
+ box-sizing: border-box;
+}</pre>
+<pre>body {
+ margin: 0;
+ font-family: Arial, sans-serif;
+ line-height: 1.6;
+ color: #222;
+ background: #f2f4f7;
+}</pre>
+<pre>.entete {
+ padding: 30px 16px;
+ text-align: center;
+ color: white;
+ background: #17365d;
+}</pre>
+<pre>.menu {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;</pre>
+<pre>gap: 20px;
+padding: 14px;
+background: #ffffff;
+}</pre>
+<pre>.menu a {
+ color: #17365d;
+ text-decoration: none;
+ font-weight: bold;
+}</pre>
+<pre>main {
+ width: 92%;
+ max-width: 900px;
+ margin: 24px auto;
+}</pre>
+<pre>.carte {
+ margin-bottom: 18px;
+ padding: 20px;
+ background: white;
+ border-radius: 10px;
+}</pre>
+<pre>footer {
+ padding: 18px;
+ text-align: center;
+ color: white;
+ background: #17365d;
+}</pre>
+<pre>@media (max-width: 600px) {
+ .menu {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+ }
+}</pre>
+<p>Enregistrez les deux fichiers dans le même dossier. Ouvrez index.html dans un navigateur. Modifiez ensuite le titre, les couleurs et les services. Vérifiez l’affichage sur téléphone. Les liens du menu fonctionnent parce qu’ils pointent vers les identifiants des sections.</p>
+<h2>9. Tester, corriger et publier</h2>
+<h3>9.1 Vérifications de base</h3>
+<ul>
+<li>Le fichier porte bien l’extension .html et la feuille de style .css.</li>
+<li>Le nom écrit dans href correspond exactement au nom du fichier CSS.</li>
+<li>Les balises sont correctement ouvertes et fermées.</li>
+<li>Les chemins des images sont corrects et les images possèdent un texte alternatif adapté.</li>
+<li>La page reste lisible sur un écran étroit.</li>
+</ul>
+<h2>9.2 Erreurs fréquentes</h2>
+<ul>
+<li>CSS absent : vérifier le lien rel=&quot;stylesheet&quot; et l’emplacement du fichier.</li>
+<li>Image invisible : vérifier src, l’orthographe du nom et le dossier.</li>
+<li>Style non appliqué : vérifier le sélecteur, les accolades et les points-virgules.</li>
+<li>Page trop large sur mobile : rechercher les largeurs fixes et ajouter une règle responsive.</li>
+</ul>
+<h3>9.3 Mise en ligne</h3>
+<p>Pour publier un site, il faut placer ses fichiers sur un hébergement web et disposer d’une adresse accessible. Un nom de domaine est une adresse lisible, tandis que l’hébergement conserve les fichiers. Un site HTML/CSS statique peut être publié sur un hébergement statique. Les formulaires qui doivent enregistrer des données nécessitent un service supplémentaire.</p>
+<h3>9.4 Sécurité et confidentialité</h3>
+<p>Ne placez jamais de mot de passe, de clé secrète ou de jeton privé dans le code HTML ou CSS envoyé au navigateur : les visiteurs peuvent consulter ces fichiers. Ne collectez que les informations nécessaires et protégez les données envoyées par les visiteurs. Pour un vrai formulaire, utilisez un service fiable et une connexion HTTPS.</p>
+<h2>10. Glossaire</h2>
+<ul>
+<li>HTML : Langage de balisage qui structure le contenu d’une page.</li>
+<li>CSS : Langage qui décrit la présentation visuelle d’un document.</li>
+<li>Balise : Élément de syntaxe HTML écrit entre chevrons.</li>
+<li>Attribut : Information ajoutée à une balise.</li>
+<li>Navigateur : Logiciel qui récupère et affiche les pages web.</li>
+<li>Serveur web : Système qui fournit des ressources web.</li>
+<li>URL : Adresse permettant de localiser une ressource.</li>
+<li>Sélecteur : Expression CSS qui cible un ou plusieurs éléments.</li>
+<li>Classe : Nom réutilisable pour cibler des éléments en CSS.</li>
+<li>Responsive : Adaptation d’une interface à différentes tailles d’écran.</li>
+<li>Flexbox : Système CSS de disposition sur un axe principal.</li>
+<li>Accessibilité : Conception permettant au plus grand nombre d’utiliser le site.</li>
+</ul>
+<h2>11. Exercices d’application</h2>
+<p>Exercice 1 — Compréhension : expliquez la différence entre HTML, CSS et JavaScript.</p>
+<p>Exercice 2 — Structure : citez quatre éléments indispensables ou importants du squelette HTML et indiquez leur rôle.</p>
+<p>Exercice 3 — Balises : quelles balises utiliseriez-vous pour un titre principal, un paragraphe, un lien et une image ?</p>
+<p>Exercice 4 — CSS : écrivez une règle qui donne une couleur bleue aux titres h2 et une taille de 20 pixels.</p>
+<p>Exercice 5 — Responsive : expliquez à quoi sert une media query et donnez un exemple d’utilisation.</p>
+<p>Exercice 6 — Pratique : créez une page présentant votre établissement ou un sujet scolaire. Elle doit contenir un titre, deux sections, une image avec alt, une liste et une feuille CSS externe.</p>
+<h2>12. Corrigés des exercices</h2>
+<p>1. HTML structure et décrit le contenu ; CSS règle son apparence ; JavaScript ajoute des comportements interactifs.</p>
+<p>2. html contient le document ; head contient les métadonnées ; title définit le titre de l’onglet ; body contient le contenu visible. DOCTYPE déclare un document HTML moderne.</p>
+<h2>3. h1, p, a et img. Exemple : &lt;a href=&quot;page.html&quot;&gt;Ouvrir la page&lt;/a&gt;.</h2>
+<h2>4. h2 { color: blue; font-size: 20px; }</h2>
+<p>5. Une media query applique des styles selon une condition, par exemple la largeur de l’écran, pour adapter la page aux téléphones.</p>
+<p>6. La solution peut varier. Vérifiez que le document possède une structure HTML correcte, que les sections sont organisées, que l’image a un alt utile et que le CSS est relié au bon fichier.</p>
+<h2>13. Évaluation finale</h2>
+<p>Répondez sans consulter le cours, puis vérifiez vos réponses.</p>
+<ul>
+<li>1. Que signifie HTML ?</li>
+<li>2. À quoi sert CSS ?</li>
+<li>3. Quelle partie du document contient le contenu visible ?</li>
+<li>4. Quel attribut d’une image fournit une description textuelle ?</li>
+<li>5. Quelle différence existe entre class et id ?</li>
+<li>6. À quoi sert la balise label dans un formulaire ?</li>
+<li>7. Que font margin et padding ?</li>
+<li>8. Quel système CSS aide à aligner des éléments sur un axe ?</li>
+<li>9. À quoi sert @media ?</li>
+<li>10. Pourquoi ne faut-il pas mettre une clé secrète dans un fichier HTML ?</li>
+</ul>
+<h3>Réponses attendues</h3>
+<p>1. HyperText Markup Language. 2. À décrire la présentation visuelle. 3. body. 4. alt. 5. Une classe peut être réutilisée ; un id identifie normalement un élément unique. 6. À donner un libellé associé au champ. 7. margin est l’espace extérieur ; padding est l’espace intérieur. 8. Flexbox. 9. À appliquer des styles selon une condition, par exemple la largeur d’écran. 10. Le code envoyé au navigateur est visible et une clé pourrait être copiée ou utilisée par autrui.</p>
+<h2>Conclusion</h2>
+<p>HTML et CSS constituent les bases de la création de sites web. HTML organise le contenu de façon logique et accessible ; CSS le rend agréable et adaptable. La progression la plus efficace consiste à créer de petites pages, tester le résultat dans un navigateur, corriger les erreurs et améliorer progressivement le code.</p>
+<p>Prochain cours : N° 12 — JavaScript et interactivité web.</p>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-cours-12">JavaScript et l’interactivité web</a><a class="carte" href="/lire-apprendre-a-coder">Apprendre à coder : guide pour débutants</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Les réseaux informatiques – Congo Hub</title>
+<meta name="description" content="Objectifs du cours À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle d’un réseau, distinguer ses catégories, reconnaître les équipements,">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-08">
+<meta property="og:title" content="Les réseaux informatiques">
+<meta property="og:description" content="Objectifs du cours À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle d’un réseau, distinguer ses catégories, reconnaître les équipements,">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-08">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Les réseaux informatiques</h1>
+<article>
+<h3>COURS 08</h3>
+<h2>RÉSEAUX INFORMATIQUES</h2>
+<h3>Cours complet d’initiation — notions, équipements, protocoles, sécurité et travaux pratiques</h3>
+<p>Objectifs du cours À la fin de ce cours, l’apprenant doit pouvoir expliquer le rôle d’un réseau, distinguer ses catégories, reconnaître les équipements, comprendre les adresses IP et MAC, décrire le fonctionnement général d’Internet et appliquer quelques règles de sécurité.</p>
+<h2>CHAPITRE 1 — Comprendre les réseaux informatiques</h2>
+<p>Définition : un réseau informatique est un ensemble d’appareils reliés entre eux afin d’échanger des informations et de partager des ressources. Les appareils peuvent être des ordinateurs, téléphones, imprimantes, serveurs, téléviseurs ou objets connectés.</p>
+<h2>1.1 Pourquoi utiliser un réseau ?</h2>
+<ul>
+<li>Communication : envoyer des messages, des fichiers et des appels.</li>
+<li>Partage : utiliser une même imprimante, un stockage ou une connexion Internet.</li>
+<li>Collaboration : travailler sur des documents et services communs.</li>
+<li>Centralisation : conserver certaines données sur un serveur.</li>
+<li>Accès à distance : consulter des ressources sans être physiquement à côté.</li>
+</ul>
+<h2>1.2 Les éléments d’un réseau</h2>
+<p>Un réseau comprend des équipements terminaux (ordinateurs, téléphones), des interfaces réseau, des supports de transmission (câbles ou ondes), des équipements d’interconnexion et des logiciels/protocoles qui organisent les échanges.</p>
+<p>Exemple : dans une maison, un téléphone et un ordinateur se connectent au routeur Wi-Fi. Celui-ci permet aux appareils de communiquer et, s’il est relié à un fournisseur d’accès, d’accéder à Internet.</p>
+<h2>CHAPITRE 2 — Les catégories de réseaux</h2>
+<div class="defile"><table><tr><th>Type</th><th>Signification et portée</th><th>Exemple</th></tr><tr><td>PAN</td><td>Réseau personnel, sur une très courte distan</td><td>cTe.éléphone relié à des écouteurs Bluetooth.</td></tr><tr><td>LAN</td><td>Réseau local, dans une maison, une école o</td><td>u Ounrd binuareteauur.s d’un laboratoire.</td></tr><tr><td>WLAN</td><td>Réseau local utilisant le Wi-Fi.</td><td>Wi-Fi d’une maison.</td></tr><tr><td>MAN</td><td>Réseau métropolitain couvrant une ville ou u</td><td>neR gérsaenadue r ezoliannet uprlbuasiineeu.rs sites d’une organis</td></tr><tr><td>WAN</td><td>Réseau étendu couvrant de grandes distanc</td><td>esR.éseau reliant des agences dans plusieurs</td></tr></table></div>
+<p>ation dans une ville.</p>
+<p>pays; Internet est un exemple majeur.</p>
+<p>À retenir : LAN décrit un réseau local; WLAN précise qu’il utilise une liaison sans fil. Les catégories sont principalement distinguées par leur portée et leur usage.</p>
+<h2>CHAPITRE 3 — Topologies de réseau</h2>
+<p>La topologie désigne la manière dont les appareils et les liaisons sont organisés.</p>
+<h2>3.1 Topologie en étoile</h2>
+<p>Tous les appareils sont reliés à un équipement central, souvent un switch ou un point d’accès. Elle est courante dans les réseaux locaux. Une panne d’un câble affecte généralement l’appareil concerné; une panne de l’équipement central peut interrompre une grande partie du réseau.</p>
+<h2>3.2 Topologie en bus</h2>
+<p>Les appareils partagent une ligne principale. Cette organisation est simple dans son principe, mais une défaillance de la ligne peut perturber tout le réseau. Elle est surtout étudiée pour comprendre l’évolution des réseaux.</p>
+<h2>3.3 Topologie en anneau</h2>
+<p>Chaque appareil est relié à deux voisins, formant un cercle logique ou physique. Les données suivent un chemin organisé. Cette topologie est moins courante dans les réseaux locaux modernes.</p>
+<h2>3.4 Topologie maillée</h2>
+<p>Plusieurs appareils disposent de plusieurs chemins possibles entre eux. Cela peut améliorer la continuité du service, mais augmente le coût et la complexité.</p>
+<p>Conseil : ne confonds pas la topologie physique (câbles et équipements visibles) et la topologie logique (chemin suivi par les données).</p>
+<h2>CHAPITRE 4 — Équipements réseau</h2>
+<p>Carte réseau (NIC) : Interface qui permet à un appareil de se connecter à un réseau, par câble ou sans fil.</p>
+<p>Switch (commutateur) : Relie plusieurs appareils d’un même réseau local et transmet les données vers le bon port en utilisant les adresses MAC.</p>
+<p>Routeur : Relie des réseaux différents et choisit une route pour acheminer les paquets, par exemple entre le réseau domestique et Internet.</p>
+<p>Modem : Établit la liaison avec la technologie du fournisseur d’accès. Certains appareils combinent modem, routeur et Wi-Fi.</p>
+<p>Point d’accès Wi-Fi : Permet aux appareils sans fil de rejoindre un réseau local.</p>
+<p>Répéteur : Reçoit puis retransmet un signal afin d’étendre la couverture, avec des limites possibles de débit.</p>
+<p>Serveur : Ordinateur ou logiciel qui fournit un service à d’autres appareils : fichiers, sites web, messagerie, etc.</p>
+<h2>CHAPITRE 5 — Supports de transmission</h2>
+<h2>5.1 Ethernet et câbles</h2>
+<p>Ethernet est une technologie courante des réseaux locaux câblés. Les câbles à paires torsadées, souvent munis d’un connecteur RJ45, relient les ordinateurs, switches et routeurs. Une liaison câblée est généralement stable et peut offrir un débit régulier.</p>
+<h2>5.2 Fibre optique</h2>
+<p>La fibre transporte les données sous forme de lumière. Elle permet des débits élevés et de longues distances avec peu de pertes. Elle est utilisée dans les réseaux de télécommunication et les connexions Internet modernes.</p>
+<h2>5.3 Wi-Fi</h2>
+<p>Le Wi-Fi transmet les données par ondes radio. Il facilite la mobilité, mais la qualité dépend de la distance, des obstacles, des interférences et du nombre d’appareils connectés.</p>
+<h2>5.4 Bluetooth et réseau mobile</h2>
+<p>Bluetooth sert surtout aux connexions personnelles de proximité. Les réseaux mobiles (3G, 4G, 5G selon la couverture) permettent aux téléphones de communiquer avec l’infrastructure d’un opérateur.</p>
+<h2>CHAPITRE 6 — Adresses et services essentiels</h2>
+<h2>6.1 Adresse MAC</h2>
+<p>L’adresse MAC identifie une interface réseau au niveau de la liaison locale. Elle est généralement représentée par six groupes de deux caractères hexadécimaux, par exemple 3C:52:82:1A:2B:7F. Certains appareils utilisent des adresses aléatoires pour protéger la vie privée.</p>
+<h2>6.2 Adresse IP</h2>
+<p>Une adresse IP sert à identifier une interface sur un réseau IP et à acheminer les données. IPv4 utilise 32 bits, souvent écrits sous la forme de quatre nombres séparés par des points, par exemple 192.168.1.20. IPv6 utilise 128 bits et dispose d’un espace d’adressage beaucoup plus vaste.</p>
+<p>Adresse privée : utilisée à l’intérieur d’un réseau local. Adresse publique : utilisée pour identifier un réseau ou un équipement sur Internet. Le routeur réalise souvent une traduction d’adresses (NAT) entre le réseau privé et la connexion publique.</p>
+<h2>6.3 DHCP, DNS et passerelle</h2>
+<ul>
+<li>DHCP : attribue automatiquement des paramètres réseau, notamment une adresse IP, à un appareil.</li>
+<li>DNS : traduit les noms de domaine lisibles, comme example.com, en informations réseau permettant de trouver le service.</li>
+<li>Passerelle par défaut : équipement vers lequel l’appareil envoie les données destinées à d’autres réseaux, souvent le routeur.</li>
+</ul>
+<h2>6.4 Masque de sous-réseau</h2>
+<p>Le masque indique quelle partie d’une adresse IPv4 correspond au réseau et quelle partie correspond à l’appareil. Exemple pédagogique : avec 192.168.1.20 et le masque 255.255.255.0 (ou /24), les appareils du sous-réseau utilisent la partie 192.168.1 comme identifiant de réseau.</p>
+<h2>6.5 Protocoles TCP/IP</h2>
+<p>Un protocole est un ensemble de règles permettant aux appareils de communiquer. IP s’occupe de l’adressage et de l’acheminement des paquets. TCP fournit une communication fiable et ordonnée; UDP privilégie une transmission plus légère, utile notamment pour certains usages en temps réel. HTTP/HTTPS servent au transfert des pages et ressources web; HTTPS ajoute une protection cryptographique de la communication.</p>
+<p>Les données sont découpées en unités adaptées aux différentes couches du réseau, puis réassemblées à destination. Les routeurs acheminent les paquets entre réseaux.</p>
+<h2>CHAPITRE 7 — Modèles de communication</h2>
+<h2>7.1 Client-serveur</h2>
+<p>Un client demande un service et un serveur le fournit. Exemple : un navigateur (client) demande une page à un serveur web. Le serveur répond avec les ressources nécessaires.</p>
+<h2>7.2 Pair-à-pair (P2P)</h2>
+<p>Dans un système pair-à-pair, les appareils peuvent partager directement des ressources et jouer des rôles similaires. Ce modèle est utilisé dans certains systèmes de partage et de communication.</p>
+<h2>7.3 Intranet et extranet</h2>
+<p>Un intranet est un réseau ou ensemble de services privés d’une organisation. Un extranet permet à certains partenaires externes d’accéder de façon contrôlée à une partie de ces ressources.</p>
+<h2>CHAPITRE 8 — Sécurité des réseaux</h2>
+<ul>
+<li>Utiliser un mot de passe Wi-Fi long, unique et difficile à deviner.</li>
+<li>Activer WPA2-AES ou WPA3 lorsque le matériel le permet; éviter les anciens modes de sécurité.</li>
+<li>Modifier le mot de passe d’administration par défaut du routeur.</li>
+<li>Mettre à jour le routeur et les appareils; remplacer les équipements qui ne reçoivent plus de mises à jour.</li>
+<li>Désactiver l’administration à distance si elle n’est pas nécessaire.</li>
+<li>Créer un réseau invité pour les visiteurs et les objets connectés lorsque cette fonction existe.</li>
+<li>Éviter de transmettre des informations sensibles sur un Wi-Fi public non fiable; privilégier les sites HTTPS.</li>
+<li>Ne jamais communiquer son mot de passe ou ses codes de vérification à un inconnu.</li>
+</ul>
+<p>Important : le Wi-Fi ouvert n’est pas automatiquement sûr. Le cadenas affiché par un navigateur et HTTPS protègent la connexion au site, mais ne garantissent pas que le site lui-même soit honnête.</p>
+<h2>CHAPITRE 9 — Dépannage de base</h2>
+<p>Lorsqu’un appareil ne se connecte pas, procède méthodiquement et sans modifier au hasard les paramètres.</p>
+<p>1. Vérifier que le Wi-Fi est activé ou que le câble Ethernet est bien branché.</p>
+<p>2. Vérifier que le mode avion est désactivé et que le bon réseau Wi-Fi est sélectionné.</p>
+<p>3. Regarder si d’autres appareils ont accès au réseau. Cela aide à savoir si le problème vient d’un appareil ou du réseau entier.</p>
+<p>4. Se rapprocher du routeur et vérifier son alimentation ainsi que les voyants.</p>
+<p>5. Déconnecter puis reconnecter le Wi-Fi; si nécessaire, redémarrer l’appareil et le routeur avec l’accord de la personne responsable.</p>
+<p>6. Vérifier si l’appareil reçoit une adresse IP et si la date et l’heure sont correctes.</p>
+<p>7. Si le Wi-Fi fonctionne mais pas les sites web, le problème peut concerner la connexion Internet ou le DNS.</p>
+<p>8. Contacter le fournisseur d’accès ou l’administrateur si la panne persiste.</p>
+<h2>Commandes de diagnostic (ordinateur)</h2>
+<p>Selon le système, les commandes suivantes peuvent aider. Elles affichent des informations; elles ne réparent pas automatiquement le réseau.</p>
+<ul>
+<li>Windows : ipconfig affiche les paramètres IP; ping teste la réponse d’une destination; tracert montre le chemin réseau.</li>
+<li>Linux : ip addr affiche les interfaces et adresses; ping teste la connectivité; traceroute (si installé) examine le chemin.</li>
+<li>Android : consulter Paramètres fi Réseau et Internet / Wi-Fi (les intitulés varient selon la marque) pour voir le réseau connecté et oublier un réseau si nécessaire.</li>
+</ul>
+<h2>CHAPITRE 10 — Travaux pratiques</h2>
+<h2>TP 1 : Identifier le réseau de la maison</h2>
+<p>Observe les appareils connectés à la box ou au routeur. Dessine un schéma avec le routeur au centre, les appareils Wi-Fi et les appareils câblés. Indique le type de réseau et les supports utilisés.</p>
+<h2>TP 2 : Comparer les supports</h2>
+<p>Compare Ethernet, Wi-Fi et réseau mobile selon cinq critères : mobilité, stabilité, portée, installation et dépendance à l’environnement. Donne un exemple d’usage adapté à chacun.</p>
+<h2>TP 3 : Observer les informations réseau</h2>
+<p>Sur ton téléphone, ouvre les paramètres Wi-Fi, sélectionne le réseau connecté et repère, si elles sont affichées, l’adresse IP, la passerelle et le type de sécurité. Ne publie pas ces informations : elles concernent ton réseau.</p>
+<h2>TP 4 : Concevoir le réseau d’une petite école</h2>
+<p>Imagine une école avec un bureau administratif, une salle informatique et une bibliothèque. Propose les équipements nécessaires, le type de câblage ou de Wi-Fi, les services à partager et trois mesures de sécurité.</p>
+<h2>TP 5 : Diagnostiquer une panne fictive</h2>
+<p>Un ordinateur est connecté au Wi-Fi mais ne peut ouvrir aucun site. Deux autres téléphones naviguent normalement. Établis une liste ordonnée de vérifications pour déterminer si le problème vient de l’ordinateur, de sa configuration ou du navigateur.</p>
+<h2>CHAPITRE 11 — Glossaire</h2>
+<div class="defile"><table><tr><th>Adresse IP</th><th>Identifiant logique utilisé pour communiquer sur un réseau IP.</th></tr><tr><td>Adresse MAC</td><td>Identifiant d’une interface au niveau de la liaison locale.</td></tr><tr><td>Bande passante</td><td>Capacité maximale théorique ou mesurée d’une liaison à transporter des données.</td></tr><tr><td>DHCP</td><td>Service d’attribution automatique des paramètres IP.</td></tr><tr><td>DNS</td><td>Service qui associe les noms de domaine aux informations nécessaires pour joindre les services.</td></tr><tr><td>Ethernet</td><td>Famille de technologies de réseau local câblé.</td></tr><tr><td>LAN</td><td>Réseau local.</td></tr><tr><td>Paquet</td><td>Unité de données acheminée par un réseau.</td></tr><tr><td>Routeur</td><td>Équipement qui relie des réseaux et achemine les paquets.</td></tr><tr><td>Switch</td><td>Équipement qui relie les appareils d’un réseau local.</td></tr><tr><td>TCP/IP</td><td>Ensemble de protocoles fondamentaux d’Internet.</td></tr><tr><td>Wi-Fi</td><td>Technologie de réseau local sans fil.</td></tr></table></div>
+<h2>CHAPITRE 12 — Exercices d’application</h2>
+<p>1. Définis un réseau informatique et donne trois avantages.</p>
+<p>2. Quelle différence existe-t-il entre un LAN et un WAN ?</p>
+<p>3. Quel équipement relie plusieurs appareils dans un réseau local ?</p>
+<p>4. Quel est le rôle principal d’un routeur ?</p>
+<p>5. Donne un exemple de support câblé et un exemple de support sans fil.</p>
+<p>6. Explique la différence entre une adresse IP et une adresse MAC.</p>
+<p>7. À quoi servent DHCP et DNS ?</p>
+<p>8. Quelle est la différence générale entre TCP et UDP ?</p>
+<p>9. Cite quatre mesures de sécurité pour un réseau Wi-Fi.</p>
+<p>10. Un seul téléphone ne se connecte pas alors que les autres appareils fonctionnent. Quelles vérifications effectuerais-tu ?</p>
+<h2>Corrigé indicatif</h2>
+<p>1. Un réseau relie des appareils pour échanger des données et partager des ressources. Avantages : communication, partage d’imprimante, accès à des fichiers communs.</p>
+<p>2. LAN : zone locale limitée; WAN : zone géographique étendue, pouvant relier plusieurs réseaux.</p>
+<p>3. Un switch (commutateur).</p>
+<p>4. Il relie des réseaux différents et achemine les paquets vers leur destination.</p>
+<p>5. Ethernet ou fibre; Wi-Fi ou Bluetooth.</p>
+<p>6. L’IP est une adresse logique utilisée pour l’acheminement; la MAC identifie une interface sur le réseau local.</p>
+<p>7. DHCP attribue automatiquement les paramètres IP; DNS aide à trouver les services à partir de noms de domaine.</p>
+<p>8. TCP fournit une transmission fiable et ordonnée; UDP est plus léger et ne garantit pas à lui seul la livraison.</p>
+<p>9. Mot de passe fort, WPA2/WPA3, mises à jour, mot de passe administrateur changé, réseau invité.</p>
+<p>10. Vérifier le mode avion, le Wi-Fi, le bon mot de passe, oublier puis rejoindre le réseau, redémarrer l’appareil et vérifier ses paramètres IP.</p>
+<h2>ÉVALUATION FINALE</h2>
+<p>Réponds sans consulter le cours, puis vérifie tes réponses à l’aide du corrigé.</p>
+<p>1. Explique en quelques lignes comment un téléphone rejoint Internet par Wi-Fi.</p>
+<p>2. Classe PAN, LAN, MAN et WAN du plus petit au plus grand périmètre habituel.</p>
+<p>3. Décris le rôle d’un switch, d’un routeur et d’un point d’accès.</p>
+<p>4. Explique pourquoi une adresse IP est nécessaire.</p>
+<p>5. Présente le rôle du DNS avec un exemple.</p>
+<p>6. Donne trois différences entre Ethernet et Wi-Fi.</p>
+<p>7. Explique le modèle client-serveur.</p>
+<p>8. Propose cinq règles pour protéger le réseau d’une école.</p>
+<p>Réponses attendues : l’apprenant doit décrire correctement la liaison téléphone–point d’accès/routeur–fournisseur–Internet; classer PAN, LAN, MAN, WAN; distinguer les équipements; expliquer l’adressage et DNS; comparer les supports; décrire client-serveur et proposer des règles de sécurité adaptées.</p>
+<h3>FIN DU COURS 08 — Prochain cours : 09. Initiation à la programmation.</h3>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-cours-09">Initiation à la programmation</a><a class="carte" href="/lire-cours-10">Programmer avec Python</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

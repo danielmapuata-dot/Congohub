@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Initiation à la programmation – Congo Hub</title>
+<meta name="description" content="Objectifs : comprendre la programmation, décomposer un problème, écrire un algorithme, utiliser variables, opérateurs, conditions, boucles et fonctions,">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-09">
+<meta property="og:title" content="Initiation à la programmation">
+<meta property="og:description" content="Objectifs : comprendre la programmation, décomposer un problème, écrire un algorithme, utiliser variables, opérateurs, conditions, boucles et fonctions,">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-09">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Initiation à la programmation</h1>
+<article>
+<p>COURS 09</p>
+<h2>INITIATION À LA PROGRAMMATION</h2>
+<p>Comprendre les algorithmes, les langages et créer ses premiers programmes</p>
+<p>Objectifs : comprendre la programmation, décomposer un problème, écrire un algorithme, utiliser variables, opérateurs, conditions, boucles et fonctions, puis réaliser un petit programme.</p>
+<h2>CHAPITRE 1 — Qu’est-ce que la programmation ?</h2>
+<p>La programmation consiste à écrire des instructions qu’un ordinateur ou un autre appareil peut exécuter pour réaliser une tâche : calculer une moyenne, afficher une page web, gérer des données ou faire fonctionner une application.</p>
+<h2>Programme, code et langage</h2>
+<ul>
+<li>Programme : ensemble organisé d’instructions exécutables.</li>
+<li>Programmer : concevoir, écrire, tester et améliorer ces instructions.</li>
+<li>Langage de programmation : langage formel permettant d’exprimer les instructions.</li>
+<li>Code source : texte du programme écrit par le développeur.</li>
+<li>Exécution : lancement du programme pour effectuer les opérations demandées.</li>
+</ul>
+<h2>Quelques langages</h2>
+<p>Python : apprentissage, automatisation et analyse de données. JavaScript : interactivité des pages web. Java : applications et systèmes. C/C++ : logiciels performants et proches du matériel. PHP : développement web côté serveur. Le choix dépend du projet : aucun langage n’est meilleur dans toutes les situations.</p>
+<h2>CHAPITRE 2 — Analyser un problème avant de coder</h2>
+<p>Avant d’écrire le code, il faut comprendre ce que l’on reçoit, ce que l’on doit faire et ce que l’on doit produire.</p>
+<h2>Entrées, traitement et sorties</h2>
+<ul>
+<li>Entrées : informations fournies au programme.</li>
+<li>Traitement : calculs et décisions effectués.</li>
+<li>Sorties : résultats affichés, enregistrés ou transmis.</li>
+</ul>
+<p>Exemple : calculer la moyenne de trois notes. Entrées : trois notes. Traitement : addition puis division par trois. Sortie : moyenne.</p>
+<pre>Début
+  Lire note1, note2, note3
+  moyenne ‹ (note1 + note2 + note3) / 3
+  Afficher moyenne
+Fin</pre>
+<p>La décomposition consiste à diviser un problème complexe en petites tâches plus simples à résoudre et à tester.</p>
+<h2>CHAPITRE 3 — Algorithmes et pseudo-code</h2>
+<p>Un algorithme est une suite finie, précise et ordonnée d’étapes qui permet de résoudre un problème. Il décrit une méthode sans dépendre obligatoirement d’un langage.</p>
+<h2>Caractéristiques</h2>
+<ul>
+<li>Il répond à un objectif clairement défini.</li>
+<li>Ses étapes sont précises et dans un ordre logique.</li>
+<li>Il doit se terminer après un nombre fini d’étapes.</li>
+<li>Il doit produire un résultat correct pour les données prévues.</li>
+</ul>
+<h2>Exemple : déterminer si une personne est majeure</h2>
+<pre>Début
+  Lire age
+  Si age &gt;= 18 Alors
+      Afficher « Majeur »
+  Sinon
+      Afficher « Mineur »
+  FinSi
+Fin</pre>
+<h2>Organigramme</h2>
+<p>Un organigramme représente visuellement un algorithme : ovale pour début/fin, rectangle pour une opération, parallélogramme pour une entrée ou sortie, losange pour une décision et flèches pour le sens d’exécution.</p>
+<h2>CHAPITRE 4 — Variables et types de données</h2>
+<p>Une variable est un emplacement logique nommé qui conserve une valeur pendant l’exécution. Cette valeur peut changer.</p>
+<div class="defile"><table><tr><th>Type</th><th>Utilisation</th><th>Exemple</th></tr><tr><td>Entier</td><td>Nombre sans partie décimale</td><td>12, -4, 0</td></tr><tr><td>Réel / décimal</td><td>Nombre avec partie décimale</td><td>14,5 ; 3,14</td></tr><tr><td>Chaîne</td><td>Texte</td><td>« Kinshasa »</td></tr><tr><td>Booléen</td><td>Valeur vraie ou fausse</td><td>Vrai / Faux</td></tr><tr><td>Liste / tableau</td><td>Ensemble ordonné de valeurs</td><td>[10, 12, 15]</td></tr></table></div>
+<h2>Affectation et constante</h2>
+<p>L’affectation donne une valeur à une variable : age ‹ 16 en pseudo-code ou age = 16 en Python. Une constante est une valeur qui ne doit pas changer pendant l’exécution, par exemple le nombre de jours d’une semaine.</p>
+<h2>CHAPITRE 5 — Les opérateurs</h2>
+<h2>Opérateurs arithmétiques</h2>
+<ul>
+<li>Addition : + ; soustraction : - ; multiplication : * ; division : /.</li>
+<li>Division entière : // en Python ; reste de division : % ; puissance : ** en Python.</li>
+</ul>
+<h2>Comparaison</h2>
+<p>Les opérateurs ==, !=, &gt;, &lt;, &gt;= et &lt;= comparent des valeurs et produisent un résultat vrai ou faux.</p>
+<h2>Logique</h2>
+<p>ET : les deux conditions doivent être vraies. OU : au moins une condition est vraie. NON : inverse une valeur logique.</p>
+<p>Attention : dans de nombreux langages, = sert à affecter une valeur tandis que == sert à comparer deux valeurs.</p>
+<h2>CHAPITRE 6 — Conditions et décisions</h2>
+<p>Une condition permet au programme de choisir les instructions à exécuter selon une situation.</p>
+<h2>Structure SI / SINON</h2>
+<pre>Si temperature &gt; 30 Alors
+  Afficher « Il fait chaud »</pre>
+<pre>Sinon
+  Afficher « Température modérée ou basse »
+FinSi</pre>
+<h2>Plusieurs conditions</h2>
+<pre>Si moyenne &gt;= 16 Alors
+  Afficher « Très bien »
+SinonSi moyenne &gt;= 10 Alors
+  Afficher « Réussi »
+Sinon
+  Afficher « À améliorer »
+FinSi</pre>
+<p>L’ordre des conditions est important : une fois qu’une condition est satisfaite, les branches suivantes ne sont pas exécutées dans cette structure.</p>
+<h2>CHAPITRE 7 — Les boucles</h2>
+<p>Une boucle répète un ensemble d’instructions et évite de recopier les mêmes lignes.</p>
+<h2>Boucle POUR</h2>
+<p>Elle convient lorsque le nombre de répétitions est connu.</p>
+<pre>Pour i allant de 1 à 5
+  Afficher i
+FinPour</pre>
+<h2>Boucle TANT QUE</h2>
+<p>Elle répète les instructions tant qu’une condition reste vraie. Il faut prévoir une évolution qui permettra à la condition de devenir fausse.</p>
+<pre>compteur ‹ 1
+TantQue compteur &lt;= 5
+  Afficher compteur
+  compteur ‹ compteur + 1
+FinTantQue</pre>
+<p>Une boucle infinie ne s’arrête pas parce que sa condition reste toujours vraie. Vérifie la condition et les variables qui évoluent à chaque répétition.</p>
+<h2>CHAPITRE 8 — Fonctions et procédures</h2>
+<p>Une fonction est un bloc de code réutilisable. Elle peut recevoir des paramètres et retourner un résultat. Une procédure réalise une tâche et peut ne pas retourner de valeur.</p>
+<pre>Fonction carre(nombre)
+  Retourner nombre * nombre
+FinFonction</pre>
+<pre>Afficher carre(4) // résultat : 16</pre>
+<p>Les fonctions améliorent la lisibilité, évitent les répétitions et facilitent les tests. Les paramètres sont les informations reçues; la valeur retournée est le résultat fourni.</p>
+<h2>CHAPITRE 9 — Compilation et exécution</h2>
+<ul>
+<li>Un langage compilé est généralement traduit avant l’exécution en code adapté à la machine ou à une plateforme.</li>
+<li>Un langage interprété utilise un interpréteur pour exécuter les instructions selon le fonctionnement du langage.</li>
+<li>Certains environnements combinent compilation, bytecode et machine virtuelle : la distinction n’est donc pas toujours absolue.</li>
+</ul>
+<p>Un éditeur de code permet d’écrire le programme. Un environnement de développement intégré (IDE) peut ajouter coloration syntaxique, aide, terminal et outils de débogage.</p>
+<h2>CHAPITRE 10 — Erreurs, tests et débogage</h2>
+<h2>Trois catégories d’erreurs</h2>
+<ul>
+<li>Syntaxe : les règles d’écriture du langage ne sont pas respectées.</li>
+<li>Exécution : un problème survient pendant le lancement, par exemple une division par zéro.</li>
+<li>Logique : le programme fonctionne, mais le résultat est incorrect.</li>
+</ul>
+<h2>Méthode de correction</h2>
+<p>1. Lire le message d’erreur en entier.</p>
+<p>2. Repérer la ligne ou l’opération concernée.</p>
+<p>3. Vérifier les noms, les types et les conditions.</p>
+<p>4. Tester avec une petite donnée dont on connaît le résultat.</p>
+<p>5. Corriger une chose à la fois et recommencer le test.</p>
+<p>Il faut tester les cas habituels, les limites et les cas inhabituels. Pour une moyenne, essayer des notes identiques, différentes et les valeurs limites autorisées.</p>
+<h2>CHAPITRE 11 — Premier contact avec Python</h2>
+<p>Python est un langage polyvalent apprécié pour son écriture lisible. Il est utilisé dans l’apprentissage, l’automatisation, l’analyse de données et le développement.</p>
+<h2>Afficher un message</h2>
+<pre>print(&quot;Bonjour !&quot;)</pre>
+<h2>Variables</h2>
+<pre>nom = &quot;Daniel&quot;
+age = 16
+print(nom)
+print(age)</pre>
+<h2>Lire une donnée</h2>
+<pre>nom = input(&quot;Quel est ton nom ? &quot;)
+print(&quot;Bonjour&quot;, nom)</pre>
+<p>input() renvoie du texte. Pour obtenir un entier, on peut convertir la réponse avec int() après avoir vérifié qu’elle contient un nombre.</p>
+<h2>Calculer une moyenne</h2>
+<pre>note1 = 12
+note2 = 15
+moyenne = (note1 + note2) / 2
+print(&quot;Moyenne :&quot;, moyenne)</pre>
+<h2>Condition en Python</h2>
+<pre>age = 17
+if age &gt;= 18:
+    print(&quot;Majeur&quot;)
+else:
+    print(&quot;Mineur&quot;)</pre>
+<p>En Python, l’indentation (les espaces au début des lignes) délimite les blocs d’instructions. Elle est obligatoire après if, else, for, while et def.</p>
+<h2>CHAPITRE 12 — Projet : calculateur de moyenne</h2>
+<p>Objectif : demander trois notes, calculer leur moyenne et afficher un message. Pour cet exercice, on suppose que les notes sont comprises entre 0 et 20.</p>
+<pre>note1 = float(input(&quot;Première note : &quot;))
+note2 = float(input(&quot;Deuxième note : &quot;))
+note3 = float(input(&quot;Troisième note : &quot;))</pre>
+<pre>moyenne = (note1 + note2 + note3) / 3
+print(&quot;Moyenne :&quot;, moyenne)</pre>
+<pre>if moyenne &gt;= 10:
+    print(&quot;Moyenne suffisante&quot;)
+else:
+    print(&quot;Moyenne insuffisante&quot;)</pre>
+<h2>Améliorations possibles</h2>
+<ul>
+<li>Vérifier que chaque note est comprise entre 0 et 20.</li>
+<li>Afficher la moyenne avec deux chiffres après la virgule.</li>
+<li>Demander combien de notes doivent être prises en compte.</li>
+<li>Ajouter une appréciation selon plusieurs intervalles.</li>
+</ul>
+<h2>CHAPITRE 13 — Bonnes pratiques</h2>
+<ul>
+<li>Choisir des noms clairs pour les variables et les fonctions.</li>
+<li>Découper un programme en petites parties.</li>
+<li>Indenter correctement le code et garder une présentation régulière.</li>
+<li>Ajouter des commentaires utiles, sans commenter chaque instruction évidente.</li>
+<li>Tester souvent avec plusieurs valeurs.</li>
+<li>Ne pas copier du code sans comprendre son rôle.</li>
+<li>Ne pas publier de mots de passe ou de clés secrètes dans le code source.</li>
+<li>Respecter les données personnelles et les droits des utilisateurs.</li>
+</ul>
+<h2>GLOSSAIRE</h2>
+<div class="defile"><table><tr><th>Algorithme</th><th>Suite finie d’étapes pour résoudre un problème.</th></tr><tr><td>Boucle</td><td>Structure qui répète des instructions.</td></tr><tr><td>Code source</td><td>Instructions écrites dans un langage de programmation.</td></tr><tr><td>Condition</td><td>Expression qui permet de prendre une décision.</td></tr><tr><td>Débogage</td><td>Recherche et correction des erreurs.</td></tr><tr><td>Fonction</td><td>Bloc réutilisable pouvant retourner un résultat.</td></tr><tr><td>IDE</td><td>Environnement de développement intégré.</td></tr><tr><td>Instruction</td><td>Action élémentaire demandée à l’ordinateur.</td></tr><tr><td>Variable</td><td>Nom associé à une valeur qui peut évoluer.</td></tr><tr><td>Pseudo-code</td><td>Description structurée d’un algorithme sans syntaxe stricte.</td></tr></table></div>
+<h2>EXERCICES D’APPLICATION</h2>
+<p>1. Définis la programmation et donne deux exemples de tâches réalisables.</p>
+<p>2. Explique la différence entre un algorithme et un programme.</p>
+<p>3. Identifie les entrées, le traitement et la sortie d’un programme calculant le prix total de trois articles.</p>
+<p>4. Quel type de donnée convient pour stocker un prénom ? Et le nombre d’élèves ?</p>
+<p>5. Quelle différence existe-t-il entre = et == dans de nombreux langages ?</p>
+<p>6. Écris un pseudo-code qui affiche « Positif » si un nombre est supérieur ou égal à zéro, sinon « Négatif ».</p>
+<p>7. À quoi sert une boucle ? Donne un exemple d’utilisation.</p>
+<p>8. Qu’est-ce qu’une fonction et pourquoi la réutiliser ?</p>
+<p>9. Cite les trois catégories d’erreurs présentées dans le cours.</p>
+<p>10. Dans Python, pourquoi l’indentation est-elle importante ?</p>
+<h2>Corrigé indicatif</h2>
+<p>1. Écrire des instructions exécutées par une machine; exemples : calculer une moyenne ou gérer des contacts.</p>
+<p>2. L’algorithme décrit une méthode; le programme met cette méthode en œuvre dans un langage.</p>
+<p>3. Entrées : les trois prix; traitement : addition; sortie : montant total.</p>
+<p>4. Une chaîne de caractères; un entier.</p>
+<p>5. = affecte une valeur; == compare deux valeurs.</p>
+<p>6. Lire n; si n &gt;= 0 afficher « Positif », sinon afficher « Négatif ».</p>
+<p>7. Elle répète des instructions; par exemple afficher les nombres de 1 à 100.</p>
+<p>8. Bloc réutilisable pouvant retourner un résultat; il évite les répétitions.</p>
+<p>9. Syntaxe, exécution et logique.</p>
+<p>10. Elle délimite les blocs et permet à Python de comprendre leur organisation.</p>
+<h2>ÉVALUATION FINALE</h2>
+<p>1. Définis un algorithme et cite deux de ses caractéristiques.</p>
+<p>2. Écris un pseudo-code qui demande deux nombres et affiche le plus grand.</p>
+<p>3. Explique les différences entre variable, constante et type de donnée.</p>
+<p>4. Écris une boucle qui affiche les nombres de 1 à 10 en pseudo-code.</p>
+<p>5. Explique le rôle d’une fonction.</p>
+<p>6. Présente les étapes de base pour corriger une erreur.</p>
+<p>7. Écris un programme Python qui demande un prénom et affiche un message de bienvenue.</p>
+<p>Critères de réussite : réponses précises, algorithmes ordonnés, conditions correctes, boucles avec une fin prévue et code lisible.</p>
+<p>FIN DU COURS 09 — Prochain cours : 10. Programmation avec Python.</p>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-cours-10">Programmer avec Python</a><a class="carte" href="/lire-cours-11">Développement web : HTML et CSS</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture et composants d’un ordinateur – Congo Hub</title>
+<meta name="description" content="Comprendre les composants internes et externes d’un ordinateur, leur rôle, leurs caractéristiques et la manière dont ils travaillent">
+<link rel="canonical" href="https://congohub.pages.dev/lire-cours-02">
+<meta property="og:title" content="Architecture et composants d’un ordinateur">
+<meta property="og:description" content="Comprendre les composants internes et externes d’un ordinateur, leur rôle, leurs caractéristiques et la manière dont ils travaillent">
+<meta property="og:url" content="https://congohub.pages.dev/lire-cours-02">
+<meta property="og:image" content="https://congohub.pages.dev/og.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9541952029533147" crossorigin="anonymous"></script>
+<style>:root{--f:#fff;--t:#111c33;--d:#55627a;--l:#dfe4ee;--a:#2f5bea;--c:#f2f5fb}
+@media(prefers-color-scheme:dark){:root{--f:#0d1424;--t:#e8edf7;--d:#9aa8c2;--l:#28324a;--a:#8aa6ff;--c:#162036}}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:17px/1.65 system-ui,-apple-system,Roboto,sans-serif}
+header,main,footer{max-width:720px;margin:auto;padding:16px}header{display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--l)}header b{flex:1}
+a{color:var(--a)}h1{font-size:1.65rem;line-height:1.25}h2{font-size:1.28rem;margin-top:1.8em}h3{font-size:1.08rem}
+pre{background:var(--c);padding:12px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.45}
+.defile{overflow-x:auto}table{border-collapse:collapse;font-size:.92rem}td,th{border:1px solid var(--l);padding:7px 9px;text-align:left;vertical-align:top}
+.carte{display:block;padding:14px;margin:10px 0;border:1px solid var(--l);border-radius:14px;text-decoration:none}.carte small{display:block;color:var(--d)}
+footer{border-top:1px solid var(--l);color:var(--d);font-size:.9rem;margin-top:32px}</style>
+</head>
+<body>
+<header><b><a href="/">Congo Hub</a></b><a href="/bibliotheque">Cours</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a></header>
+<main>
+<p><a href="/bibliotheque">‹ Tous les cours</a></p>
+<h1>Architecture et composants d’un ordinateur</h1>
+<article>
+<h2>COURS D’INFORMATIQUE</h2>
+<h2>COURS 02 — ARCHITECTURE ET COMPOSANTS D’UN ORDINATEUR</h2>
+<p>Comprendre les composants internes et externes d’un ordinateur, leur rôle, leurs caractéristiques et la manière dont ils travaillent ensemble.</p>
+<p>Niveau : débutant à intermédiaire Prérequis : notions du cours 01 Support : leçons, tableaux, exemples, exercices et corrigés</p>
+<h2>Objectifs du cours</h2>
+<ul>
+<li>Identifier les principaux composants internes et externes d’un ordinateur.</li>
+<li>Expliquer le rôle du processeur, de la mémoire vive, du stockage et de la carte mère.</li>
+<li>Différencier mémoire vive et mémoire de stockage.</li>
+<li>Comprendre les caractéristiques qui influencent les performances.</li>
+<li>Reconnaître les principaux ports, connecteurs et périphériques.</li>
+<li>Adopter des habitudes simples d’entretien et de sécurité matérielle.</li>
+</ul>
+<p>Idée centrale : un ordinateur n’est pas un seul élément. C’est un ensemble de composants complémentaires qui reçoivent, traitent, conservent et transmettent des informations.</p>
+<h2>1. Qu’appelle-t-on architecture d’un ordinateur ?</h2>
+<p>L’architecture d’un ordinateur désigne l’organisation de ses composants et la manière dont ils communiquent pour exécuter des programmes. Elle décrit notamment le processeur, les mémoires, les dispositifs d’entrée et de sortie, les supports de stockage et les connexions.</p>
+<p>On distingue généralement les composants internes, installés dans l’appareil, et les périphériques externes, reliés à l’ordinateur pour permettre la saisie, l’affichage, le son, l’impression ou le transfert de données.</p>
+<p>Exemple : lorsque tu ouvres une photo, le système lit le fichier depuis le stockage, place les données nécessaires en mémoire vive, demande au processeur de réaliser les opérations et affiche l’image à l’écran.</p>
+<h2>2. La carte mère</h2>
+<p>La carte mère est la grande carte électronique principale d’un ordinateur. Elle accueille ou relie plusieurs composants : processeur, mémoire vive, circuits de contrôle, connecteurs de stockage, ports et circuits de communication.</p>
+<ul>
+<li>Elle fournit des connexions électriques et des chemins de communication entre les composants.</li>
+<li>Elle possède des emplacements pour certains composants, par exemple les barrettes de mémoire vive.</li>
+<li>Elle propose des connecteurs pour les supports de stockage et les périphériques.</li>
+<li>Elle contient un micrologiciel de démarrage, généralement appelé BIOS ou UEFI.</li>
+</ul>
+<p>Les cartes mères ne sont pas toutes compatibles avec tous les processeurs ou toutes les mémoires. Le format physique, le socket du processeur, le type de RAM et les connecteurs disponibles doivent correspondre.</p>
+<p>À retenir : la carte mère joue le rôle de plateforme de liaison. Elle ne réalise pas à elle seule tous les calculs.</p>
+<h2>3. Le processeur (CPU)</h2>
+<p>Le processeur, ou CPU (Central Processing Unit), exécute les instructions des programmes et effectue de nombreuses opérations arithmétiques et logiques. Il est souvent présenté comme le centre de calcul de l’ordinateur.</p>
+<h2>3.1 Quelques éléments du processeur</h2>
+<ul>
+<li>L’unité de contrôle organise l’exécution des instructions et coordonne les opérations.</li>
+<li>L’unité arithmétique et logique (UAL ou ALU) réalise des opérations comme l’addition, la comparaison et les opérations logiques.</li>
+<li>Les registres sont de très petites zones de mémoire très rapides utilisées directement par le processeur.</li>
+<li>La mémoire cache conserve temporairement des données et instructions fréquemment utilisées afin de réduire certains délais d’accès.</li>
+</ul>
+<h2>3.2 Cœurs et threads</h2>
+<p>Un cœur est une unité de traitement présente dans le processeur. Un processeur multicœur peut exécuter plusieurs tâches en parallèle ou répartir le travail selon les programmes. Certains processeurs peuvent gérer plusieurs fils d’exécution (threads) par cœur grâce à des techniques particulières.</p>
+<h2>3.3 Fréquence</h2>
+<p>La fréquence, exprimée en hertz et souvent en gigahertz (GHz), indique un rythme d’horloge. Une fréquence plus élevée ne signifie pas automatiquement qu’un processeur est meilleur : l’architecture, le nombre de cœurs, la consommation, le refroidissement et le type de tâche comptent aussi.</p>
+<p>Exemple : pour la navigation web et les documents, un processeur moderne d’entrée ou de milieu de gamme peut suffire. Pour le montage vidéo ou certains calculs complexes, un processeur plus puissant peut réduire le temps de traitement.</p>
+<h2>4. La mémoire vive (RAM)</h2>
+<p>La RAM (Random Access Memory), appelée mémoire vive, conserve temporairement les données et les instructions dont les programmes ont besoin pendant leur fonctionnement. Elle est généralement volatile : son contenu est perdu lorsque l’alimentation est coupée.</p>
+<p>Lorsque plusieurs applications sont ouvertes, elles utilisent de la RAM. Si la quantité disponible devient insuffisante, l’appareil peut ralentir et utiliser une partie du stockage comme mémoire virtuelle, ce qui est généralement moins rapide.</p>
+<ul>
+<li>La capacité de la RAM s’exprime souvent en gigaoctets (Go).</li>
+<li>Plusieurs applications ouvertes simultanément peuvent demander davantage de mémoire.</li>
+<li>La RAM ne remplace pas le stockage : elle sert surtout de zone de travail temporaire.</li>
+<li>Le type de RAM doit être compatible avec la carte mère et le processeur.</li>
+</ul>
+<p>Exemple : un document enregistré sur le SSD reste disponible après l’arrêt de l’ordinateur ; les données temporairement chargées en RAM ne sont normalement plus conservées après l’arrêt.</p>
+<h2>5. La mémoire cache</h2>
+<p>La mémoire cache est une mémoire de petite capacité et très rapide, située dans ou près du processeur. Elle conserve des informations susceptibles d’être réutilisées prochainement.</p>
+<p>On distingue souvent plusieurs niveaux : L1, L2 et L3. Le niveau L1 est généralement le plus proche du cœur et le plus rapide, mais sa capacité est petite. Les niveaux supérieurs peuvent être plus grands, avec des temps d’accès différents.</p>
+<p>La mémoire cache réduit les attentes du processeur lorsque les données nécessaires peuvent être retrouvées rapidement. Elle ne doit pas être confondue avec la RAM ou le stockage.</p>
+<h2>6. Les supports de stockage</h2>
+<p>Le stockage conserve les fichiers et les programmes même lorsque l’ordinateur est éteint. Il existe plusieurs technologies.</p>
+<h2>6.1 Disque dur (HDD)</h2>
+<p>Le disque dur traditionnel utilise des plateaux magnétiques en rotation et une tête de lecture/écriture. Il offre souvent une grande capacité à un coût intéressant, mais il est généralement plus lent et plus sensible aux chocs lorsqu’il fonctionne.</p>
+<h2>6.2 SSD</h2>
+<p>Le SSD (Solid State Drive) utilise de la mémoire flash et ne comporte pas de pièces mécaniques mobiles. Il permet généralement des démarrages et ouvertures de programmes plus rapides qu’un HDD classique.</p>
+<h2>6.3 Clé USB et carte mémoire</h2>
+<p>Ces supports flash sont pratiques pour transporter ou transférer des fichiers. Ils existent en différentes capacités et vitesses. Ils ne doivent pas constituer l’unique copie d’un document important.</p>
+<h2>6.4 Stockage en ligne</h2>
+<p>Le stockage en ligne conserve des fichiers sur des serveurs accessibles par Internet. Il facilite l’accès depuis plusieurs appareils, mais dépend de la connexion, du compte utilisé et des règles du service.</p>
+<p>Conseil : conserver plusieurs copies importantes dans des emplacements différents réduit le risque de perdre un travail. Une synchronisation en ligne n’est pas toujours équivalente à une véritable sauvegarde indépendante.</p>
+<h2>7. Comparaison : RAM et stockage</h2>
+<div class="defile"><table><tr><th>Caractéristique</th><th>RAM</th><th>Stockage (SSD/HDD)</th></tr><tr><td>Rôle</td><td>Zone de travail temporaire</td><td>Conservation des fichiers et programmes</td></tr><tr><td>Conservation hors tension</td><td>Généralement non</td><td>Oui</td></tr><tr><td>Exemples</td><td>4 Go, 8 Go, 16 Go de RAM</td><td>SSD 256 Go, HDD 1 To</td></tr><tr><td>Utilité</td><td>Garder actifs les éléments utilisés</td><td>Garder les données dans le temps</td></tr></table></div>
+<h2>8. La carte graphique (GPU)</h2>
+<p>La carte graphique ou GPU (Graphics Processing Unit) traite les opérations liées à l’affichage et aux images. Elle peut être intégrée au processeur ou à la carte mère, ou être présente sous forme de carte dédiée.</p>
+<p>Un GPU intégré partage généralement certaines ressources avec le système. Un GPU dédié possède souvent sa propre mémoire vidéo (VRAM) et peut être plus adapté aux jeux exigeants, à la modélisation 3D, au montage ou à certains calculs.</p>
+<p>La mémoire vidéo, la puissance du GPU, le refroidissement et la compatibilité avec les logiciels influencent les performances graphiques.</p>
+<h2>9. L’alimentation électrique</h2>
+<p>Le bloc d’alimentation (PSU) transforme le courant électrique reçu en tensions adaptées aux composants internes. Il doit fournir une puissance suffisante et stable pour la configuration.</p>
+<p>Une alimentation de mauvaise qualité ou inadaptée peut provoquer des arrêts, des instabilités ou endommager du matériel. Il faut choisir un modèle compatible et éviter les manipulations internes lorsqu’on n’a pas les compétences nécessaires.</p>
+<h2>10. Le refroidissement</h2>
+<p>Les composants électroniques produisent de la chaleur lorsqu’ils fonctionnent. Le système de refroidissement aide à maintenir une température adaptée.</p>
+<ul>
+<li>Un ventilateur déplace l’air pour évacuer la chaleur.</li>
+<li>Un dissipateur thermique augmente la surface de transfert de chaleur.</li>
+<li>Certains systèmes utilisent un refroidissement liquide.</li>
+<li>Une bonne circulation d’air évite l’accumulation de chaleur dans le boîtier.</li>
+</ul>
+<p>La poussière peut obstruer les entrées d’air et réduire l’efficacité du refroidissement. L’entretien doit être effectué appareil éteint et débranché. Pour un nettoyage interne délicat, il est préférable de demander l’aide d’un technicien compétent.</p>
+<h2>11. Les périphériques</h2>
+<p>Un périphérique est un appareil relié à l’ordinateur pour permettre l’entrée, la sortie ou le stockage des données.</p>
+<div class="defile"><table><tr><th>Catégorie</th><th>Fonction</th><th>Exemples</th></tr></table></div>
+<div class="defile"><table><tr><th>Entrée</th><th>Envoyer des données à l’ordinateur</th><th>Clavier, souris, microphone, scanner, caméra</th></tr><tr><td>Sortie</td><td>Présenter les résultats</td><td>Écran, imprimante, haut-parleurs, projecteur</td></tr><tr><td>Entrée/sortie</td><td>Échanger dans les deux sens</td><td>Écran tactile, casque avec microphone, interface réseau</td></tr><tr><td>Stockage</td><td>Conserver ou transporter les données</td><td>Disque externe, clé USB, carte mémoire</td></tr></table></div>
+<h2>12. Ports et connecteurs courants</h2>
+<ul>
+<li>USB-A et USB-C : connecter des périphériques, transférer des données et parfois fournir de l’énergie.</li>
+<li>HDMI : transmettre généralement l’image et le son vers un écran ou un téléviseur.</li>
+<li>Ethernet (RJ45) : connecter l’ordinateur à un réseau filaire.</li>
+<li>Prise audio : connecter un casque, des écouteurs ou un microphone selon le type de port.</li>
+<li>Connecteurs d’alimentation : fournir l’énergie nécessaire à l’appareil.</li>
+<li>Lecteur de carte : lire certaines cartes mémoire.</li>
+</ul>
+<p>La forme d’un connecteur ne garantit pas toutes ses capacités. Par exemple, certains ports USB-C prennent en charge la vidéo ou une charge plus puissante, tandis que d’autres offrent des fonctions plus limitées.</p>
+<h2>13. Le démarrage de l’ordinateur</h2>
+<p>Au démarrage, le micrologiciel BIOS ou UEFI initialise certains éléments matériels et lance une procédure de vérification. Il recherche ensuite un périphérique contenant un système d’exploitation amorçable. Le chargeur de démarrage lance le système, qui prépare les services et affiche l’écran de connexion ou le bureau.</p>
+<p>Un démarrage normal dépend notamment de l’alimentation, de la mémoire, du stockage et de la configuration du système. Un message d’erreur peut indiquer un problème matériel ou logiciel.</p>
+<h2>14. Comment les composants travaillent ensemble ?</h2>
+<p>Prenons l’exemple d’une recherche dans un document :</p>
+<ul>
+<li>L’utilisateur saisit un mot avec le clavier (entrée).</li>
+<li>Le système transmet les données au programme et au processeur.</li>
+<li>Les données et instructions nécessaires sont chargées en RAM.</li>
+<li>Le processeur effectue les comparaisons et le programme repère les occurrences.</li>
+<li>Le résultat est envoyé au système graphique et affiché à l’écran (sortie).</li>
+<li>Le document original reste conservé sur le support de stockage.</li>
+</ul>
+<p>Cet exemple montre que les composants ne travaillent pas isolément. Ils échangent constamment des données.</p>
+<h2>15. Comprendre les performances d’un ordinateur</h2>
+<p>La rapidité d’un ordinateur dépend de plusieurs facteurs. Il ne suffit pas de regarder un seul chiffre ou une seule caractéristique.</p>
+<ul>
+<li>Processeur : architecture, nombre de cœurs, fréquence et capacité à maintenir ses performances.</li>
+<li>RAM : capacité suffisante pour les applications utilisées.</li>
+<li>Stockage : un SSD améliore souvent le démarrage et les temps d’ouverture.</li>
+<li>GPU : important pour les jeux, la 3D, la vidéo et certaines tâches de calcul.</li>
+<li>Refroidissement : évite que la chaleur réduise les performances.</li>
+<li>Logiciels : applications trop nombreuses, programmes au démarrage et système encombré peuvent ralentir l’appareil.</li>
+</ul>
+<p>Exemple de diagnostic : si un ordinateur devient lent avec de nombreux onglets et applications ouverts, la RAM peut être saturée. Si le démarrage et l’ouverture des fichiers sont très lents, le type ou l’état du stockage peut être un facteur.</p>
+<h2>16. Choisir un ordinateur selon son usage</h2>
+<p>Avant de choisir un appareil, il faut définir les tâches prévues, le budget, la mobilité souhaitée, l’autonomie et les possibilités de réparation.</p>
+<ul>
+<li>Études et bureautique : privilégier un appareil fiable, un SSD et une RAM adaptée aux applications.</li>
+<li>Programmation débutante : un ordinateur courant récent peut suffire pour apprendre les bases.</li>
+<li>Montage vidéo et 3D : vérifier particulièrement le processeur, la RAM, le GPU et le stockage.</li>
+<li>Navigation et communication : un appareil simple peut convenir, à condition qu’il reçoive encore les mises à jour nécessaires.</li>
+</ul>
+<p>Il faut aussi vérifier l’état de la batterie, de l’écran, du clavier, des ports, du chargeur et du système lorsqu’on achète un appareil d’occasion.</p>
+<h2>17. Entretien et précautions</h2>
+<ul>
+<li>Éteindre l’appareil avant de nettoyer ses surfaces ou de débrancher des périphériques non prévus pour être retirés à chaud.</li>
+<li>Éviter les liquides près du clavier et des ouvertures.</li>
+<li>Ne pas bloquer les grilles de ventilation.</li>
+<li>Utiliser un chargeur adapté et en bon état.</li>
+<li>Protéger l’appareil des chocs, de l’humidité et de la chaleur excessive.</li>
+<li>Ne pas ouvrir le bloc d’alimentation : il peut présenter des risques même après débranchement.</li>
+<li>Confier les réparations internes à une personne qualifiée si l’on ne maîtrise pas les précautions nécessaires.</li>
+</ul>
+<p>Pour nettoyer l’écran, suivre les recommandations du fabricant et utiliser un chiffon doux adapté. Ne jamais pulvériser directement un liquide sur l’appareil.</p>
+<h2>18. Glossaire</h2>
+<div class="defile"><table><tr><th>Terme</th><th>Définition</th></tr><tr><td>Carte mère</td><td>Carte principale qui relie de nombreux composants.</td></tr><tr><td>CPU</td><td>Processeur qui exécute les instructions.</td></tr><tr><td>GPU</td><td>Processeur graphique chargé notamment de l’affichage et du calcul graphique.</td></tr><tr><td>RAM</td><td>Mémoire temporaire utilisée par les programmes en cours.</td></tr><tr><td>ROM / micrologiciel</td><td>Mémoire ou logiciel intégré contenant des instructions de bas niveau ; les technologies varient selon l’appareil.</td></tr><tr><td>SSD</td><td>Support de stockage électronique sans pièces mécaniques mobiles.</td></tr><tr><td>HDD</td><td>Disque dur utilisant des plateaux magnétiques.</td></tr><tr><td>VRAM</td><td>Mémoire utilisée par le processeur graphique.</td></tr><tr><td>Port</td><td>Connecteur permettant de relier un périphérique.</td></tr><tr><td>Périphérique</td><td>Appareil connecté à l’ordinateur pour échanger des données.</td></tr><tr><td>BIOS/UEFI</td><td>Micrologiciel qui initialise le matériel et participe au démarrage.</td></tr><tr><td>Dissipateur</td><td>Élément qui aide à évacuer la chaleur d’un composant.</td></tr></table></div>
+<h2>19. Exercices d’application</h2>
+<p>Exercice 1 — Identification : donne le rôle de la carte mère, du processeur, de la RAM et du SSD.</p>
+<p>Exercice 2 — Classement : classe les éléments suivants en entrée, sortie, stockage ou entrée/sortie : clavier, écran, clé USB, écran tactile, microphone, imprimante.</p>
+<p>Exercice 3 — Vrai ou faux : a) La RAM conserve normalement son contenu après extinction. b) Le processeur exécute des instructions. c) Un SSD possède des plateaux magnétiques en rotation. d) La carte mère relie des composants. e) Le GPU peut participer au traitement graphique.</p>
+<p>Exercice 4 — Situation : un ordinateur démarre lentement et met du temps à ouvrir les programmes. Cite trois éléments à examiner avant de conclure à une panne.</p>
+<p>Exercice 5 — Comparaison : explique deux différences entre un HDD et un SSD.</p>
+<p>Exercice 6 — Choix : pour un élève qui rédige des documents, consulte des cours et navigue sur Internet, cite trois caractéristiques utiles à vérifier avant l’achat d’un ordinateur.</p>
+<p>Exercice 7 — Cycle de traitement : décris comment les composants interviennent lorsqu’un utilisateur saisit un texte, l’enregistre et l’imprime.</p>
+<h2>20. Corrigés</h2>
+<p>Exercice 1 : carte mère : relie les composants ; processeur : exécute les instructions ; RAM : conserve temporairement les données en cours ; SSD : conserve durablement les fichiers.</p>
+<p>Exercice 2 : entrée : clavier, microphone ; sortie : écran, imprimante ; stockage : clé USB ; entrée/sortie : écran tactile.</p>
+<p>Exercice 3 : a) Faux ; b) vrai ; c) faux ; d) vrai ; e) vrai.</p>
+<p>Exercice 4 : examiner le stockage, la quantité de RAM, les programmes au démarrage, l’état du système et l’espace libre. Il faut diagnostiquer avant de remplacer une pièce.</p>
+<p>Exercice 5 : le HDD utilise des pièces mécaniques et des plateaux magnétiques ; le SSD utilise de la mémoire flash. Le SSD est généralement plus rapide et résiste mieux aux chocs en fonctionnement, tandis que le HDD offre souvent une grande capacité à moindre coût.</p>
+<p>Exercice 6 : vérifier un processeur adapté aux tâches, une quantité suffisante de RAM et un SSD ; contrôler aussi l’autonomie, l’écran et la disponibilité des mises à jour.</p>
+<p>Exercice 7 : le clavier transmet les caractères ; le processeur et la RAM permettent au logiciel de les traiter ; le SSD ou HDD conserve le document ; l’imprimante reçoit les données et produit une copie papier.</p>
+<h2>Évaluation finale</h2>
+<ul>
+<li>1. Définis l’architecture d’un ordinateur.</li>
+<li>2. Pourquoi la carte mère est-elle importante ?</li>
+<li>3. Explique la différence entre CPU et GPU.</li>
+<li>4. Pourquoi la RAM est-elle dite volatile ?</li>
+<li>5. Quelle est la différence essentielle entre RAM et SSD ?</li>
+<li>6. Cite trois périphériques d’entrée et deux périphériques de sortie.</li>
+<li>7. Quel est le rôle du système de refroidissement ?</li>
+<li>8. Donne quatre critères à examiner avant de choisir un ordinateur.</li>
+</ul>
+<p>Réponses : 1) Organisation des composants et de leurs communications. 2) Elle relie les composants et fournit les connecteurs nécessaires. 3) Le CPU exécute les instructions générales ; le GPU traite notamment les tâches graphiques et parallèles. 4) Son contenu est normalement perdu lorsque l’alimentation est coupée. 5) La RAM est temporaire ; le SSD conserve les fichiers. 6) Clavier, souris, microphone ; écran et imprimante. 7) Évacuer la chaleur. 8) Processeur, RAM, stockage, autonomie, écran, compatibilité et budget.</p>
+<h2>Résumé à mémoriser</h2>
+<ul>
+<li>La carte mère relie les composants de l’ordinateur.</li>
+<li>Le CPU exécute les instructions des programmes.</li>
+<li>La RAM est une mémoire de travail temporaire.</li>
+<li>Le SSD et le HDD conservent les fichiers même lorsque l’appareil est éteint.</li>
+<li>Le GPU traite les opérations graphiques.</li>
+<li>L’alimentation fournit l’énergie et le refroidissement aide à contrôler la température.</li>
+<li>Les périphériques assurent l’entrée, la sortie, l’échange et le stockage des données.</li>
+<li>Les performances dépendent de l’ensemble des composants et des logiciels.</li>
+</ul>
+<p>Fin du cours 02. Le prochain cours est : Systèmes d’exploitation — Windows, Linux et Android.</p>
+</article>
+<h2>Continuer à apprendre</h2>
+<a class="carte" href="/lire-cours-03">Systèmes d’exploitation : Windows, Linux, Android</a><a class="carte" href="/lire-cours-04">Bureautique : le traitement de texte Word</a>
+</main>
+<footer><a href="/">Application Congo Hub</a> · <a href="/bibliotheque">Bibliothèque de cours</a> · <a href="/a-propos">À propos</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/contact">Contact</a></footer>
+</body>
+</html>

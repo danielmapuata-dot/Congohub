@@ -1,0 +1,16 @@
+Facultatif : fichiers à supprimer sur GitHub (ils ne sont plus affichés)
+
+cours/informatique/Guide Complet des Formations les Plus Recherchées en 2026 (2).pdf
+cours/informatique/Technologies de l'Information et de la Communication (TIC).pdf
+cours/chimie/09_equations_differentiellles.pdf
+cours/chimie/101.02.06-Constitution-18-fevrier-2006.pdf
+cours/chimie/2019MA202N_TD02_integration_corrige_exos-1-7.pdf
+cours/chimie/20IntegTC1.pdf
+cours/chimie/Accord-global-et-inclusif.pdf
+cours/chimie/Aide-mémoire Statistique et probabilités.pdf
+cours/chimie/Ancien testament.pdf
+cours/chimie/Applications-de-la-fonction-W-de-Lambert-en-physique-de-la-matiere-condensee.pdf
+cours/chimie/CoursROPonts.pdf
+cours/chimie/Cours_complet_de_math�matiques_pures_[...]Francoeur_Louis-Benjamin_bpt6k201333r.pdf
+cours/chimie/Didactiques-des-disciplines-Partie-1.pdf
+cours/chimie/Les-accords-dAbraham-perspectives-regionales.pdf
