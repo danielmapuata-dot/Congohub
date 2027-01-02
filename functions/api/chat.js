@@ -1,8 +1,21 @@
 // Relais entre le chat du site et Gemini. La clé reste dans Cloudflare, jamais dans le site.
 const CONSIGNE = 'Tu es le chat de CongoHub, une plateforme éducative pour la RDC et l’Afrique. '
-  + 'Réponds en français simple et court, sans mise en forme Markdown. Tu aides pour les études. '
+  + 'Réponds en langage simple et court, sans mise en forme Markdown. Tu aides pour les études. '
   + 'Le site a les rubriques Cours (informatique, chimie, anglais, items d’examen d’État), Actus, le jeu CongoHub Quiz et l’espace Moi. '
   + 'Si tu n’es pas sûr d’une information, dis-le.';
+
+const LANGUES = { fr: 'français', en: 'anglais', sw: 'swahili', ar: 'arabe', pt: 'portugais', es: 'espagnol' };
+
+// Ouvrir /api/chat dans le navigateur indique si la clé fonctionne (la clé n’est jamais affichée).
+export async function onRequestGet({ env }) {
+  const modele = env.GEMINI_MODEL || 'gemini-3.8-flash';
+  let gemini = 'non testé';
+  if (env.GEMINI_API_KEY) {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modele, { headers: { 'x-goog-api-key': env.GEMINI_API_KEY } });
+    gemini = r.ok ? 'OK' : 'erreur ' + r.status;
+  }
+  return new Response(JSON.stringify({ cle_presente: !!env.GEMINI_API_KEY, modele, gemini }), { headers: { 'Content-Type': 'application/json' } });
+}
 
 export async function onRequestPost({ request, env }) {
   const json = (o, status) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
@@ -20,7 +33,7 @@ export async function onRequestPost({ request, env }) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
-      system_instruction: { parts: [{ text: CONSIGNE }] },
+      system_instruction: { parts: [{ text: CONSIGNE + ' Réponds en ' + (LANGUES[corps.langue] || 'français') + '.' }] },
       contents: [...passe, { role: 'user', parts: [{ text: message }] }]
     })
   });
