@@ -457,6 +457,7 @@ body.lecture .bas,body.lecture footer{display:none}
 <button type="button" data-news-filter="Intelligence artificielle" aria-pressed="false">IA</button>
 <button type="button" data-news-filter="Sciences" aria-pressed="false">Sciences</button>
 <button type="button" data-news-filter="Éducation" aria-pressed="false">Cours</button>
+<button type="button" data-news-filter="Football" aria-pressed="false">Football</button>
 </div>
 <div id="news-grid"></div>
 <p id="news-status" class="news-status" aria-live="polite"></p>
@@ -486,14 +487,25 @@ body.lecture .bas,body.lecture footer{display:none}
 <div class="boite">
 <button class="ligne" type="button" id="m-modifier"><span class="ico" style="background:#1e96e8" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg></span><span><b>Compte</b><small>Photo, pseudo, numéro</small></span></button>
 <button class="ligne" type="button" id="r-theme"><span class="ico" style="background:#f29a1f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg></span><span><b>Apparence</b><small>Mode nuit</small></span></button>
+<div class="ligne"><span class="ico" style="background:#0fa3a3" aria-hidden="true">🌐</span><span><b>Langue</b></span><select id="m-langue" aria-label="Langue" style="margin-left:auto;width:auto;flex:none;padding:8px;border-radius:10px;font:inherit;background:transparent;color:inherit;border:1px solid #8886"><option value="fr">Français</option><option value="en">English</option><option value="sw">Kiswahili</option><option value="ar">العربية</option><option value="pt">Português</option><option value="es">Español</option></select></div>
 <a class="ligne" href="#confidentiel"><span class="ico" style="background:#2fb344" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 10a4 4 0 1 0-3 3.900V17h3v3h3v-3l-3-3.500"/></svg></span><span><b>Confidentialité et sécurité</b><small>À propos, données, contact</small></span></a>
-<a class="ligne" href="#confidentiel" id="m-avis"><span class="ico" style="background:#e8455c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 0 18c-1.6 0-3-.4-4.300-1.100L3 21l1.2-4.500A9 9 0 0 1 12 3zM8 10h8M8 14h6"/></svg></span><span><b>Avis des utilisateurs</b><small>Lire et donner son avis</small></span></a>
+<a class="ligne" href="#avis" id="m-avis"><span class="ico" style="background:#e8455c" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 0 18c-1.6 0-3-.4-4.300-1.100L3 21l1.2-4.500A9 9 0 0 1 12 3zM8 10h8M8 14h6"/></svg></span><span><b>Avis des utilisateurs</b><small>Lire et donner son avis</small></span></a>
 <a class="ligne" href="https://t.me/voltixainews" target="_blank" rel="noopener"><span class="ico" style="background:#2aabee" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l18-7-3 16-6-4-3 3v-5l8-7-11 6z"/></svg></span><span><b>Canal Telegram</b><small>Suivre les nouveautés</small></span></a>
 <button class="ligne" type="button" id="r-partager"><span class="ico" style="background:#9b51e0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 0-8 4-12 11-12z"/></svg></span><span><b>Partager l’application</b><small>WhatsApp, Facebook, X</small></span></button>
 </div>
 <div id="membre" class="boite" hidden>
 <button class="bouton large contour" type="button" id="logout">Se déconnecter</button>
 </div>
+</section>
+<section class="wrap pad" data-vue="avis" hidden>
+<a class="retour" href="#moi">← Retour</a>
+<div class="page-h"><h1>Avis des utilisateurs</h1><p>Dis ce que tu penses de Congo Hub. Ton avis est visible par tous.</p></div>
+<form class="boite" id="avis-form">
+<label>Ton avis<textarea id="avis-texte" rows="3" maxlength="500" required></textarea></label>
+<button class="bouton" type="submit">Publier</button>
+<p id="avis-msg" role="status"></p>
+</form>
+<div id="avis-liste"></div>
 </section>
 <section class="wrap pad" data-vue="matiere" hidden>
 <a class="retour" href="#cours">Retour aux catégories</a>
@@ -521,8 +533,8 @@ body.lecture .bas,body.lecture footer{display:none}
 <p>Pour toute question concernant le site, son contenu ou la confidentialité, vous pouvez contacter l'équipe de CONGO HUB :</p>
 <p>Adresse électronique : <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a></p>
 <h2>3. Données personnelles</h2>
-<p>La consultation des contenus ne demande pas de compte. La création d'un compte est facultative : l'adresse e-mail et le mot de passe saisis sont alors traités par Supabase, le service d'authentification utilisé par CONGO HUB.</p>
-<p>Le profil (pseudo, avatar, numéro, ville, niveau) est enregistré chez Supabase. Seul le pseudo et l'avatar apparaissent avec les avis publiés ; le numéro, la ville et le niveau ne sont pas affichés aux autres visiteurs. Les avis sont publics et leur auteur peut les supprimer.</p>
+<p>La consultation des contenus ne demande pas de compte. La création d’un compte est facultative : l’adresse e-mail et le mot de passe servent uniquement à te connecter, par un service de connexion sécurisé.</p>
+<p>Seuls ton pseudo, ton avatar et ta photo sont visibles avec tes avis et commentaires. Ton numéro, ta ville et ton niveau ne sont pas affichés aux autres visiteurs. Tu peux supprimer tes avis.</p>
 <p id="conf-chat"></p>
 <p>Certains services externes utilisés par le site, notamment les polices Google, la liseuse PDF, le service d'actualités, le service de connexion et les serveurs qui distribuent les bibliothèques, peuvent traiter des informations techniques nécessaires à leur fonctionnement, comme l'adresse IP et les informations relatives au navigateur.</p>
 <h2>4. Stockage local</h2>
@@ -568,17 +580,10 @@ body.lecture .bas,body.lecture footer{display:none}
 <li>Touche « Cours » en bas de l’écran et choisis une matière.</li>
 <li>Ouvre un document et lis à ton rythme.</li>
 <li>Teste-toi avec CongoHub Quiz.</li>
-<li>Partage ton avis pour nous aider à améliorer le site.</li>
+<li>Partage ton <a href="#avis">avis</a> pour nous aider à améliorer le site.</li>
 </ol>
 <h2>Nous contacter</h2>
 <p>Une question, une erreur à signaler ou un cours à proposer ? Écris à <a href="mailto:voltixaiapp@gmail.com">voltixaiapp@gmail.com</a>.</p>
-<h2>Les avis des utilisateurs</h2>
-<form class="boite" id="avis-form">
-<label>Ton avis<textarea id="avis-texte" rows="3" maxlength="500" required></textarea></label>
-<button class="bouton" type="submit">Publier</button>
-<p id="avis-msg" role="status"></p>
-</form>
-<div id="avis-liste"></div>
 </section>
 </main>
 <footer class="wrap">
@@ -727,8 +732,10 @@ function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,''
 
 var NEWS_API_URL='https://script.google.com/macros/s/AKfycbzSxKnRZGrqNVI5U2e_1kCsv2bZR4OMIlWSsQ4x_CROYgcbCuFs8qx8rd222iWGMz8n3w/exec';
 var ARTICLES=[],filtreNews='Toutes',limite=10,charge=false,echec=false;
-try{ARTICLES=JSON.parse(localStorage.getItem('congohub-actus'))||[]}catch(e){}
-if(!ARTICLES.length&&Array.isArray(window.ACTUS_SERVEUR))ARTICLES=window.ACTUS_SERVEUR;
+var LANGUE='fr';try{LANGUE=localStorage.getItem('congohub-langue')||'fr'}catch(e){}
+var CLE_ACTUS='congohub-actus'+(LANGUE==='fr'?'':'-'+LANGUE);
+try{ARTICLES=JSON.parse(localStorage.getItem(CLE_ACTUS))||[]}catch(e){}
+if(LANGUE==='fr'&&!ARTICLES.length&&Array.isArray(window.ACTUS_SERVEUR))ARTICLES=window.ACTUS_SERVEUR;
 function cle(a){var t=String(a.url||a.title),h=5381;for(var i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)}
 function dateNews(v){var d=new Date(v);if(!v||isNaN(d))return '';var h=Math.floor((Date.now()-d)/36e5);if(h>=0&&h<1)return 'à l’instant';if(h>=0&&h<24)return 'il y a '+h+' h';if(h>=0&&h<168){var j=Math.floor(h/24);return 'il y a '+j+' jour'+(j>1?'s':'')}return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}
 function image(a){return /^https?:\/\//.test(a.image||'')?'<img src="'+esc(a.image)+'" alt="" loading="lazy" onerror="this.remove()">':''}
@@ -752,10 +759,10 @@ function chargerNews(){
   window.congoHubNewsCallback=function(data){
     if(!data||!Array.isArray(data.articles))return;
     ARTICLES=data.articles;
-    try{localStorage.setItem('congohub-actus',JSON.stringify(ARTICLES.slice(0,30)))}catch(e){}
+    try{localStorage.setItem(CLE_ACTUS,JSON.stringify(ARTICLES.slice(0,30)))}catch(e){}
     rafraichir();
   };
-  var sc=document.createElement('script');sc.src=NEWS_API_URL+'?callback=congoHubNewsCallback&t='+Date.now();
+  var sc=document.createElement('script');sc.src=NEWS_API_URL+'?callback=congoHubNewsCallback&lang='+LANGUE+'&t='+Date.now();
   sc.onerror=function(){echec=true;afficherNews()};
   document.head.appendChild(sc);
 }
@@ -829,7 +836,7 @@ function route(){
   if(v==='actualites')v='accueil';
   var doc=v.indexOf('doc-')===0?DOCUMENTS.filter(function(d){return cle({url:d.fichier})===v.slice(4)})[0]:null;
   if(doc){m=matiere(doc.matiere);v=doc.matiere}
-  var vue=v.indexOf('actu-')===0||v.indexOf('avis-')===0?'article':(m&&v!=='accueil'?'matiere':(['cours','confidentiel','moi'].indexOf(v)>-1?v:'accueil'));
+  var vue=v.indexOf('actu-')===0||v.indexOf('avis-')===0?'article':(m&&v!=='accueil'?'matiere':(['cours','confidentiel','moi','avis'].indexOf(v)>-1?v:'accueil'));
   var q=$('q');
   if(q.value){q.value='';if(q.oninput)q.oninput({target:q})}
   document.querySelectorAll('[data-vue]').forEach(function(el){el.hidden=el.getAttribute('data-vue')!==vue});
@@ -842,7 +849,7 @@ function route(){
     else{$('social').hidden=true;$('news-article').innerHTML='<p>Ouverture de l’avis…</p>';if(window.CongoAvis)window.CongoAvis(v.slice(5))}
   }
   if(doc)setTimeout(function(){var l=document.querySelector('#groupes .row[data-i="'+DOCUMENTS.indexOf(doc)+'"]');if(l)l.click()},50);
-  var onglet=vue==='article'?'accueil':(vue==='matiere'?'cours':vue);
+  var onglet=vue==='article'?'accueil':(vue==='matiere'?'cours':(vue==='avis'?'moi':vue));
   document.querySelectorAll('.bas a').forEach(function(a){a.classList.toggle('actif',a.getAttribute('data-nav')===onglet)});
   window.scrollTo(0,0);
 }
@@ -852,7 +859,7 @@ afficherNews();chargerNews();
 
 var mode=$('mode');
 function sombre(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return matchMedia('(prefers-color-scheme: dark)').matches}
-function libelle(){mode.textContent=sombre()?'☀️':'🌙';mode.setAttribute('aria-label',sombre()?'Mode clair':'Mode sombre')}
+function libelle(){mode.textContent=sombre()?'☀️':'🌙';mode.setAttribute('aria-label',sombre()?'Mode clair':'Mode sombre');var tx=document.querySelector('#r-theme small');if(tx)tx.textContent=sombre()?'Mode lumière':'Mode nuit'}
 try{var sv=localStorage.getItem('congohub-theme');if(sv)root.setAttribute('data-theme',sv)}catch(err){}
 libelle();
 mode.addEventListener('click',function(){var t=sombre()?'light':'dark';root.setAttribute('data-theme',t);try{localStorage.setItem('congohub-theme',t)}catch(err){}libelle()});
@@ -911,7 +918,7 @@ zone.oncontextmenu=function(e){e.preventDefault()};
 var CHAT_API_URL='/api/chat';
 var historique=[];
 var chat=$('chat'),fil=$('chat-fil'),champ=$('chat-q');
-if(CHAT_API_URL)$('conf-chat').textContent='Les messages écrits dans le chat sont envoyés à l’IA Gemini de Google afin de générer la réponse. N’y écrivez pas d’informations personnelles.';
+if(CHAT_API_URL)$('conf-chat').textContent='Les messages écrits dans le chat sont envoyés à un service d’intelligence artificielle afin de préparer la réponse. N’y écrivez pas d’informations personnelles.';
 function bas(){fil.scrollTop=fil.scrollHeight}
 function bulle(texte,moi){var p=document.createElement('div');p.className='bulle'+(moi?' moi':'');p.textContent=texte;fil.appendChild(p);bas();return p}
 function choix(liste){
@@ -958,7 +965,7 @@ $('chat-form').onsubmit=async function(e){
   if(!CHAT_API_URL){repondreLocal(t);return}
   var attente=bulle('…');
   try{
-    var r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({message:t,historique:historique})});
+    var r=await fetch(CHAT_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({message:t,historique:historique,langue:LANGUE})});
     var d=await r.json();
     if(!d.reponse)throw new Error('Réponse vide');
     attente.textContent=d.reponse;bas();
@@ -1341,7 +1348,7 @@ $('com-form').addEventListener('submit', async e => {
   } catch (err) { dit('Problème de connexion. Réessaie.'); }
   $('envoyer').disabled = false;
 });
-window.addEventListener('hashchange', () => { annulerReponse(); $('com-texte').value = ''; ecrit(); $('partage').hidden = true; if (location.hash === '#confidentiel') chargerAvis(); });
+window.addEventListener('hashchange', () => { annulerReponse(); $('com-texte').value = ''; ecrit(); $('partage').hidden = true; if (location.hash === '#avis') chargerAvis(); });
 /* liens partagés : publication, avis ou quiz */
 if (location.hash.indexOf('#avis-') === 0) afficherAvis(location.hash.slice(6)); else social();
 window.addEventListener('load', () => { if (location.hash === '#quiz' && window.CongoJeu) window.CongoJeu.ouvrir(); });
@@ -1359,5 +1366,6 @@ window.addEventListener('load', () => { if (location.hash === '#quiz' && window.
 
 <!-- ========== SCRIPT DU JEU ========== -->
 <script src="jeu.js?v=5"></script>
+<script src="lang.js?v=2"></script>
 </body>
 </html>
